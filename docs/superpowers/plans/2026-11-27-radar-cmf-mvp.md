@@ -1,12 +1,14 @@
 # Radar normativo CMF (MVP) Implementation Plan
 
+> **Revisión 28-nov-2026 (costo cero):** el plan original asumía GCP con facturación. Julio fijó que todo debe correr gratis, sin cuenta de facturación: BigQuery Sandbox (proyecto `keen-bazaar-495322-k5`), sin Cloud Storage, sin Vertex AI, sin alertas de presupuesto. Cambios y razones en `docs/decisiones.md`, sección "Costo cero". Texto en este documento ya ajustado.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Radar que ingiere las NCG de la CMF, modela el grafo modifica/deroga y la vigencia a nivel de norma en BigQuery, responde preguntas con citas validadas vía RAG híbrido y publica una evaluación cuantitativa (relaciones LLM vs columnas oficiales CMF, recall@k, exact match de citas, RAGAS con intervalos).
 
-**Architecture:** Python (paquete `radar_cmf`, src layout) hace ingesta, parsing, chunking, embeddings, retrieval y agente; BigQuery guarda bronze (cargas `WRITE_TRUNCATE` por snapshot) y dbt construye staging/marts del grafo y vigencia. Retrieval = BM25 local (`bm25s`) + `VECTOR_SEARCH` de BigQuery fusionados con RRF. Todo acceso a LLM/embeddings pasa por protocolos con fakes, así los tests corren offline; las pruebas contra GCP llevan el marcador `gcp`. Dagster orquesta la corrida diaria.
+**Architecture:** Python (paquete `radar_cmf`, src layout) hace ingesta, parsing, chunking, embeddings, retrieval y agente; BigQuery guarda bronze (cargas `WRITE_TRUNCATE` por snapshot) y dbt construye staging/marts del grafo y vigencia. Los PDFs y caches viven en disco local (`data/`); a BigQuery Sandbox solo suben tablas pequeñas con load jobs desde parquet. Retrieval = BM25 local (`bm25s`) + `VECTOR_SEARCH` de BigQuery (fuerza bruta, sin índice vectorial) fusionados con RRF. LLM y embeddings vía Gemini API con clave de Google AI Studio (capa gratuita, sin tarjeta). Todo acceso a LLM/embeddings pasa por protocolos con fakes, así los tests corren offline; las pruebas contra GCP llevan el marcador `gcp`. Dagster orquesta la corrida diaria.
 
-**Tech Stack:** Python 3.12, uv, requests + BeautifulSoup/lxml, pypdf, pydantic v2, google-cloud-bigquery, google-cloud-storage, google-genai (Vertex AI), bm25s + PyStemmer, LangGraph, ragas + langchain-google-vertexai, dbt-bigquery, Dagster + dagster-dbt, typer, pytest + responses + fpdf2, ruff, GitHub Actions.
+**Tech Stack:** Python 3.12, uv, requests + BeautifulSoup/lxml, pypdf, pydantic v2, google-cloud-bigquery, google-genai (Gemini API con `GEMINI_API_KEY`), bm25s + PyStemmer, LangGraph, ragas + langchain-google-genai, dbt-bigquery, Dagster + dagster-dbt, typer, pytest + responses + fpdf2, ruff, GitHub Actions.
 
 **Spec:** `docs/spec.md` (copia condensada de la página Notion + hechos verificados de la fuente el 27-nov-2026). Fixture real: `tests/fixtures/cmf_ncg_listing_2026-11-27.html`.
 
@@ -18,9 +20,10 @@
 - Identificadores de código en inglés; textos de usuario, prompts y reportes en español. f-strings, `pathlib.Path`, type hints en código compartido.
 - ID de norma = stem del PDF CMF en minúsculas (`ncg_583_2026`, `cir_1816_2006`). Leyes: `ley_21521`, `dl_3538`.
 - Scraping: User-Agent de Chrome desktop, `Accept-Language: es-CL`, `REQUEST_DELAY_SECONDS = 2.0` entre requests, máximo 3 reintentos con backoff exponencial solo en 5xx/timeout; un 403 levanta `CmfBlockedError` (no se reintenta).
-- GCP: un proyecto con facturación, región `us-central1` para BigQuery, GCS y Vertex. Datasets `radar_cmf_raw` (bronze) y `radar_cmf` (dbt). Bucket `gs://{project}-radar-cmf-raw`.
-- Presupuesto: alerta de USD 10/mes con umbrales 50/90/100 % creada antes de cualquier llamada a Vertex. Prohibido Vertex AI Vector Search. Embeddings cacheados por hash de texto. La evaluación con LLM corre solo a mano (`workflow_dispatch`), nunca en cada push.
-- Modelos (constantes en `config.py`, verificar disponibilidad GA en Vertex al implementar y reemplazar por el Flash vigente si cambió): `GEMINI_MODEL = "gemini-2.5-flash"`, `EMBEDDING_MODEL = "gemini-embedding-001"`, `EMBEDDING_DIM = 768`, temperatura 0.
+- GCP solo BigQuery Sandbox, proyecto `GCP_PROJECT = "keen-bazaar-495322-k5"` pasado SIEMPRE explícito (`bigquery.Client(project=GCP_PROJECT)`, `bq --project_id=...`, dbt `project:`); el proyecto por defecto de `gcloud` en esta máquina es otro y no se modifica. Sin facturación, sin Cloud Storage, sin Vertex AI, sin Cloud Run. Datasets `radar_cmf_raw` (bronze) y `radar_cmf` (dbt), `location = "US"`. Datos crudos (PDFs, snapshots, caches) en `data/`, ignorado por git.
+- Límites del Sandbox: sin DML (`INSERT/UPDATE/DELETE/MERGE`) ni streaming inserts; cargas solo con load jobs `WRITE_TRUNCATE` desde parquet local; dbt solo con materializaciones `table` y `view` (nada `incremental`, `snapshot` ni `merge`); tablas expiran a los 60 días (`default_table_expiration_ms = 5184000000` en ambos datasets; `radar rebuild` rehace todo desde `data/`); 10 GB de almacenamiento y 1 TB de consultas por mes.
+- Costo cero: prohibido activar facturación o APIs de pago. Credenciales: `GEMINI_API_KEY` solo en `.env` (ignorado por git) o variable de entorno; nunca en el repo. La capa gratuita de Gemini tiene límites por minuto y por día: todo cliente aplica espera entre requests (`GEMINI_MIN_INTERVAL_SECONDS`, valor según los límites vigentes al implementar) y reintenta 429 con backoff. Embeddings y predicciones cacheados en disco por hash. La evaluación con LLM corre solo a mano en local (`radar eval ...`), nunca en CI.
+- Modelos (constantes en `config.py`, verificar al implementar que el modelo exista en la capa gratuita de la Gemini API y reemplazar por el Flash vigente si cambió): `GEMINI_MODEL = "gemini-2.5-flash"`, `EMBEDDING_MODEL = "gemini-embedding-001"`, `EMBEDDING_DIM = 768`, temperatura 0.
 - Vigencia y grafo a nivel de norma; nunca por artículo.
 - Toda respuesta del agente termina con `DISCLAIMER = "Esta respuesta no constituye asesoría legal."`.
 - Semillas: `RANDOM_SEED = 42` en muestreos y bootstrap (1000 remuestreos, IC 95 %).
@@ -45,13 +48,13 @@ radar-cmf/
     config.py                 # constantes: URLs, headers, delays, GCP, modelos, rutas
     models.py                 # NormaRecord, Relation, RelationType, PageText, Chunk, NormaRef, ScoredChunk
     ingest/cmf_listing.py     # fetch_listing, parse_listing, CmfBlockedError
-    ingest/pdf_downloader.py  # download_pdfs, sync_to_gcs
+    ingest/pdf_downloader.py  # download_pdfs
     ingest/leychile.py        # fetch_ley_xml, parse_ley_xml
     parse/pdf_text.py         # extract_pages, text_layer_ratio, needs_ocr
     parse/chunker.py          # chunk_document
     parse/refs.py             # parse_norma_refs (compartido por chunker, extracción y router)
     load/bigquery_loader.py   # load_dataframe + schemas/*.json
-    embed/embedder.py         # Embedder protocol, VertexEmbedder, FakeEmbedder, embed_chunks
+    embed/embedder.py         # Embedder protocol, GeminiEmbedder, FakeEmbedder, embed_chunks
     retrieval/bm25_index.py   # Bm25Index
     retrieval/vector_search.py# build_vector_search_sql, vector_search
     retrieval/hybrid.py       # rrf_fuse, HybridRetriever
@@ -74,7 +77,7 @@ radar-cmf/
   eval/golden_set.yaml
   reports/
   tests/  (espejo de src + fixtures/)
-  .github/workflows/{ci.yml, eval.yml}
+  .github/workflows/ci.yml
 ```
 
 ---
@@ -152,7 +155,7 @@ def test_other_prefixes_kept(records):
 
 ---
 
-### Task 2: Fetcher, descarga incremental de PDFs, GCS y setup GCP
+### Task 2: Fetcher, descarga incremental de PDFs y setup BigQuery Sandbox
 
 **Files:**
 - Modify: `src/radar_cmf/ingest/cmf_listing.py` (agregar fetch)
@@ -166,8 +169,7 @@ def test_other_prefixes_kept(records):
   - `fetch_listing(tipo: str = "NCG", session: requests.Session | None = None) -> str`
   - `class DownloadResult(BaseModel)`: `norma_id: str, path: Path | None, sha256: str | None, status: Literal["downloaded","skipped","failed"], error: str | None`
   - `download_pdfs(records: list[NormaRecord], dest_dir: Path, session: requests.Session | None = None, sleep: Callable[[float], None] = time.sleep) -> list[DownloadResult]`
-  - `sync_to_gcs(local_dir: Path, bucket_name: str, prefix: str = "pdfs/") -> int` (devuelve n° de blobs subidos)
-
+  
 - [ ] **Step 1: Write the failing tests** (con `responses`):
   - `test_fetch_sends_browser_headers`: el request registrado lleva `User-Agent` que contiene `"Chrome"` y `Accept-Language` que empieza con `"es-CL"`.
   - `test_fetch_403_raises_blocked`: respuesta 403 → `pytest.raises(CmfBlockedError)` y exactamente 1 llamada (sin reintento).
@@ -176,15 +178,14 @@ def test_other_prefixes_kept(records):
   - `test_download_rejects_non_pdf`: body HTML con 200 → `status == "failed"`, archivo no queda en disco.
   - `test_download_records_without_pdf_are_skipped`: `pdf_url=None` → no aparece request; resultado `status == "skipped"`, `path is None`.
   - `test_download_sleeps_between_requests`: 2 descargas → `sleep` llamado con `2.0` entre ellas.
-  - `test_sync_to_gcs` marcado `gcp`.
 
 - [ ] **Step 2: Run** → FAIL.
 
-- [ ] **Step 3: Implement.** `tenacity` con `retry_if_exception_type((requests.Timeout, ServerError))`, `stop_after_attempt(3)`, `wait_exponential(min=2)`. PDF válido = empieza con `b"%PDF"`; escribir a `*.part` y renombrar. `sync_to_gcs` omite blobs existentes con mismo `md5_hash`.
+- [ ] **Step 3: Implement.** `tenacity` con `retry_if_exception_type((requests.Timeout, ServerError))`, `stop_after_attempt(3)`, `wait_exponential(min=2)`. PDF válido = empieza con `b"%PDF"`; escribir a `*.part` y renombrar.
 
 - [ ] **Step 4: Run** `uv run pytest -m "not gcp" tests/ingest -v` → PASS.
 
-- [ ] **Step 5: Setup GCP (manual, documentado en `docs/gcp_setup.md`):** crear proyecto, vincular facturación, **crear alerta de presupuesto USD 10 (50/90/100 %)**, habilitar `bigquery`, `storage`, `aiplatform`; crear datasets `radar_cmf_raw` y `radar_cmf` en `us-central1` y el bucket; `gcloud auth application-default login`. Verificar: `bq ls` muestra ambos datasets y `gcloud billing budgets list` muestra el presupuesto.
+- [ ] **Step 5: Setup BigQuery Sandbox** (documentado en `docs/gcp_setup.md`; sin facturación): con el proyecto `keen-bazaar-495322-k5` (BigQuery API ya habilitada, facturación deshabilitada) crear `radar_cmf_raw` y `radar_cmf` con `bq --project_id=keen-bazaar-495322-k5 mk --dataset --location=US --default_table_expiration=5184000 <dataset>`. No se habilita ninguna otra API ni se cambia el proyecto por defecto de `gcloud`. Verificar: `bq --project_id=keen-bazaar-495322-k5 ls` lista ambos datasets y `bq --project_id=keen-bazaar-495322-k5 show --format=prettyjson radar_cmf_raw` muestra `defaultTableExpirationMs` = `5184000000`. Crear `.env.example` con `GEMINI_API_KEY=` (clave gratuita de Google AI Studio, sin tarjeta; Julio la crea).
 
 - [ ] **Step 6: Corrida real** `uv run radar ingest --limit 20` (comando typer mínimo en `cli.py` que encadena fetch → parse → download → `data/snapshots/normas_{fecha}.parquet`). Esperado: 20 PDFs en `data/pdfs/`, segunda corrida reporta 20 `skipped`.
 
@@ -295,7 +296,7 @@ GROUP BY from_id, to_id, edge_type
 
   `mart_vigencia`: `vigente_calculada = NOT EXISTS arista deroga entrante`; `inconsistente = vigente_fuente != vigente_calculada`.
 - [ ] **Step 6: Tests dbt en `schema.yml`:** `unique`+`not_null` en `stg_normas.norma_id` y `stg_chunks.chunk_id`; `accepted_values` en `edge_type`; `relationships` de `mart_grafo_normas.from_id` a `stg_normas.norma_id` con `where: "from_id LIKE 'ncg_%'"`; singulares `assert_aristas_asimetricas` y `assert_vigencia_inconsistente` con `config(severity='warn')` (son hallazgos de la fuente, no errores del pipeline).
-- [ ] **Step 7: Corrida real:** `uv run radar ingest` (completo) → `radar load` → `dbt build --project-dir dbt/radar_cmf`. Esperado: errores 0; warnings con conteos. Anotar en `docs/decisiones.md` el n° de aristas asimétricas y de normas inconsistentes (la fuente ya muestra 19 vigentes con "Derogada por"; `mart_vigencia` debe reportar al menos esas 19).
+- [ ] **Step 7: Corrida real:** `uv run radar ingest` (completo) → `radar load` → `dbt build --project-dir dbt/radar_cmf` (perfil con `project: keen-bazaar-495322-k5`, `location: US`; todos los modelos `table` o `view`). Esperado: errores 0; warnings con conteos. Anotar en `docs/decisiones.md` el n° de aristas asimétricas y de normas inconsistentes (la fuente ya muestra 19 vigentes con "Derogada por"; `mart_vigencia` debe reportar al menos esas 19).
 - [ ] **Step 8: Commit** `feat: carga bronze y modelo dbt del grafo y vigencia`
 
 ---
@@ -310,14 +311,14 @@ GROUP BY from_id, to_id, edge_type
 - Consumes: `Chunk`, `load_dataframe`
 - Produces:
   - `class Embedder(Protocol)`: `embed(texts: list[str], task_type: Literal["RETRIEVAL_DOCUMENT","RETRIEVAL_QUERY"]) -> list[list[float]]`
-  - `VertexEmbedder(model: str = EMBEDDING_MODEL, dim: int = EMBEDDING_DIM)`; `FakeEmbedder(dim: int = 16)` determinista por hash
+  - `GeminiEmbedder(model: str = EMBEDDING_MODEL, dim: int = EMBEDDING_DIM)`; `FakeEmbedder(dim: int = 16)` determinista por hash
   - `embed_chunks(chunks: list[Chunk], embedder: Embedder, cache_path: Path) -> pd.DataFrame` (`chunk_id, text_sha256, embedding`; solo llama al embedder para hashes ausentes del cache parquet)
   - `class ScoredChunk(BaseModel)`: `chunk_id: str, norma_id: str, section_label: str, text: str, score: float`
   - `build_vector_search_sql(top_k: int) -> str`; `vector_search(query: str, embedder: Embedder, top_k: int, client: bigquery.Client) -> list[ScoredChunk]`
 
-- [ ] **Step 1: Tests:** `test_fake_embedder_deterministic_and_normalized` (misma entrada → mismo vector, norma L2 ≈ 1), `test_embed_chunks_uses_cache` (segunda llamada con mismos chunks → embedder llamado 0 veces; cambiar texto de 1 chunk → 1 llamada), `test_vector_search_sql` (contiene `VECTOR_SEARCH(`, `distance_type => 'COSINE'`, `top_k => 8` y parámetro `@query_embedding`; une con `stg_chunks` para traer `text` y `section_label`), `test_vertex_embedder_dim` marcado `gcp` (`len(vec) == 768`).
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** `google.genai.Client(vertexai=True, project=..., location="us-central1")`, `embed_content(..., config=EmbedContentConfig(task_type=..., output_dimensionality=768))`, normalizar L2. Verificar al implementar el máximo de textos por request de `gemini-embedding-001` en Vertex y fijarlo en `config.EMBED_BATCH_SIZE`. `score = 1 - distance`.
-- [ ] **Step 4: Run** → PASS. **Step 5: Corrida real:** `radar embed` y `radar load --table raw_embeddings`; anotar n° de chunks, tokens aproximados y costo en `docs/decisiones.md`.
+- [ ] **Step 1: Tests:** `test_fake_embedder_deterministic_and_normalized` (misma entrada → mismo vector, norma L2 ≈ 1), `test_embed_chunks_uses_cache` (segunda llamada con mismos chunks → embedder llamado 0 veces; cambiar texto de 1 chunk → 1 llamada), `test_vector_search_sql` (contiene `VECTOR_SEARCH(`, `distance_type => 'COSINE'`, `top_k => 8` y parámetro `@query_embedding`; une con `stg_chunks` para traer `text` y `section_label`), `test_gemini_embedder_dim` marcado `gcp` (requiere `GEMINI_API_KEY`) (`len(vec) == 768`).
+- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** `GeminiEmbedder`: `google.genai.Client(api_key=os.environ["GEMINI_API_KEY"])`, `embed_content(..., config=EmbedContentConfig(task_type=..., output_dimensionality=768))`, normalizar L2. Verificar al implementar el máximo de textos por request y los límites de la capa gratuita de `gemini-embedding-001`, fijar `config.EMBED_BATCH_SIZE` y `GEMINI_MIN_INTERVAL_SECONDS`, y recordar que la capa gratuita puede usar los textos para mejorar productos de Google: aceptable aquí porque el corpus es normativa pública. `score = 1 - distance`.
+- [ ] **Step 4: Run** → PASS. **Step 5: Corrida real:** `radar embed` y `radar load --table raw_embeddings`; anotar n° de chunks, tamaño de la tabla frente a los 10 GB del Sandbox y tiempo total en `docs/decisiones.md`. Confirmar con una consulta real que `VECTOR_SEARCH` sin índice vectorial funciona en el Sandbox; si no, ruling y fallback a similitud coseno calculada con `ML.DISTANCE`/SQL o en Python.
 - [ ] **Step 6: Commit** `feat: embeddings cacheados y VECTOR_SEARCH en BigQuery`
 
 ---
@@ -381,7 +382,7 @@ def test_build_relations_input_short_pdf_no_duplicates(): ...
 def test_extract_relations_with_fake_llm(): ...  # prompt contiene el texto de la página 1; devuelve el schema
 ```
 
-- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** `GeminiClient` con `response_mime_type="application/json"`, `response_schema=schema`, `temperature=0`; reintento 1 vez si la validación Pydantic falla. Prompt: "lista solo las normas que este documento modifica o deroga explícitamente; no incluyas normas solo citadas como contexto". Bootstrap por documento con `RANDOM_SEED`.
+- [ ] **Step 2: Run** → FAIL. **Step 3: Implement.** `GeminiClient` (Gemini API con `GEMINI_API_KEY`, espera mínima entre requests y reintento de 429 con backoff) con `response_mime_type="application/json"`, `response_schema=schema`, `temperature=0`; reintento 1 vez si la validación Pydantic falla. Prompt: "lista solo las normas que este documento modifica o deroga explícitamente; no incluyas normas solo citadas como contexto". Bootstrap por documento con `RANDOM_SEED`.
 - [ ] **Step 4: Run** → PASS.
 - [ ] **Step 5: Corrida real** `radar eval relaciones --desde 2015`: todas las NCG ≥ 2015 con PDF. Salidas: `reports/relaciones_eval.json`, `reports/relaciones_discrepancias.csv`, caché de predicciones en `data/cache/relaciones/{norma_id}.json` (no re-llamar al LLM). Revisar a mano 15 discrepancias y clasificarlas en `docs/decisiones.md` (error LLM / error o vacío de la tabla CMF / referencia ambigua): es la narrativa principal del README.
 - [ ] **Step 6: Commit** `feat: extracción de relaciones con Gemini y evaluación contra columnas CMF`
@@ -441,7 +442,7 @@ def test_extract_relations_with_fake_llm(): ...  # prompt contiene el texto de l
 - [ ] **Step 2: Run** → FAIL (falta golden set y módulos).
 - [ ] **Step 3: Preguntas de grafo automáticas:** `scripts/generar_preguntas_grafo.py` toma 20 normas de `mart_grafo_normas` (estratificadas modifica/deroga/vigencia, `RANDOM_SEED`) y escribe ítems con respuesta determinista.
 - [ ] **Step 4: Preguntas de contenido (trabajo humano, ~4 h):** Julio redacta 40 preguntas sobre NCG recientes de Fintec, bancos y fondos + Ley 21.521, cada una con `expected_sections` verificadas abriendo el PDF. Regla: no mirar los resultados del retriever al redactar (evita sesgo).
-- [ ] **Step 5: Implement** módulos. RAGAS: fijar versión en `pyproject.toml`, juez Gemini vía `langchain-google-vertexai` envuelto en el wrapper LLM/embeddings de ragas (verificar nombres de import en la versión fijada). IC = bootstrap sobre preguntas agrupando las 3 corridas; `run_std` = desviación entre medias de corrida.
+- [ ] **Step 5: Implement** módulos. RAGAS: fijar versión en `pyproject.toml`, juez Gemini vía `langchain-google-genai` (clave AI Studio) envuelto en el wrapper LLM/embeddings de ragas (verificar nombres de import en la versión fijada). IC = bootstrap sobre preguntas agrupando las 3 corridas; `run_std` = desviación entre medias de corrida.
 - [ ] **Step 6: Run** tests → PASS.
 - [ ] **Step 7: Corrida real** `uv run radar eval all` → `reports/eval_report.md` con: métricas de relaciones (Task 8), tabla de recall@k × modo (bm25/vector/hybrid), exact match de citas, accuracy del router, RAGAS con IC, cobertura OCR y limitaciones (golden set sin experto legal). Si `recall@8` sección del híbrido < 0,80, abrir tarea de reranking.
 - [ ] **Step 8: Commit** `feat: golden set y evaluación de retrieval y RAGAS con intervalos`
@@ -451,7 +452,7 @@ def test_extract_relations_with_fake_llm(): ...  # prompt contiene el texto de l
 ### Task 11: Orquestación Dagster, CI y README
 
 **Files:**
-- Create: `orchestration/definitions.py`, `.github/workflows/ci.yml`, `.github/workflows/eval.yml`, `README.md`, `dbt/ci/profiles.yml`
+- Create: `orchestration/definitions.py`, `.github/workflows/ci.yml`, `README.md`, `dbt/ci/profiles.yml`
 - Test: `tests/orchestration/test_definitions.py`
 
 **Interfaces:**
@@ -463,7 +464,7 @@ def test_extract_relations_with_fake_llm(): ...  # prompt contiene el texto de l
 
 - [ ] **Step 1: Tests:** `test_definitions_load` (`defs.get_job_def("daily_ingest")` existe), `test_asset_order` (`bm25_index` depende transitivamente de `cmf_listing_snapshot`), `test_schedule_timezone`.
 - [ ] **Step 2: Run** → FAIL. **Step 3: Implement** con `dagster` + `dagster-dbt` (`DbtProject` apuntando a `dbt/radar_cmf`). **Step 4: Run** → PASS; `uv run dagster dev -f orchestration/definitions.py` y materializar todo una vez a mano.
-- [ ] **Step 5: CI:** `ci.yml` en push/PR: `uv sync`, `ruff check`, `pytest -m "not gcp"`, `dbt parse` con `DBT_PROFILES_DIR=dbt/ci` (perfil BigQuery `method: oauth` con proyecto ficticio; `parse` no conecta). `eval.yml` solo `workflow_dispatch`: auth con `google-github-actions/auth` (Workload Identity Federation), `radar eval all`, sube `reports/` como artifact.
+- [ ] **Step 5: CI:** `ci.yml` en push/PR: `uv sync`, `ruff check`, `pytest -m "not gcp"`, `dbt parse` con `DBT_PROFILES_DIR=dbt/ci` (perfil BigQuery `method: oauth` con proyecto ficticio; `parse` no conecta; CI no usa credenciales). No hay `eval.yml`: la evaluación usa la capa gratuita de Gemini y se corre solo en local; `reports/eval_report.md` se versiona en el repo.
 - [ ] **Step 6: README:** problema, arquitectura (mermaid de la spec actualizado a Dagster), cómo correr, **tabla de resultados copiada de `reports/eval_report.md`**, hallazgos de la fuente (aristas asimétricas, vigencias inconsistentes, discrepancias clasificadas), costo real del mes, disclaimer legal, y "fuera de alcance". Reemplazar el gancho "6 NCG en un mes" por NCG por año calculadas con `mart_vigencia`/`stg_normas`.
 - [ ] **Step 7: Verificación final:** `uv run ruff check . && uv run pytest -m "not gcp"` limpio; CI verde en GitHub; `dbt build` sin errores.
 - [ ] **Step 8: Commit** `feat: orquestación Dagster, CI y README con resultados`
@@ -474,7 +475,7 @@ def test_extract_relations_with_fake_llm(): ...  # prompt contiene el texto de l
 
 | Semana | Tasks | Hito |
 |---|---|---|
-| 1 | 1, 2 | Ingesta incremental y presupuesto GCP activo |
+| 1 | 1, 2 | Ingesta incremental y datasets en BigQuery Sandbox |
 | 2 | 3, 4 | Decisión OCR y chunks |
 | 3–4 | 5, 6 | Grafo/vigencia en dbt, embeddings |
 | 5 | 7, 8 | Retrieval híbrido, evaluación de relaciones |
