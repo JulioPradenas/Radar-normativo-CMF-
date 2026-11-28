@@ -31,3 +31,22 @@ def test_ingest_limits_downloads_and_writes_snapshot(tmp_path, monkeypatch):
     assert {"norma_id", "numero", "fecha", "vigente_fuente", "relations_json"} <= set(snapshot.columns)
     assert (tmp_path / "snapshots" / "ncg_listing_2026-11-28.html").exists()
     assert "5 descargadas" in result.output
+
+
+def test_ingest_skips_pdfs_before_since_year_but_keeps_full_snapshot(tmp_path, monkeypatch):
+    requested: list[str] = []
+
+    def fake_download(records, dest_dir, **kwargs):
+        requested.extend(r.norma_id for r in records)
+        return []
+
+    monkeypatch.setattr(cli, "fetch_listing", lambda *a, **k: FIXTURE.read_text(encoding="utf-8"))
+    monkeypatch.setattr(cli, "download_pdfs", fake_download)
+    monkeypatch.setattr(cli, "today", lambda: date(2026, 11, 28))
+
+    result = runner.invoke(cli.app, ["ingest", "--since-year", "2024", "--data-dir", str(tmp_path)])
+
+    assert result.exit_code == 0, result.output
+    assert requested
+    assert all(int(norma_id.rsplit("_", 1)[1]) >= 2024 for norma_id in requested)
+    assert len(pd.read_parquet(tmp_path / "snapshots" / "normas_2026-11-28.parquet")) == 583

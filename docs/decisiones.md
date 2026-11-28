@@ -16,7 +16,7 @@ Julio fijó que el proyecto corre 100 % gratis, sin cuenta de facturación ni ta
 | `eval.yml` en GitHub Actions con Workload Identity Federation | Eliminado; evaluación solo local, reporte versionado | Cuotas gratuitas de Gemini y sin credenciales GCP en CI |
 
 Riesgos abiertos (se resuelven al implementar, con ruling en el ledger):
-- Límites vigentes de la capa gratuita de Gemini (modelo, RPM, RPD) para extracción de relaciones (~250 NCG desde 2015), embeddings y RAGAS.
+- Límites vigentes de la capa gratuita de Gemini (modelo, RPM, RPD) para extracción de relaciones (~147 NCG desde 2020), embeddings y RAGAS.
 - Que `VECTOR_SEARCH` sin índice funcione en el Sandbox (Task 6).
 - La capa gratuita puede usar los datos enviados para mejorar productos de Google: aceptable, el corpus es normativa pública.
 - El proyecto por defecto de `gcloud` en esta máquina es otro (`csa-obra-jp`): todo comando y cliente de este proyecto pasa el proyecto explícito.
@@ -31,3 +31,14 @@ Ruling: OCR local con Tesseract 5 (gratis) en lugar de Document AI (exige factur
 - Medido: ~1,3 s por página; la calidad sirve para RAG (ruido típico como `N*` por `N°`).
 - Alcance: se hace OCR bajo demanda a las normas que el pipeline pida (vigentes sin capa de texto, y las que use la evaluación de relaciones); las no vigentes escaneadas quedan en el grafo sin chunks. En Task 5, `needs_ocr` en `raw_normas` significa "sin texto utilizable tras intentar OCR".
 - Costo si es incorrecto: el OCR completo de todo el corpus escaneado serían horas de CPU local; el cache evita repetirlo.
+
+## Alcance mínimo (28-nov-2026)
+
+Julio fijó que es un portafolio de muestra: gratis y con el mínimo de CPU y tokens. Recorte:
+
+- Contenido (chunks, embeddings, BM25, extracción de relaciones, golden set) solo para normas desde 2020: 147 NCG (17 + 12 + 28 + 7 con PDF en 2023 + 29 + 28 + 26 por año), todas con capa de texto en la muestra, más Ley 21.521 y DL 3.538 de LeyChile. `config.CONTENT_FROM_YEAR = 2020`; `radar ingest --since-year` baja solo esos PDFs.
+- El grafo y la vigencia siguen completos (583 normas): salen de la tabla CMF, no de los PDFs.
+- OCR: el código queda (Task 3) pero solo se corre sobre 3 a 5 vigentes escaneadas (por ejemplo `ncg_218_2008`) para demostrar el soporte y medir cobertura. No es camino crítico.
+- Evaluación de relaciones: `--desde 2020` (~147 normas) en lugar de `--desde 2015` (más de 300).
+- Limitación a declarar en README y reporte: la búsqueda por contenido cubre desde 2020; las ~150 vigentes de 2008 a 2019 responden solo preguntas de grafo y vigencia.
+- Costo si es incorrecto: preguntas de contenido sobre normas de 2008 a 2019 responden "no indexada"; ampliar el corte a 2016 suma ~30 normas y ~40 min de OCR.

@@ -5,7 +5,7 @@ from typing import Annotated
 import pandas as pd
 import typer
 
-from radar_cmf.config import DATA_DIR
+from radar_cmf.config import CONTENT_FROM_YEAR, DATA_DIR
 from radar_cmf.ingest.cmf_listing import fetch_listing, parse_listing
 from radar_cmf.ingest.pdf_downloader import download_pdfs
 
@@ -26,6 +26,7 @@ def main() -> None:
 @app.command()
 def ingest(
     limit: Annotated[int | None, typer.Option(help="Máximo de PDFs a descargar (más recientes primero)")] = None,
+    since_year: Annotated[int, typer.Option(help="Solo baja PDFs desde este año; el snapshot es completo")] = CONTENT_FROM_YEAR,
     data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
 ) -> None:
     """Descarga la tabla de NCG de la CMF, guarda un snapshot y baja los PDFs que falten."""
@@ -44,7 +45,7 @@ def ingest(
     )
     frame.to_parquet(snapshots_dir / f"normas_{snapshot_date}.parquet", index=False)
 
-    to_download = [r for r in records if r.pdf_url is not None]
+    to_download = [r for r in records if r.pdf_url is not None and r.fecha.year >= since_year]
     if limit is not None:
         to_download = to_download[:limit]
     results = download_pdfs(to_download, data_dir / "pdfs")
