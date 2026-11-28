@@ -48,3 +48,13 @@ Julio fijó que es un portafolio de muestra: gratis y con el mínimo de CPU y to
 - `www.leychile.cl/Consulta/obtxml` ahora responde 401 (exige API-KEY). El mismo XML sigue disponible sin clave en `www.bcn.cl/leychile/consulta/obtxml?opt=7&idNorma=<id>`; `ingest/leychile.py` usa ese host.
 - idNorma verificados: Ley 21.521 = 1187323 (55 artículos); DL 3.538 = 7168 (`CREA LA COMISIÓN PARA EL MERCADO FINANCIERO`, 145 chunks). El 7147 que parece el DL 3.538 es el DL 3.500 (pensiones).
 - Los encabezados de artículo del chunker exigen puntuación o fin de línea tras el número, para que "el artículo 5 de la ley" al inicio de una línea de prosa no parta una sección.
+
+## Carga bronze y dbt (28-nov-2026, Task 5)
+
+Corrida real contra BigQuery Sandbox (`radar ingest` → `radar load` → `dbt build`): 0 errores, 13 pruebas OK y 2 warnings esperados.
+
+- Bronze: `raw_normas` 583 filas, `raw_relaciones` 1.306, `raw_chunks` 4.155 (NCG desde 2020 más Ley 21.521 y DL 3.538). 147 PDFs descargados (121 nuevos).
+- `mart_grafo_normas`: 794 aristas canónicas; 282 asimétricas (279 declaradas solo por la norma emisora, 3 solo por la afectada). La tabla de la CMF no refleja ambos lados de cada relación.
+- `mart_vigencia`: 71 normas inconsistentes. 19 figuran vigentes en la fuente pero otra norma las deroga (las 19 esperadas); 52 figuran No Vigentes sin ninguna norma derogante en la tabla (derogadas por otra vía, por ejemplo una circular o un oficio, o dato faltante).
+- 2 normas en alcance sin texto utilizable (`needs_ocr`): `ncg_544_2025` y `ncg_434_2020`. Se reportan como cobertura faltante; el OCR no se aplica por defecto (`radar load --ocr`).
+- dbt corre con la instalación global (`dbt-core` 1.11 + `dbt-bigquery`, instalada con `uv tool`), perfil OAuth en `dbt/radar_cmf/profiles.yml` (`--profiles-dir dbt/radar_cmf`). No se agregó dbt como dependencia del proyecto para no sumar peso; se reevalúa en la Task 11 (Dagster y CI).

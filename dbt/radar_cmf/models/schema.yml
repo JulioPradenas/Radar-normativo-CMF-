@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_normas
+    columns:
+      - name: norma_id
+        tests: [unique, not_null]
+  - name: stg_chunks
+    columns:
+      - name: chunk_id
+        tests: [unique, not_null]
+  - name: mart_grafo_normas
+    columns:
+      - name: edge_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: [modifica, deroga]
+      - name: from_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_normas')
+                field: norma_id
+              config:
+                where: "from_id LIKE 'ncg_%'"
+  - name: mart_vigencia
+    columns:
+      - name: norma_id
+        tests: [unique, not_null]

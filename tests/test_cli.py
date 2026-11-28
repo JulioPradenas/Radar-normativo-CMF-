@@ -50,3 +50,22 @@ def test_ingest_skips_pdfs_before_since_year_but_keeps_full_snapshot(tmp_path, m
     assert requested
     assert all(int(norma_id.rsplit("_", 1)[1]) >= 2024 for norma_id in requested)
     assert len(pd.read_parquet(tmp_path / "snapshots" / "normas_2026-11-28.parquet")) == 583
+
+
+def test_load_builds_three_tables_from_latest_snapshot(tmp_path, monkeypatch):
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    (snapshots / "ncg_listing_2026-11-28.html").write_text(FIXTURE.read_text(encoding="utf-8"), encoding="utf-8")
+    loaded: dict[str, pd.DataFrame] = {}
+    monkeypatch.setattr(cli, "load_dataframe", lambda frame, table, client=None: loaded.setdefault(table, frame) is frame and len(frame))
+    monkeypatch.setattr(
+        cli, "fetch_ley_xml", lambda id_norma: (Path(__file__).parent / "fixtures" / "leychile_21521.xml").read_text(encoding="utf-8")
+    )
+
+    result = runner.invoke(cli.app, ["load", "--data-dir", str(tmp_path)])
+
+    assert result.exit_code == 0, result.output
+    assert set(loaded) == {"raw_normas", "raw_relaciones", "raw_chunks"}
+    assert len(loaded["raw_normas"]) == 583
+    assert {"ley_21521", "dl_3538"} <= set(loaded["raw_chunks"]["norma_id"])
+    assert (tmp_path / "leyes" / "ley_21521.xml").exists()

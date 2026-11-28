@@ -1,0 +1,27 @@
+[
+  {
+    "name": "source_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "target_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "relation_type",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "target_fecha",
+    "type": "DATE",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "snapshot_date",
+    "type": "DATE",
+    "mode": "NULLABLE"
+  }
+]

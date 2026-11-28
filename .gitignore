@@ -7,3 +7,5 @@ data/
 *.part
 .env
 .DS_Store
+dbt/radar_cmf/target/
+dbt/radar_cmf/logs/

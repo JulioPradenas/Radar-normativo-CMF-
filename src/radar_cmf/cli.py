@@ -5,9 +5,13 @@ from typing import Annotated
 import pandas as pd
 import typer
 
-from radar_cmf.config import CONTENT_FROM_YEAR, DATA_DIR
+from radar_cmf.config import CONTENT_FROM_YEAR, DATA_DIR, LEYES_BASE
 from radar_cmf.ingest.cmf_listing import fetch_listing, parse_listing
+from radar_cmf.ingest.leychile import fetch_ley_xml
 from radar_cmf.ingest.pdf_downloader import download_pdfs
+from radar_cmf.load.bigquery_loader import chunks_to_frame, load_dataframe, records_to_frames
+from radar_cmf.load.content import build_corpus, no_ocr
+from radar_cmf.parse.ocr import ocr_pages
 
 SNAPSHOT_FIELDS = ("norma_id", "tipo", "numero", "fecha", "titulo", "pdf_url", "vigente_fuente")
 
@@ -57,3 +61,33 @@ def ingest(
     for result in results:
         if result.status == "failed":
             typer.echo(f"  fallida: {result.norma_id}: {result.error}")
+
+
+def _ley_xmls(data_dir: Path) -> dict[str, str]:
+    """XML of the base laws, fetched once and cached in data/leyes/."""
+    leyes_dir = data_dir / "leyes"
+    leyes_dir.mkdir(parents=True, exist_ok=True)
+    xmls = {}
+    for norma_id, id_norma in LEYES_BASE.items():
+        path = leyes_dir / f"{norma_id}.xml"
+        if not path.exists():
+            path.write_text(fetch_ley_xml(id_norma), encoding="utf-8")
+        xmls[norma_id] = path.read_text(encoding="utf-8")
+    return xmls
+
+
+@app.command()
+def load(
+    ocr: Annotated[bool, typer.Option(help="Aplica OCR local a PDFs en alcance sin capa de texto (lento)")] = False,
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
+) -> None:
+    """Carga a BigQuery (bronze) el último snapshot, sus relaciones y los chunks del alcance de contenido."""
+    html_path = max((data_dir / "snapshots").glob("ncg_listing_*.html"))
+    snapshot_date = date.fromisoformat(html_path.stem.removeprefix("ncg_listing_"))
+    records = parse_listing(html_path.read_text(encoding="utf-8"))
+
+    chunks, ocr_flags = build_corpus(records, data_dir / "pdfs", _ley_xmls(data_dir), ocr_fn=ocr_pages if ocr else no_ocr)
+    normas, relaciones = records_to_frames(records, snapshot_date, ocr_flags)
+    for table, frame in (("raw_normas", normas), ("raw_relaciones", relaciones), ("raw_chunks", chunks_to_frame(chunks))):
+        typer.echo(f"{table}: {load_dataframe(frame, table)} filas")
+    typer.echo(f"{sum(ocr_flags.values())} normas en alcance sin texto utilizable (needs_ocr)")
