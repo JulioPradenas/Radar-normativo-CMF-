@@ -1,0 +1,13 @@
+CMF_BASE_URL = "https://www.cmfchile.cl"
+CMF_LISTING_URL = f"{CMF_BASE_URL}/institucional/legislacion_normativa/normativa2.php?tiponorma={{tipo}}&hidden_mercado=%25"
+
+BROWSER_HEADERS: dict[str, str] = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "es-CL,es;q=0.9",
+}
+
+REQUEST_DELAY_SECONDS = 2.0
+RANDOM_SEED = 42
