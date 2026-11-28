@@ -27,3 +27,9 @@ class NormaRecord(BaseModel):
     pdf_url: str | None
     vigente_fuente: bool
     relations: list[Relation]
+
+
+class PageText(BaseModel):
+    norma_id: str
+    page_number: int
+    text: str

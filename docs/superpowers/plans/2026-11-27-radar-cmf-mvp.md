@@ -211,6 +211,8 @@ def test_other_prefixes_kept(records):
 - [ ] **Step 2: Run** → FAIL. **Step 3: Implement** con `pypdf.PdfReader`. **Step 4: Run** → PASS.
 - [ ] **Step 5: Muestreo real:** `scripts/muestrear_pdfs.py` toma 20 normas con PDF estratificadas por década (`RANDOM_SEED`), descarga las que falten y escribe `reports/muestreo_ocr.csv` (`norma_id, decada, paginas, text_layer_ratio, needs_ocr`). Run: `uv run python scripts/muestrear_pdfs.py`.
 - [ ] **Step 6: Gate de decisión** (anotar resultado en `docs/decisiones.md`): si `needs_ocr` > 20 % de la muestra → abrir mini-plan de OCR con Document AI antes de Task 4 (con estimación de costo por página). Si ≤ 20 % → seguir; esas normas quedan `needs_ocr=True`, sin chunks, y se reportan como cobertura faltante.
+- [x] **Resultado del gate (28-nov):** 80 % de la muestra sin capa de texto; Document AI queda descartado (exige facturación) y se implementa OCR local con Tesseract: `src/radar_cmf/parse/ocr.py` con `ocr_pages(pdf_path: Path, norma_id: str, cache_dir: Path = OCR_CACHE_DIR) -> list[PageText]` y `load_pages(pdf_path: Path, norma_id: str, ocr_fn: OcrFn = ocr_pages) -> tuple[list[PageText], bool]` (`ocr_used`). **Las Tasks 4, 5 y 8 consumen `load_pages`, no `extract_pages`.** Detalle y medidas en `docs/decisiones.md`. Datos de idioma en `data/tessdata/` (ver `docs/gcp_setup.md`).
+
 - [ ] **Step 7: Commit** `feat: extracción de texto de PDFs y muestreo de OCR`
 
 ---

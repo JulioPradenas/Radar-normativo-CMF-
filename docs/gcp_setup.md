@@ -25,3 +25,12 @@ Verificado: ambos en `US`, `defaultTableExpirationMs = 5184000000` (60 días, el
 ## Gemini API
 
 Clave gratuita de Google AI Studio (sin tarjeta) en `.env` como `GEMINI_API_KEY` (ver `.env.example`). Se necesita desde Task 6.
+
+## OCR local (Tesseract)
+
+Requiere `tesseract` (ya instalado con Homebrew) y el idioma español en `data/tessdata/` (ignorado por git):
+
+```bash
+mkdir -p data/tessdata
+curl -sSL -o data/tessdata/spa.traineddata https://github.com/tesseract-ocr/tessdata_fast/raw/main/spa.traineddata
+```

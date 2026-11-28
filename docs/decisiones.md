@@ -20,3 +20,14 @@ Riesgos abiertos (se resuelven al implementar, con ruling en el ledger):
 - Que `VECTOR_SEARCH` sin índice funcione en el Sandbox (Task 6).
 - La capa gratuita puede usar los datos enviados para mejorar productos de Google: aceptable, el corpus es normativa pública.
 - El proyecto por defecto de `gcloud` en esta máquina es otro (`csa-obra-jp`): todo comando y cliente de este proyecto pasa el proyecto explícito.
+
+## OCR (28-nov-2026, gate de la Task 3)
+
+Muestreo de 20 NCG estratificadas por década (`reports/muestreo_ocr.csv`) más 10 de 2016-2020: **16 de 20 (80 %) sin capa de texto en la muestra estratificada**, muy sobre el umbral de 20 %. Escaneadas: todo hasta 2015; 5 de 6 entre 2016 y 2019; con texto: 2020 en adelante y 1 de 6 en 2016-2019. No hay año de corte limpio, y entre 2014 y 2019 hay ~70 NCG vigentes, así que descartarlas dejaba el corpus sin buena parte de la normativa en uso.
+
+Ruling: OCR local con Tesseract 5 (gratis) en lugar de Document AI (exige facturación).
+- `parse/ocr.py`: `ocr_pages` (pypdfium2 a 200 DPI + pytesseract `spa`, cache en `data/ocr/{norma_id}.json`) y `load_pages` (capa de texto si existe, OCR si no; PDF corrupto devuelve `([], False)`).
+- Datos de idioma: `spa.traineddata` (tessdata_fast, 2,3 MB) en `data/tessdata/` (ignorado por git; se baja de `github.com/tesseract-ocr/tessdata_fast`). No se instaló nada en el sistema.
+- Medido: ~1,3 s por página; la calidad sirve para RAG (ruido típico como `N*` por `N°`).
+- Alcance: se hace OCR bajo demanda a las normas que el pipeline pida (vigentes sin capa de texto, y las que use la evaluación de relaciones); las no vigentes escaneadas quedan en el grafo sin chunks. En Task 5, `needs_ocr` en `raw_normas` significa "sin texto utilizable tras intentar OCR".
+- Costo si es incorrecto: el OCR completo de todo el corpus escaneado serían horas de CPU local; el cache evita repetirlo.
