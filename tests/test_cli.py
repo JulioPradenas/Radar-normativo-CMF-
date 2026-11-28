@@ -1,0 +1,33 @@
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+from typer.testing import CliRunner
+
+from radar_cmf import cli
+from radar_cmf.ingest.pdf_downloader import DownloadResult
+
+FIXTURE = Path(__file__).parent / "fixtures" / "cmf_ncg_listing_2026-11-27.html"
+runner = CliRunner()
+
+
+def test_ingest_limits_downloads_and_writes_snapshot(tmp_path, monkeypatch):
+    requested: list[str] = []
+
+    def fake_download(records, dest_dir, **kwargs):
+        requested.extend(r.norma_id for r in records)
+        return [DownloadResult(norma_id=r.norma_id, path=dest_dir / f"{r.norma_id}.pdf", sha256="x", status="downloaded") for r in records]
+
+    monkeypatch.setattr(cli, "fetch_listing", lambda *a, **k: FIXTURE.read_text(encoding="utf-8"))
+    monkeypatch.setattr(cli, "download_pdfs", fake_download)
+    monkeypatch.setattr(cli, "today", lambda: date(2026, 11, 28))
+
+    result = runner.invoke(cli.app, ["ingest", "--limit", "5", "--data-dir", str(tmp_path)])
+
+    assert result.exit_code == 0, result.output
+    assert requested == ["ncg_583_2026", "ncg_582_2026", "ncg_581_2026", "ncg_580_2026", "ncg_579_2026"]
+    snapshot = pd.read_parquet(tmp_path / "snapshots" / "normas_2026-11-28.parquet")
+    assert len(snapshot) == 583
+    assert {"norma_id", "numero", "fecha", "vigente_fuente", "relations_json"} <= set(snapshot.columns)
+    assert (tmp_path / "snapshots" / "ncg_listing_2026-11-28.html").exists()
+    assert "5 descargadas" in result.output

@@ -1,10 +1,13 @@
 import re
+import time
 from datetime import date, datetime
 from urllib.parse import urljoin
 
+import requests
 from bs4 import BeautifulSoup, Tag
+from tenacity import Retrying, retry_if_exception_type, stop_after_attempt, wait_exponential
 
-from radar_cmf.config import CMF_LISTING_URL
+from radar_cmf.config import BROWSER_HEADERS, CMF_LISTING_URL
 from radar_cmf.models import NormaRecord, Relation, RelationType
 
 N_COLUMNS = 18
@@ -16,6 +19,9 @@ RELATION_COLUMNS: dict[int, RelationType] = {
     15: RelationType.DEROGADA_POR,
 }
 VIGENCIA_COLUMN = 17
+
+REQUEST_TIMEOUT_SECONDS = 30
+MAX_ATTEMPTS = 3
 
 PDF_STEM_RE = re.compile(r"/([a-z]+_\d+_\d{4})\.pdf$", re.IGNORECASE)
 DATE_RE = re.compile(r"\d{2}/\d{2}/\d{4}")
@@ -83,3 +89,41 @@ def parse_listing(html: str) -> list[NormaRecord]:
             continue
         records.append(_parse_row(cells))
     return records
+
+
+class CmfBlockedError(RuntimeError):
+    """The CMF site answered 403: retrying would only make the block worse."""
+
+
+class ServerError(RuntimeError):
+    """The CMF site answered 5xx."""
+
+
+_retry_sleep = time.sleep
+
+
+def get_with_retries(url: str, session: requests.Session | None = None) -> requests.Response:
+    session = session or requests.Session()
+
+    def attempt() -> requests.Response:
+        response = session.get(url, headers=BROWSER_HEADERS, timeout=REQUEST_TIMEOUT_SECONDS)
+        if response.status_code == 403:
+            raise CmfBlockedError(f"403 from {url}")
+        if response.status_code >= 500:
+            raise ServerError(f"{response.status_code} from {url}")
+        response.raise_for_status()
+        return response
+
+    retrying = Retrying(
+        retry=retry_if_exception_type((requests.Timeout, requests.ConnectionError, ServerError)),
+        stop=stop_after_attempt(MAX_ATTEMPTS),
+        wait=wait_exponential(min=2),
+        sleep=lambda seconds: _retry_sleep(seconds),
+        reraise=True,
+    )
+    return retrying(attempt)
+
+
+def fetch_listing(tipo: str = "NCG", session: requests.Session | None = None) -> str:
+    response = get_with_retries(CMF_LISTING_URL.format(tipo=tipo), session)
+    return response.content.decode("utf-8", errors="replace")
