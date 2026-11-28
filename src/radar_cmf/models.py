@@ -1,5 +1,6 @@
 from datetime import date
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import BaseModel
 
@@ -32,4 +33,22 @@ class NormaRecord(BaseModel):
 class PageText(BaseModel):
     norma_id: str
     page_number: int
+    text: str
+
+
+class NormaRef(BaseModel):
+    tipo: Literal["NCG", "CIR", "OFC", "OFO", "LEY", "DL"]
+    numero: int
+
+    @property
+    def key(self) -> str:
+        return f"{self.tipo}-{self.numero}"
+
+
+class Chunk(BaseModel):
+    chunk_id: str
+    norma_id: str
+    section_label: str
+    ordinal: int
+    page_start: int
     text: str

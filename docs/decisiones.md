@@ -42,3 +42,9 @@ Julio fijó que es un portafolio de muestra: gratis y con el mínimo de CPU y to
 - Evaluación de relaciones: `--desde 2020` (~147 normas) en lugar de `--desde 2015` (más de 300).
 - Limitación a declarar en README y reporte: la búsqueda por contenido cubre desde 2020; las ~150 vigentes de 2008 a 2019 responden solo preguntas de grafo y vigencia.
 - Costo si es incorrecto: preguntas de contenido sobre normas de 2008 a 2019 responden "no indexada"; ampliar el corte a 2016 suma ~30 normas y ~40 min de OCR.
+
+## LeyChile (28-nov-2026, Task 4)
+
+- `www.leychile.cl/Consulta/obtxml` ahora responde 401 (exige API-KEY). El mismo XML sigue disponible sin clave en `www.bcn.cl/leychile/consulta/obtxml?opt=7&idNorma=<id>`; `ingest/leychile.py` usa ese host.
+- idNorma verificados: Ley 21.521 = 1187323 (55 artículos); DL 3.538 = 7168 (`CREA LA COMISIÓN PARA EL MERCADO FINANCIERO`, 145 chunks). El 7147 que parece el DL 3.538 es el DL 3.500 (pensiones).
+- Los encabezados de artículo del chunker exigen puntuación o fin de línea tras el número, para que "el artículo 5 de la ley" al inicio de una línea de prosa no parta una sección.

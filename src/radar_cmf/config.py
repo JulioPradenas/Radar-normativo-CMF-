@@ -13,6 +13,9 @@ REQUEST_DELAY_SECONDS = 2.0
 RANDOM_SEED = 42
 CONTENT_FROM_YEAR = 2020
 
+# idNorma de LeyChile: Ley 21.521 (Fintec) y Decreto Ley 3.538 (ley orgánica de la CMF).
+LEYES_BASE: dict[str, int] = {"ley_21521": 1187323, "dl_3538": 7168}
+
 DATA_DIR = Path("data")
 
 GCP_PROJECT = "keen-bazaar-495322-k5"
