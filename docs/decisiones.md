@@ -90,3 +90,9 @@ Limitaciones a declarar en el README: n = 26, `gemini-3.5-flash` (los modelos `g
 - Ruta grafo: el LLM solo redacta a partir de hechos de `mart_grafo_normas` y `stg_normas`; las citas se fijan por código ("Tabla de normativa CMF"). Si la norma no está en el corpus, se responde sin llamar al LLM.
 - Ruta contenido: las citas del LLM se validan contra los chunks recuperados; las inventadas se descartan y, si no queda ninguna, se responde con el mensaje de falta de respaldo. Toda respuesta termina con el disclaimer.
 - Limitación: el estado "Vigente" proviene de la columna CMF (`vigente_fuente`), no de un cálculo propio.
+
+## Evaluación de retrieval y juez
+
+- Golden set de 27 preguntas (13 de contenido redactadas por el asistente a partir del texto indexado, 14 de grafo generadas de la tabla CMF con semilla fija), en vez de 50-80: es un portafolio y cada pregunta consume cuota de Gemini.
+- Sin la librería RAGAS: un juez LLM (una llamada por pregunta) con las definiciones de faithfulness, answer_relevancy y context_precision; una sola corrida, IC bootstrap sobre preguntas. Evita una dependencia pesada y ~10x llamadas.
+- Limitación: las preguntas de contenido se escribieron mirando el texto, por lo que el recall (1,00 desde k=3) está inflado; el juez y el generador son el mismo modelo.

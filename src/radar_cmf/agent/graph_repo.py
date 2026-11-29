@@ -6,6 +6,13 @@ from pydantic import BaseModel
 from radar_cmf.config import BQ_DATASET_MARTS, BQ_LOCATION, GCP_PROJECT
 from radar_cmf.models import NormaRecord, NormaRef
 
+EDGE_KINDS = {
+    "modifica": ("modifica", False),
+    "modificada_por": ("modifica", True),
+    "deroga": ("deroga", False),
+    "derogada_por": ("deroga", True),
+}
+
 
 class GraphFact(BaseModel):
     norma_id: str
@@ -36,9 +43,9 @@ class InMemoryGraphRepo:
         self.edges: dict[str, set[tuple[str, str]]] = {"modifica": set(), "deroga": set()}
         for record in records:
             for relation in record.relations:
-                kind = relation.relation_type.value.removesuffix("_por")
+                kind, inverse = EDGE_KINDS[relation.relation_type.value]
                 pair = (record.norma_id, relation.target_id)
-                self.edges[kind].add(pair if not relation.relation_type.value.endswith("_por") else pair[::-1])
+                self.edges[kind].add(pair[::-1] if inverse else pair)
 
     def facts(self, refs: list[NormaRef]) -> list[GraphFact]:
         facts = []

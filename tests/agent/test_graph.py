@@ -71,3 +71,22 @@ def test_content_route_with_invented_citation_gives_no_evidence():
     llm = FakeLlm([Answer(text="Inventado.", citations=[Citation(norma_id="ncg_1_2020", section_label="Artículo 1")])])
     result = build_agent(SpyRetriever([chunk]), llm, REPO).invoke({"question": "¿Qué debe reportar un proveedor?"})["answer"]
     assert result.text.startswith(NO_EVIDENCE_MESSAGE) and result.citations == []
+
+
+def test_inmemory_repo_reads_inverse_declarations():
+    repo = InMemoryGraphRepo(
+        [
+            record(
+                "ncg_10_2024",
+                10,
+                True,
+                [Relation(source_id="ncg_10_2024", target_id="ncg_20_2024", relation_type=RelationType.MODIFICADA_POR, target_fecha=None)],
+            ),
+            record("ncg_20_2024", 20, True),
+        ]
+    )
+    from radar_cmf.models import NormaRef
+
+    fact = repo.facts([NormaRef(tipo="NCG", numero=10)])[0]
+    assert fact.modificada_por == ["ncg_20_2024"]
+    assert repo.facts([NormaRef(tipo="NCG", numero=20)])[0].modifica == ["ncg_10_2024"]

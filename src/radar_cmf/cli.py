@@ -9,9 +9,13 @@ import typer
 from radar_cmf.agent.citations import Answer
 from radar_cmf.agent.graph import build_agent
 from radar_cmf.agent.graph_repo import BigQueryGraphRepo
+from radar_cmf.agent.router import route_question
 from radar_cmf.config import CONTENT_FROM_YEAR, DATA_DIR, EMBEDDING_MODEL, LEYES_BASE
 from radar_cmf.embed.embedder import GeminiEmbedder, embed_chunks
-from radar_cmf.evaluation.relations_eval import discrepancies, evaluate_relations, truth_from_records
+from radar_cmf.evaluation.judge_eval import run_judge
+from radar_cmf.evaluation.relations_eval import RelationMetrics, discrepancies, evaluate_relations, truth_from_records
+from radar_cmf.evaluation.report import write_report
+from radar_cmf.evaluation.retrieval_eval import GoldenItem, citation_exact_match, load_golden_set, run_retrieval_eval
 from radar_cmf.extraction.relations import ExtractedRelations, extract_relations
 from radar_cmf.ingest.cmf_listing import fetch_listing, parse_listing
 from radar_cmf.ingest.leychile import fetch_ley_xml
@@ -179,3 +183,103 @@ def eval_relaciones(
             f"{m.relation_type}: precisión {m.precision:.2f}, recall {m.recall:.2f}, F1 {m.f1:.2f} "
             f"[{m.ci_f1[0]:.2f}-{m.ci_f1[1]:.2f}], {m.n_docs} normas, {m.n_excluded_ocr} excluidas por OCR"
         )
+
+
+GOLDEN_PATH = Path("eval/golden_set.yaml")
+
+
+def _golden(path: Path) -> list[GoldenItem]:
+    return load_golden_set(path)
+
+
+def _cached_vector_fn(embedder: GeminiEmbedder, candidates: int = 30):
+    cache: dict[str, list] = {}
+
+    def search(query: str, k: int):
+        if query not in cache:
+            cache[query] = vector_search(query, embedder, candidates)
+        return cache[query][:k]
+
+    return search
+
+
+def _retrievers(chunks) -> dict[str, HybridRetriever]:
+    bm25, vector_fn = Bm25Index.build(chunks), _cached_vector_fn(GeminiEmbedder())
+    return {mode: HybridRetriever(bm25, vector_fn, mode=mode) for mode in ("bm25", "vector", "hybrid")}
+
+
+@eval_app.command("retrieval")
+def eval_retrieval(
+    golden: Annotated[Path, typer.Option(help="Golden set")] = GOLDEN_PATH,
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
+    reports_dir: Annotated[Path, typer.Option(help="Carpeta de reportes")] = Path("reports"),
+) -> None:
+    """recall@k por modo (bm25/vector/hybrid), accuracy del router y exact match de citas del agente."""
+    items = _golden(golden)
+    _, records = _latest_snapshot(data_dir)
+    chunks, _ = build_corpus(records, data_dir / "pdfs", _ley_xmls(data_dir))
+    retrievers = _retrievers(chunks)
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    frame = run_retrieval_eval(items, retrievers)
+    frame.to_csv(reports_dir / "retrieval_eval.csv", index=False)
+
+    cache_path = data_dir / "cache" / "eval_answers.json"
+    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    agent = build_agent(retrievers["hybrid"], GeminiClient(), BigQueryGraphRepo())
+    for item in items:
+        if item.id not in cache:
+            state = agent.invoke({"question": item.question})
+            cache[item.id] = {"answer": state["answer"].model_dump(), "contexts": [c.text for c in state["contexts"]]}
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cache_path.write_text(json.dumps(cache, ensure_ascii=False))
+    router = sum(route_question(i.question)[0] == i.route for i in items) / len(items)
+    match = sum(citation_exact_match(Answer(**cache[i.id]["answer"]), i.expected_sections) for i in items) / len(items)
+    (reports_dir / "agente_eval.json").write_text(json.dumps({"router_accuracy": router, "citation_exact_match": match}, indent=2))
+    typer.echo(frame.pivot_table(index=["level", "mode"], columns="k", values="recall").round(2).to_string())
+    typer.echo(f"router accuracy {router:.2f}; exact match de citas {match:.2f}")
+
+
+@eval_app.command("ragas")
+def eval_ragas(
+    golden: Annotated[Path, typer.Option(help="Golden set")] = GOLDEN_PATH,
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
+    reports_dir: Annotated[Path, typer.Option(help="Carpeta de reportes")] = Path("reports"),
+) -> None:
+    """Juez LLM estilo RAGAS (faithfulness, answer_relevancy, context_precision) sobre las preguntas de contenido."""
+    cache = json.loads((data_dir / "cache" / "eval_answers.json").read_text())
+    samples = [
+        {
+            "question": i.question,
+            "reference": i.reference_answer,
+            "answer": cache[i.id]["answer"]["text"],
+            "contexts": cache[i.id]["contexts"],
+        }
+        for i in _golden(golden)
+        if i.route == "contenido"
+    ]
+    frame = run_judge(samples, GeminiClient())
+    frame.to_csv(reports_dir / "ragas_eval.csv", index=False)
+    typer.echo(frame.round(2).to_string(index=False))
+
+
+@eval_app.command("report")
+def eval_report(reports_dir: Annotated[Path, typer.Option(help="Carpeta de reportes")] = Path("reports")) -> None:
+    """Arma reports/eval_report.md con los resultados ya calculados."""
+    relations = [RelationMetrics(**m) for m in json.loads((reports_dir / "relaciones_eval.json").read_text())]
+    agent = json.loads((reports_dir / "agente_eval.json").read_text())
+    write_report(
+        reports_dir / "eval_report.md",
+        relations,
+        pd.read_csv(reports_dir / "retrieval_eval.csv"),
+        pd.read_csv(reports_dir / "ragas_eval.csv"),
+        agent["router_accuracy"],
+        agent["citation_exact_match"],
+    )
+    typer.echo(f"{reports_dir / 'eval_report.md'} escrito")
+
+
+@eval_app.command("all")
+def eval_all(ctx: typer.Context) -> None:
+    """Retrieval, juez y reporte (las relaciones se calculan aparte con `eval relaciones`)."""
+    for command in (eval_retrieval, eval_ragas, eval_report):
+        ctx.invoke(command)
