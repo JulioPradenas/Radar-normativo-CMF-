@@ -36,7 +36,7 @@ Ruling: OCR local con Tesseract 5 (gratis) en lugar de Document AI (exige factur
 
 Julio fijó que es un portafolio de muestra: gratis y con el mínimo de CPU y tokens. Recorte:
 
-- Contenido (chunks, embeddings, BM25, extracción de relaciones, golden set) solo para normas desde 2020: 147 NCG (17 + 12 + 28 + 7 con PDF en 2023 + 29 + 28 + 26 por año), todas con capa de texto en la muestra, más Ley 21.521 y DL 3.538 de LeyChile. `config.CONTENT_FROM_YEAR = 2020`; `radar ingest --since-year` baja solo esos PDFs.
+- Contenido (chunks, embeddings, BM25, extracción de relaciones, golden set) solo para normas desde 2020 (ver recorte posterior a 2026 en "Embeddings"): 147 NCG (17 + 12 + 28 + 7 con PDF en 2023 + 29 + 28 + 26 por año), todas con capa de texto en la muestra, más Ley 21.521 y DL 3.538 de LeyChile. `config.CONTENT_FROM_YEAR = 2020`; `radar ingest --since-year` baja solo esos PDFs.
 - El grafo y la vigencia siguen completos (583 normas): salen de la tabla CMF, no de los PDFs.
 - OCR: el código queda (Task 3) pero solo se corre sobre 3 a 5 vigentes escaneadas (por ejemplo `ncg_218_2008`) para demostrar el soporte y medir cobertura. No es camino crítico.
 - Evaluación de relaciones: `--desde 2020` (~147 normas) en lugar de `--desde 2015` (más de 300).
@@ -58,3 +58,11 @@ Corrida real contra BigQuery Sandbox (`radar ingest` → `radar load` → `dbt b
 - `mart_vigencia`: 71 normas inconsistentes. 19 figuran vigentes en la fuente pero otra norma las deroga (las 19 esperadas); 52 figuran No Vigentes sin ninguna norma derogante en la tabla (derogadas por otra vía, por ejemplo una circular o un oficio, o dato faltante).
 - 2 normas en alcance sin texto utilizable (`needs_ocr`): `ncg_544_2025` y `ncg_434_2020`. Se reportan como cobertura faltante; el OCR no se aplica por defecto (`radar load --ocr`).
 - dbt corre con la instalación global (`dbt-core` 1.11 + `dbt-bigquery`, instalada con `uv tool`), perfil OAuth en `dbt/radar_cmf/profiles.yml` (`--profiles-dir dbt/radar_cmf`). No se agregó dbt como dependencia del proyecto para no sumar peso; se reevalúa en la Task 11 (Dagster y CI).
+
+## Embeddings y recorte a 2026 (29-nov-2026, Task 6)
+
+- La capa gratuita de `gemini-embedding-001` permite 1.000 requests por día y cada texto cuenta como una. Con 4.155 chunks (NCG desde 2020 más dos leyes) se agotó en la primera corrida (980 embeddings) y el resto habría tomado ~5 días. Se probó embeddings locales con `fastembed` y `paraphrase-multilingual-mpnet-base-v2`, pero en CPU tardaba demasiado y se descartó.
+- Ruling: se reduce el corpus en vez de cambiar de modelo. `CONTENT_FROM_YEAR = 2026` (26 NCG, 941 chunks) más Ley 21.521 (127 chunks); el DL 3.538 queda fuera (idNorma 7168). Total 1.068 chunks. Los 941 de 2026 ya estaban en la caché, así que solo se llamó a Gemini para los 127 de la ley.
+- Subir `CONTENT_FROM_YEAR` es solo cambiar la constante y repetir `radar ingest`, `radar load` y `radar embed` (la caché por hash evita recalcular); cada 1.000 chunks nuevos cuesta un día de cuota.
+- Consecuencia a declarar: la búsqueda por contenido cubre solo NCG de 2026; el grafo y la vigencia cubren las 583 normas. La evaluación de relaciones (Task 8) usa las mismas 26 normas, así que sus intervalos serán anchos.
+- `VECTOR_SEARCH` sin índice vectorial funciona en el Sandbox (fuerza bruta sobre 1.068 vectores de 768 dimensiones), con `score = 1 - distancia coseno`. Consulta de prueba sobre financiamiento colectivo devolvió fragmentos relevantes de `ncg_558_2026` y `ncg_559_2026` con scores ~0,74.

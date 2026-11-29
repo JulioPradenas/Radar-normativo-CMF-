@@ -11,10 +11,10 @@ BROWSER_HEADERS: dict[str, str] = {
 
 REQUEST_DELAY_SECONDS = 2.0
 RANDOM_SEED = 42
-CONTENT_FROM_YEAR = 2020
+CONTENT_FROM_YEAR = 2026
 
-# idNorma de LeyChile: Ley 21.521 (Fintec) y Decreto Ley 3.538 (ley orgánica de la CMF).
-LEYES_BASE: dict[str, int] = {"ley_21521": 1187323, "dl_3538": 7168}
+# idNorma de LeyChile: Ley 21.521 (Fintec). El DL 3.538 (ley orgánica de la CMF) es idNorma 7168 y queda fuera por tamaño.
+LEYES_BASE: dict[str, int] = {"ley_21521": 1187323}
 
 DATA_DIR = Path("data")
 
@@ -27,3 +27,9 @@ BQ_TABLE_EXPIRATION_SECONDS = 60 * 24 * 3600
 TESSDATA_DIR = DATA_DIR / "tessdata"
 OCR_CACHE_DIR = DATA_DIR / "ocr"
 OCR_DPI = 200
+
+# Gemini free tier allows 1,000 embedding requests per day (one per text), so the corpus must stay around that size.
+EMBEDDING_MODEL = "gemini-embedding-001"
+EMBEDDING_DIM = 768
+EMBED_BATCH_SIZE = 20
+GEMINI_EMBED_MIN_INTERVAL_SECONDS = 16.0

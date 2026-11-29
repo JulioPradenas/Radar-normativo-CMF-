@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from radar_cmf.config import CONTENT_FROM_YEAR
 from radar_cmf.ingest.cmf_listing import parse_listing
 from radar_cmf.load.bigquery_loader import chunks_to_frame, load_dataframe, records_to_frames
 from radar_cmf.models import Chunk
@@ -49,8 +50,8 @@ def test_ocr_norma_flagged_in_normas_frame(records):
 def test_content_scope_follows_content_from_year(records):
     normas, _ = records_to_frames(records, SNAPSHOT, ocr_flags={})
     in_scope = normas.loc[normas["content_in_scope"], "norma_id"]
-    assert in_scope.str.extract(r"_(\d{4})$")[0].astype(int).ge(2020).all()
-    assert len(in_scope) == sum(record.fecha.year >= 2020 for record in records)
+    assert in_scope.str.extract(r"_(\d{4})$")[0].astype(int).ge(CONTENT_FROM_YEAR).all()
+    assert len(in_scope) == sum(record.fecha.year >= CONTENT_FROM_YEAR for record in records)
 
 
 def test_chunks_frame_columns():

@@ -67,5 +67,26 @@ def test_load_builds_three_tables_from_latest_snapshot(tmp_path, monkeypatch):
     assert result.exit_code == 0, result.output
     assert set(loaded) == {"raw_normas", "raw_relaciones", "raw_chunks"}
     assert len(loaded["raw_normas"]) == 583
-    assert {"ley_21521", "dl_3538"} <= set(loaded["raw_chunks"]["norma_id"])
+    assert {"ley_21521"} <= set(loaded["raw_chunks"]["norma_id"])
     assert (tmp_path / "leyes" / "ley_21521.xml").exists()
+
+
+def test_embed_caches_and_loads_raw_embeddings(tmp_path, monkeypatch):
+    from radar_cmf.embed.embedder import FakeEmbedder
+
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    (snapshots / "ncg_listing_2026-11-28.html").write_text(FIXTURE.read_text(encoding="utf-8"), encoding="utf-8")
+    loaded: dict[str, pd.DataFrame] = {}
+    monkeypatch.setattr(cli, "load_dataframe", lambda frame, table, client=None: loaded.setdefault(table, frame) is frame and len(frame))
+    monkeypatch.setattr(
+        cli, "fetch_ley_xml", lambda id_norma: (Path(__file__).parent / "fixtures" / "leychile_21521.xml").read_text(encoding="utf-8")
+    )
+    monkeypatch.setattr(cli, "GeminiEmbedder", FakeEmbedder)
+
+    result = runner.invoke(cli.app, ["embed", "--data-dir", str(tmp_path)])
+
+    assert result.exit_code == 0, result.output
+    assert set(loaded) == {"raw_embeddings"}
+    assert list(loaded["raw_embeddings"].columns) == ["chunk_id", "text_sha256", "embedding"]
+    assert list((tmp_path / "cache").glob("embeddings_*.parquet"))

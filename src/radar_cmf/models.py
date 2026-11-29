@@ -52,3 +52,11 @@ class Chunk(BaseModel):
     ordinal: int
     page_start: int
     text: str
+
+
+class ScoredChunk(BaseModel):
+    chunk_id: str
+    norma_id: str
+    section_label: str
+    text: str
+    score: float

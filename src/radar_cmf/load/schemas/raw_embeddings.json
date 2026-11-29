@@ -1,0 +1,17 @@
+[
+  {
+    "name": "chunk_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "text_sha256",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "embedding",
+    "type": "FLOAT64",
+    "mode": "REPEATED"
+  }
+]
