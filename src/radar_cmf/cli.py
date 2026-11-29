@@ -6,6 +6,9 @@ from typing import Annotated
 import pandas as pd
 import typer
 
+from radar_cmf.agent.citations import Answer
+from radar_cmf.agent.graph import build_agent
+from radar_cmf.agent.graph_repo import BigQueryGraphRepo
 from radar_cmf.config import CONTENT_FROM_YEAR, DATA_DIR, EMBEDDING_MODEL, LEYES_BASE
 from radar_cmf.embed.embedder import GeminiEmbedder, embed_chunks
 from radar_cmf.evaluation.relations_eval import discrepancies, evaluate_relations, truth_from_records
@@ -18,6 +21,9 @@ from radar_cmf.load.bigquery_loader import chunks_to_frame, load_dataframe, reco
 from radar_cmf.load.content import build_corpus, no_ocr
 from radar_cmf.models import NormaRecord
 from radar_cmf.parse.ocr import load_pages, ocr_pages
+from radar_cmf.retrieval.bm25_index import Bm25Index
+from radar_cmf.retrieval.hybrid import HybridRetriever
+from radar_cmf.retrieval.vector_search import vector_search
 
 SNAPSHOT_FIELDS = ("norma_id", "tipo", "numero", "fecha", "titulo", "pdf_url", "vigente_fuente")
 
@@ -112,6 +118,26 @@ def embed(data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales"
     cache_path = data_dir / "cache" / f"embeddings_{EMBEDDING_MODEL.rsplit('/', 1)[-1]}.parquet"
     frame = embed_chunks(chunks, GeminiEmbedder(), cache_path)
     typer.echo(f"raw_embeddings: {load_dataframe(frame, 'raw_embeddings')} filas")
+
+
+def build_default_agent(data_dir: Path):
+    _, records = _latest_snapshot(data_dir)
+    chunks, _ = build_corpus(records, data_dir / "pdfs", _ley_xmls(data_dir))
+    embedder = GeminiEmbedder()
+    retriever = HybridRetriever(Bm25Index.build(chunks), lambda query, k: vector_search(query, embedder, k))
+    return build_agent(retriever, GeminiClient(), BigQueryGraphRepo())
+
+
+@app.command()
+def preguntar(
+    pregunta: Annotated[str, typer.Argument(help="Pregunta sobre la normativa CMF")],
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
+) -> None:
+    """Responde con citas validadas (grafo de normas o contenido de las NCG indexadas)."""
+    answer: Answer = build_default_agent(data_dir).invoke({"question": pregunta})["answer"]
+    typer.echo(answer.text)
+    for citation in answer.citations:
+        typer.echo(f"  - {citation.norma_id}: {citation.section_label}")
 
 
 @eval_app.command("relaciones")

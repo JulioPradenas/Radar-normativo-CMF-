@@ -83,3 +83,10 @@ Clasificación parcial (dos normas revisadas a fondo, que concentran 66 de las 7
 - `ncg_571_2026` (98 páginas, 41 falsos negativos de deroga y 3 de modifica): el LLM solo lee 5 de 98 páginas. Predice derogaciones de 14 NCG y la tabla CMF declara derogaciones de ~26 circulares. Clase: limitación de entrada (corte de páginas) y posible vacío o diferencia de criterio de la tabla CMF; no se verificó contra el texto completo.
 
 Limitaciones a declarar en el README: n = 26, `gemini-3.5-flash` (los modelos `gemini-2.5-flash` ya no están disponibles para cuentas nuevas y `gemini-3.8-flash` y `3.7-flash` devolvían 503 saturado; `3.5-flash` colgaba más de 3 minutos por llamada, `3.5-flash-lite` responde en ~2 s) y la verdad de la tabla CMF no es un estándar de oro. Mejora posible si hubiera presupuesto: leer el PDF completo en normas largas.
+
+## Agente con citas validadas
+
+- Router determinista (regex, sin LLM): ruta `grafo` si la pregunta nombra una norma y usa raíces modific/derog/vigen/reemplaz; el resto va a `contenido`.
+- Ruta grafo: el LLM solo redacta a partir de hechos de `mart_grafo_normas` y `stg_normas`; las citas se fijan por código ("Tabla de normativa CMF"). Si la norma no está en el corpus, se responde sin llamar al LLM.
+- Ruta contenido: las citas del LLM se validan contra los chunks recuperados; las inventadas se descartan y, si no queda ninguna, se responde con el mensaje de falta de respaldo. Toda respuesta termina con el disclaimer.
+- Limitación: el estado "Vigente" proviene de la columna CMF (`vigente_fuente`), no de un cálculo propio.
