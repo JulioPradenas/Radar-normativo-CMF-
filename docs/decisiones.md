@@ -66,3 +66,20 @@ Corrida real contra BigQuery Sandbox (`radar ingest` → `radar load` → `dbt b
 - Subir `CONTENT_FROM_YEAR` es solo cambiar la constante y repetir `radar ingest`, `radar load` y `radar embed` (la caché por hash evita recalcular); cada 1.000 chunks nuevos cuesta un día de cuota.
 - Consecuencia a declarar: la búsqueda por contenido cubre solo NCG de 2026; el grafo y la vigencia cubren las 583 normas. La evaluación de relaciones (Task 8) usa las mismas 26 normas, así que sus intervalos serán anchos.
 - `VECTOR_SEARCH` sin índice vectorial funciona en el Sandbox (fuerza bruta sobre 1.068 vectores de 768 dimensiones), con `score = 1 - distancia coseno`. Consulta de prueba sobre financiamiento colectivo devolvió fragmentos relevantes de `ncg_558_2026` y `ncg_559_2026` con scores ~0,74.
+
+## Extracción de relaciones con Gemini vs tabla CMF (29-nov-2026, Task 8)
+
+Corrida real `radar eval relaciones --desde 2026` sobre las 26 NCG de 2026 (0 excluidas por OCR), modelo `gemini-3.5-flash-lite`, solo las primeras 3 y últimas 2 páginas de cada PDF (máx. 12.000 caracteres). Verdad = relaciones `modifica`/`deroga` declaradas en la fila de la propia norma. IC 95 % por bootstrap sobre normas (1.000 remuestreos, semilla 42).
+
+| Relación | Precisión | Recall | F1 [IC 95 %] |
+|---|---|---|---|
+| modifica | 0,53 | 0,86 | 0,65 [0,42-0,95] |
+| deroga | 0,71 | 0,41 | 0,52 [0,18-1,00] |
+
+Discrepancias (`reports/relaciones_discrepancias.csv`, 72 filas): modifica 16 falsos positivos y 3 falsos negativos; deroga 12 falsos positivos y 41 falsos negativos. Los intervalos son anchos porque n = 26 normas.
+
+Clasificación parcial (dos normas revisadas a fondo, que concentran 66 de las 72 discrepancias; **no se revisaron 15 discrepancias sueltas como pedía el plan**):
+- `ncg_581_2026` (5 páginas, 14 predichas, 13 falsos positivos): la norma modifica la NCG 426 y su texto reproduce una tabla de normas de referencia (NCG 499, 565, 571, circulares y oficios). El LLM las lista como modificadas. Clase: error del LLM por referencias de contexto (la tabla CMF solo declara NCG 426).
+- `ncg_571_2026` (98 páginas, 41 falsos negativos de deroga y 3 de modifica): el LLM solo lee 5 de 98 páginas. Predice derogaciones de 14 NCG y la tabla CMF declara derogaciones de ~26 circulares. Clase: limitación de entrada (corte de páginas) y posible vacío o diferencia de criterio de la tabla CMF; no se verificó contra el texto completo.
+
+Limitaciones a declarar en el README: n = 26, `gemini-3.5-flash` (los modelos `gemini-2.5-flash` ya no están disponibles para cuentas nuevas y `gemini-3.8-flash` y `3.7-flash` devolvían 503 saturado; `3.5-flash` colgaba más de 3 minutos por llamada, `3.5-flash-lite` responde en ~2 s) y la verdad de la tabla CMF no es un estándar de oro. Mejora posible si hubiera presupuesto: leer el PDF completo en normas largas.

@@ -90,3 +90,32 @@ def test_embed_caches_and_loads_raw_embeddings(tmp_path, monkeypatch):
     assert set(loaded) == {"raw_embeddings"}
     assert list(loaded["raw_embeddings"].columns) == ["chunk_id", "text_sha256", "embedding"]
     assert list((tmp_path / "cache").glob("embeddings_*.parquet"))
+
+
+def test_eval_relaciones_writes_report_and_caches_predictions(tmp_path, monkeypatch, text_pdf):
+    import json
+    import shutil
+
+    from radar_cmf.extraction.relations import ExtractedRelations
+    from radar_cmf.llm.client import FakeLlm
+    from radar_cmf.models import NormaRef
+
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    (snapshots / "ncg_listing_2026-11-28.html").write_text(FIXTURE.read_text(encoding="utf-8"), encoding="utf-8")
+    (tmp_path / "pdfs").mkdir()
+    shutil.copy(text_pdf, tmp_path / "pdfs" / "ncg_581_2026.pdf")
+    llm = FakeLlm([ExtractedRelations(modifica=[NormaRef(tipo="NCG", numero=426)], deroga=[])])
+    monkeypatch.setattr(cli, "GeminiClient", lambda: llm)
+    reports = tmp_path / "reports"
+
+    result = runner.invoke(cli.app, ["eval", "relaciones", "--desde", "2026", "--data-dir", str(tmp_path), "--reports-dir", str(reports)])
+
+    assert result.exit_code == 0, result.output
+    metrics = json.loads((reports / "relaciones_eval.json").read_text())
+    assert {m["relation_type"] for m in metrics} == {"modifica", "deroga"}
+    assert metrics[0]["n_docs"] == 1
+    assert (tmp_path / "cache" / "relaciones" / "ncg_581_2026.json").exists()
+    assert (reports / "relaciones_discrepancias.csv").exists()
+    runner.invoke(cli.app, ["eval", "relaciones", "--desde", "2026", "--data-dir", str(tmp_path), "--reports-dir", str(reports)])
+    assert len(llm.prompts) == 1
