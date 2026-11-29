@@ -1,0 +1,35 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+
+from dagster import AssetKey
+
+from orchestration.definitions import defs
+
+
+def test_definitions_load():
+    assert defs.get_job_def("daily_ingest") is not None
+
+
+def test_asset_order():
+    graph = defs.resolve_asset_graph()
+    key = AssetKey("bm25_index")
+    ancestors = graph.get_all_asset_keys()
+    assert AssetKey("cmf_listing_snapshot") in graph.get(key).parent_keys or AssetKey("cmf_listing_snapshot") in _ancestors(graph, key)
+    assert key in ancestors
+
+
+def _ancestors(graph, key):
+    seen, stack = set(), list(graph.get(key).parent_keys)
+    while stack:
+        parent = stack.pop()
+        if parent not in seen:
+            seen.add(parent)
+            stack.extend(graph.get(parent).parent_keys)
+    return seen
+
+
+def test_schedule_timezone():
+    schedule = defs.get_schedule_def("daily_ingest_schedule")
+    assert schedule.execution_timezone == "America/Santiago" and schedule.cron_schedule == "0 7 * * *"

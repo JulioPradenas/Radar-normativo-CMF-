@@ -1,0 +1,10 @@
+radar_cmf:
+  target: ci
+  outputs:
+    ci:
+      type: bigquery
+      method: oauth
+      project: ci-placeholder-project
+      dataset: radar_cmf
+      location: US
+      threads: 1
