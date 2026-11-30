@@ -5,9 +5,10 @@ from langgraph.graph import END, START, StateGraph
 
 from radar_cmf.agent.citations import GRAPH_SECTION_LABEL, NO_EVIDENCE_MESSAGE, Answer, Citation, validate_citations, with_disclaimer
 from radar_cmf.agent.graph_repo import GraphFact, GraphRepo
+from radar_cmf.agent.obligation_repo import InMemoryObligationRepo
 from radar_cmf.agent.router import route_question
 from radar_cmf.llm.client import LlmClient
-from radar_cmf.models import NormaRef, ScoredChunk
+from radar_cmf.models import NormaRef, Obligacion, ScoredChunk
 from radar_cmf.retrieval.hybrid import HybridRetriever
 
 PROMPT = (Path(__file__).parent.parent / "prompts" / "responder.md").read_text(encoding="utf-8")
@@ -17,7 +18,7 @@ TOP_K = 6
 
 class AgentState(TypedDict, total=False):
     question: str
-    route: Literal["grafo", "contenido"]
+    route: Literal["grafo", "obligaciones", "contenido"]
     refs: list[NormaRef]
     contexts: list[ScoredChunk]
     facts: list[GraphFact]
@@ -46,13 +47,34 @@ def _answer_from_facts(facts: list[GraphFact]) -> Answer:
     return Answer(text=" ".join(lines), citations=citations)
 
 
+_CMF_PREFIXES = ("ncg_", "cir_", "ofc_", "ofo_")
+
+
+def _answer_from_obligaciones(items: list[Obligacion]) -> Answer:
+    lines, citations = [], []
+    for item in items:
+        plazo = f" Plazo: {item.plazo}." if item.plazo else ""
+        lines.append(f"{item.sujeto} debe {item.deber}.{plazo} ({item.norma_id}, {item.section_label})")
+        citations.append(Citation(norma_id=item.norma_id, section_label=item.section_label))
+    return Answer(text=" ".join(lines), citations=citations)
+
+
 def _needs_graph_reply(route: str, facts: list[GraphFact]) -> bool:
     if route == "grafo":
         return True
-    return any(not fact.in_corpus or fact.vigente_fuente is False for fact in facts)
+    return any(
+        (not fact.in_corpus and fact.norma_id.startswith(_CMF_PREFIXES)) or (fact.in_corpus and fact.vigente_fuente is False)
+        for fact in facts
+    )
 
 
-def build_agent(retriever: HybridRetriever, llm: LlmClient, graph_repo: GraphRepo):
+def build_agent(
+    retriever: HybridRetriever,
+    llm: LlmClient,
+    graph_repo: GraphRepo,
+    obligation_repo: InMemoryObligationRepo | None = None,
+):
+    obligations = obligation_repo or InMemoryObligationRepo([])
     def route(state: AgentState) -> AgentState:
         kind, refs = route_question(state["question"])
         return {"route": kind, "refs": refs}
@@ -71,6 +93,12 @@ def build_agent(retriever: HybridRetriever, llm: LlmClient, graph_repo: GraphRep
                 names = ", ".join(fact.norma_id for fact in facts)
                 return {"answer": Answer(text=f"La norma consultada ({names}) no está indexada en el corpus.", citations=[])}
             return {"answer": _answer_from_facts(facts)}
+        if state["route"] == "obligaciones":
+            items = obligations.for_refs(state.get("refs") or [])
+            if items:
+                return {"answer": _answer_from_obligaciones(items)}
+            if state.get("refs"):
+                return {"answer": Answer(text=NO_EVIDENCE_MESSAGE, citations=[])}
         evidence = _evidence_from_chunks(contexts)
         if not evidence:
             return {"answer": Answer(text=NO_EVIDENCE_MESSAGE, citations=[])}
@@ -78,7 +106,7 @@ def build_agent(retriever: HybridRetriever, llm: LlmClient, graph_repo: GraphRep
 
     def validate(state: AgentState) -> AgentState:
         current = state["answer"]
-        if current.text.startswith("La norma consultada"):
+        if current.text.startswith("La norma consultada") or state.get("route") == "obligaciones":
             validated = current
         else:
             validated = validate_citations(current, state.get("contexts") or [], state.get("facts") or [])
@@ -92,10 +120,14 @@ def build_agent(retriever: HybridRetriever, llm: LlmClient, graph_repo: GraphRep
     workflow.add_node("validate", validate)
     workflow.add_edge(START, "route")
     workflow.add_edge("route", "graph_lookup")
-    workflow.add_conditional_edges(
-        "graph_lookup",
-        lambda s: "answer" if _needs_graph_reply(s["route"], s.get("facts") or []) else "retrieve",
-    )
+    def after_lookup(state: AgentState) -> str:
+        if _needs_graph_reply(state["route"], state.get("facts") or []):
+            return "answer"
+        if state["route"] == "obligaciones" and state.get("refs"):
+            return "answer"
+        return "retrieve"
+
+    workflow.add_conditional_edges("graph_lookup", after_lookup)
     workflow.add_edge("retrieve", "answer")
     workflow.add_edge("answer", "validate")
     workflow.add_edge("validate", END)

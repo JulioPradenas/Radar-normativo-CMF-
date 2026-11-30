@@ -8,3 +8,4 @@ sources:
       - name: raw_normas
       - name: raw_relaciones
       - name: raw_chunks
+      - name: raw_obligaciones

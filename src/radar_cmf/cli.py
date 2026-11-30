@@ -9,21 +9,24 @@ import typer
 from radar_cmf.agent.citations import Answer
 from radar_cmf.agent.graph import build_agent
 from radar_cmf.agent.graph_repo import BigQueryGraphRepo
+from radar_cmf.agent.obligation_repo import InMemoryObligationRepo
 from radar_cmf.agent.router import route_question
 from radar_cmf.config import CONTENT_FROM_YEAR, DATA_DIR, EMBEDDING_MODEL, LEYES_BASE
 from radar_cmf.embed.embedder import GeminiEmbedder, embed_chunks
 from radar_cmf.evaluation.judge_eval import run_judge
+from radar_cmf.evaluation.obligations_eval import ObligationMetrics, evaluate_obligaciones, load_golden_obligaciones
 from radar_cmf.evaluation.relations_eval import RelationMetrics, discrepancies, evaluate_relations, truth_from_records
 from radar_cmf.evaluation.report import write_report
 from radar_cmf.evaluation.retrieval_eval import GoldenItem, citation_exact_match, load_golden_set, run_retrieval_eval
+from radar_cmf.extraction.obligations import ExtractedObligaciones, extract_obligations
 from radar_cmf.extraction.relations import ExtractedRelations, extract_relations
 from radar_cmf.ingest.cmf_listing import fetch_listing, parse_listing
 from radar_cmf.ingest.leychile import fetch_ley_xml
 from radar_cmf.ingest.pdf_downloader import download_pdfs
 from radar_cmf.llm.client import GeminiClient
-from radar_cmf.load.bigquery_loader import chunks_to_frame, load_dataframe, records_to_frames
+from radar_cmf.load.bigquery_loader import chunks_to_frame, load_dataframe, obligaciones_to_frame, records_to_frames
 from radar_cmf.load.content import build_corpus, no_ocr
-from radar_cmf.models import NormaRecord
+from radar_cmf.models import NormaRecord, Obligacion
 from radar_cmf.parse.ocr import load_pages, ocr_pages
 from radar_cmf.retrieval.bm25_index import Bm25Index
 from radar_cmf.retrieval.hybrid import HybridRetriever
@@ -33,7 +36,9 @@ SNAPSHOT_FIELDS = ("norma_id", "tipo", "numero", "fecha", "titulo", "pdf_url", "
 
 app = typer.Typer(help="Radar normativo CMF", no_args_is_help=True)
 eval_app = typer.Typer(help="Evaluaciones", no_args_is_help=True)
+extract_app = typer.Typer(help="Extracciones", no_args_is_help=True)
 app.add_typer(eval_app, name="eval")
+app.add_typer(extract_app, name="extract")
 
 
 def today() -> date:
@@ -111,6 +116,8 @@ def load(
     normas, relaciones = records_to_frames(records, snapshot_date, ocr_flags)
     for table, frame in (("raw_normas", normas), ("raw_relaciones", relaciones), ("raw_chunks", chunks_to_frame(chunks))):
         typer.echo(f"{table}: {load_dataframe(frame, table)} filas")
+    obligaciones = _cached_obligaciones(data_dir)
+    typer.echo(f"raw_obligaciones: {load_dataframe(obligaciones_to_frame(obligaciones), 'raw_obligaciones')} filas")
     typer.echo(f"{sum(ocr_flags.values())} normas en alcance sin texto utilizable (needs_ocr)")
 
 
@@ -124,12 +131,22 @@ def embed(data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales"
     typer.echo(f"raw_embeddings: {load_dataframe(frame, 'raw_embeddings')} filas")
 
 
+def _cached_obligaciones(data_dir: Path) -> list[Obligacion]:
+    cache_dir = data_dir / "cache" / "obligaciones"
+    if not cache_dir.exists():
+        return []
+    items: list[Obligacion] = []
+    for path in sorted(cache_dir.glob("*.json")):
+        items.extend(ExtractedObligaciones.model_validate_json(path.read_text()).obligaciones)
+    return items
+
+
 def build_default_agent(data_dir: Path):
     _, records = _latest_snapshot(data_dir)
     chunks, _ = build_corpus(records, data_dir / "pdfs", _ley_xmls(data_dir))
     embedder = GeminiEmbedder()
     retriever = HybridRetriever(Bm25Index.build(chunks), lambda query, k: vector_search(query, embedder, k))
-    return build_agent(retriever, GeminiClient(), BigQueryGraphRepo())
+    return build_agent(retriever, GeminiClient(), BigQueryGraphRepo(), InMemoryObligationRepo(_cached_obligaciones(data_dir)))
 
 
 @app.command()
@@ -183,6 +200,46 @@ def eval_relaciones(
             f"{m.relation_type}: precisión {m.precision:.2f}, recall {m.recall:.2f}, F1 {m.f1:.2f} "
             f"[{m.ci_f1[0]:.2f}-{m.ci_f1[1]:.2f}], {m.n_docs} normas, {m.n_excluded_ocr} excluidas por OCR"
         )
+
+
+@extract_app.command("obligaciones")
+def extract_obligaciones_cmd(
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
+) -> None:
+    """Extrae obligaciones de los chunks indexados (caché por norma_id, reanudable)."""
+    _, records = _latest_snapshot(data_dir)
+    chunks, _ = build_corpus(records, data_dir / "pdfs", _ley_xmls(data_dir))
+    cache_dir = data_dir / "cache" / "obligaciones"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    by_norma: dict[str, list] = {}
+    for chunk in chunks:
+        by_norma.setdefault(chunk.norma_id, []).append(chunk)
+    llm = None
+    for norma_id, group in by_norma.items():
+        path = cache_dir / f"{norma_id}.json"
+        if path.exists():
+            continue
+        llm = llm or GeminiClient()
+        items = extract_obligations(group, llm)
+        path.write_text(ExtractedObligaciones(obligaciones=items).model_dump_json())
+        typer.echo(f"{norma_id}: {len(items)} obligaciones")
+    typer.echo(f"caché en {cache_dir}")
+
+
+@eval_app.command("obligaciones")
+def eval_obligaciones_cmd(
+    golden: Annotated[Path, typer.Option(help="Golden de obligaciones")] = Path("eval/golden_obligaciones.yaml"),
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
+    reports_dir: Annotated[Path, typer.Option(help="Carpeta de reportes")] = Path("reports"),
+) -> None:
+    """Compara obligaciones extraídas (caché) con el golden de la Ley 21.521."""
+    metrics = evaluate_obligaciones(_cached_obligaciones(data_dir), load_golden_obligaciones(golden))
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    (reports_dir / "obligaciones_eval.json").write_text(metrics.model_dump_json())
+    typer.echo(
+        f"obligaciones: precisión {metrics.precision:.2f}, recall {metrics.recall:.2f}, F1 {metrics.f1:.2f} "
+        f"[{metrics.ci_f1[0]:.2f}-{metrics.ci_f1[1]:.2f}], golden {metrics.n_golden}, predichas {metrics.n_predicted}"
+    )
 
 
 GOLDEN_PATH = Path("eval/golden_set.yaml")
@@ -267,6 +324,8 @@ def eval_report(reports_dir: Annotated[Path, typer.Option(help="Carpeta de repor
     """Arma reports/eval_report.md con los resultados ya calculados."""
     relations = [RelationMetrics(**m) for m in json.loads((reports_dir / "relaciones_eval.json").read_text())]
     agent = json.loads((reports_dir / "agente_eval.json").read_text())
+    obligaciones_path = reports_dir / "obligaciones_eval.json"
+    obligaciones = ObligationMetrics.model_validate_json(obligaciones_path.read_text()) if obligaciones_path.exists() else None
     write_report(
         reports_dir / "eval_report.md",
         relations,
@@ -274,6 +333,7 @@ def eval_report(reports_dir: Annotated[Path, typer.Option(help="Carpeta de repor
         pd.read_csv(reports_dir / "ragas_eval.csv"),
         agent["router_accuracy"],
         agent["citation_exact_match"],
+        obligaciones,
     )
     typer.echo(f"{reports_dir / 'eval_report.md'} escrito")
 

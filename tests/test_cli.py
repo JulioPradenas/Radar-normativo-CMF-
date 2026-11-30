@@ -65,7 +65,8 @@ def test_load_builds_three_tables_from_latest_snapshot(tmp_path, monkeypatch):
     result = runner.invoke(cli.app, ["load", "--data-dir", str(tmp_path)])
 
     assert result.exit_code == 0, result.output
-    assert set(loaded) == {"raw_normas", "raw_relaciones", "raw_chunks"}
+    assert set(loaded) == {"raw_normas", "raw_relaciones", "raw_chunks", "raw_obligaciones"}
+    assert list(loaded["raw_obligaciones"].columns) == ["obligacion_id", "norma_id", "section_label", "sujeto", "deber", "plazo"]
     assert len(loaded["raw_normas"]) == 583
     assert {"ley_21521"} <= set(loaded["raw_chunks"]["norma_id"])
     assert (tmp_path / "leyes" / "ley_21521.xml").exists()

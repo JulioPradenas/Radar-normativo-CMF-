@@ -5,7 +5,7 @@ import pandas as pd
 from google.cloud import bigquery
 
 from radar_cmf.config import BQ_DATASET_RAW, BQ_LOCATION, CONTENT_FROM_YEAR, GCP_PROJECT
-from radar_cmf.models import Chunk, NormaRecord
+from radar_cmf.models import Chunk, NormaRecord, Obligacion
 
 SCHEMAS_DIR = Path(__file__).parent / "schemas"
 
@@ -41,6 +41,22 @@ def records_to_frames(records: list[NormaRecord], snapshot_date: date, ocr_flags
         columns=["source_id", "target_id", "relation_type", "target_fecha", "snapshot_date"],
     ).drop_duplicates(["source_id", "target_id", "relation_type"], ignore_index=True)
     return normas, relaciones
+
+
+def obligaciones_to_frame(items: list[Obligacion]) -> pd.DataFrame:
+    columns = ["obligacion_id", "norma_id", "section_label", "sujeto", "deber", "plazo"]
+    rows = [
+        {
+            "obligacion_id": f"{item.norma_id}#{item.section_label}#{ordinal}",
+            "norma_id": item.norma_id,
+            "section_label": item.section_label,
+            "sujeto": item.sujeto,
+            "deber": item.deber,
+            "plazo": item.plazo,
+        }
+        for ordinal, item in enumerate(items, start=1)
+    ]
+    return pd.DataFrame(rows, columns=columns)
 
 
 def chunks_to_frame(chunks: list[Chunk]) -> pd.DataFrame:
