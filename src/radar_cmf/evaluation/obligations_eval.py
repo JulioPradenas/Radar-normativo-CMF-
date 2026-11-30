@@ -1,3 +1,4 @@
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -43,17 +44,19 @@ def _match(predicted: Obligacion, golden: Obligacion) -> bool:
 
 def evaluate_obligaciones(predicted: list[Obligacion], golden: list[Obligacion]) -> ObligationMetrics:
     gold_map = {_key(item): item for item in golden}
-    pred_map = {_key(item): item for item in predicted}
+    pred_by_key: dict[tuple[str, str], list[Obligacion]] = defaultdict(list)
+    for item in predicted:
+        pred_by_key[_key(item)].append(item)
     counts = []
     for key, expected in gold_map.items():
-        found = pred_map.get(key)
-        if found is None:
+        founds = pred_by_key.get(key, [])
+        if not founds:
             counts.append((0, 0, 1))
-        elif _match(found, expected):
+        elif any(_match(found, expected) for found in founds):
             counts.append((1, 0, 0))
         else:
             counts.append((0, 1, 1))
-    extra = sum(1 for key in pred_map if key not in gold_map)
+    extra = sum(1 for key in pred_by_key if key not in gold_map)
     if extra:
         counts.append((0, extra, 0))
     matrix = np.array(counts, dtype=float).reshape(-1, 3) if counts else np.zeros((0, 3))
