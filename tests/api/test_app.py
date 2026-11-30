@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 from radar_cmf.agent.citations import DISCLAIMER, Answer, Citation
 from radar_cmf.alerts.digest import AlertDigest
 from radar_cmf.api.app import create_app
+from radar_cmf.cadencia.panel import CadenceReport, PeakMonth
 from radar_cmf.models import NormaRecord
 
 
@@ -87,3 +88,26 @@ def test_alertas_returns_digest():
     assert body["from_date"] == "2026-11-01"
     assert [item["norma_id"] for item in body["nuevas"]] == ["ncg_3_2026"]
     assert "## Normas nuevas" in body["markdown"]
+
+
+def test_cadencia_returns_year_counts():
+    report = CadenceReport(
+        snapshot_date=date(2026, 11, 27),
+        total=583,
+        by_year={2022: 28, 2026: 26},
+        peak=PeakMonth(year=2022, month=4, count=8),
+        window_start=2019,
+        window_mean=19.5,
+    )
+    client = TestClient(
+        create_app(
+            ask=lambda q: Answer(text=q, citations=[]),
+            list_novedades=lambda **k: (date.today(), []),
+            cadencia=lambda: report,
+        )
+    )
+    body = client.get("/cadencia").json()
+    assert body["total"] == 583
+    assert body["by_year"]["2022"] == 28
+    assert body["peak_year"] == 2022 and body["peak_month"] == 4 and body["peak_count"] == 8
+    assert "abril 2022" in body["markdown"]

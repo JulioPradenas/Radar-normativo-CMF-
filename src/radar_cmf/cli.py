@@ -167,7 +167,7 @@ def servir(
     port: Annotated[int, typer.Option(help="Puerto")] = 8000,
     data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
 ) -> None:
-    """API local: POST /preguntar, GET /novedades, GET /alertas, GET /salud."""
+    """API local: POST /preguntar, GET /novedades, GET /alertas, GET /cadencia, GET /salud."""
     import uvicorn
     from fastapi import HTTPException
 
@@ -195,7 +195,33 @@ def servir(
             raise HTTPException(status_code=404, detail="No hay snapshot local. Corre `radar ingest`.") from error
         return diff_snapshots(previous, current, from_date, to_date)
 
-    uvicorn.run(create_app(ask, list_novedades, alertas=alertas_fn), host=host, port=port)
+    def cadencia_fn():
+        from radar_cmf.cadencia.panel import cadence_from_records
+
+        try:
+            snapshot_date, records = _latest_snapshot(data_dir)
+        except (ValueError, FileNotFoundError) as error:
+            raise HTTPException(status_code=404, detail="No hay snapshot local. Corre `radar ingest`.") from error
+        return cadence_from_records(records, snapshot_date)
+
+    uvicorn.run(create_app(ask, list_novedades, alertas=alertas_fn, cadencia=cadencia_fn), host=host, port=port)
+
+
+@app.command()
+def cadencia(
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
+    reports_dir: Annotated[Path, typer.Option(help="Carpeta de reportes")] = Path("reports"),
+) -> None:
+    """Cuenta NCG por año y el mes pico; escribe reports/cadencia.md."""
+    from radar_cmf.cadencia.panel import cadence_from_records, format_cadencia_markdown
+
+    snapshot_date, records = _latest_snapshot(data_dir)
+    report = cadence_from_records(records, snapshot_date)
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    path = reports_dir / "cadencia.md"
+    path.write_text(format_cadencia_markdown(report), encoding="utf-8")
+    peak = "sin pico" if report.peak is None else f"{report.peak.label} ({report.peak.count})"
+    typer.echo(f"{path}: {report.total} NCG; pico {peak}")
 
 
 @app.command()

@@ -132,3 +132,15 @@ def test_alertas_writes_markdown_from_single_snapshot(tmp_path):
     text = (reports / "alerta_2026-11-28.md").read_text(encoding="utf-8")
     assert "## Normas nuevas" in text
     assert "dejaron de vigir" in result.output
+
+
+def test_cadencia_writes_markdown_from_snapshot(tmp_path):
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    (snapshots / "ncg_listing_2026-11-28.html").write_text(FIXTURE.read_text(encoding="utf-8"), encoding="utf-8")
+    reports = tmp_path / "reports"
+    result = runner.invoke(cli.app, ["cadencia", "--data-dir", str(tmp_path), "--reports-dir", str(reports)])
+    assert result.exit_code == 0, result.output
+    text = (reports / "cadencia.md").read_text(encoding="utf-8")
+    assert "| 2026 | 26 |" in text and "abril 2022" in text
+    assert "583 NCG" in result.output
