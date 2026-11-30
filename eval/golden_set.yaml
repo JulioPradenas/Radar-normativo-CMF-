@@ -1,0 +1,268 @@
+- id: ley_art1
+  route: contenido
+  question: ¿En qué principios se basa la ley Fintec?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 1
+  reference_answer: Inclusión e innovación financiera, promoción de la competencia,
+    protección al cliente financiero, resguardo de datos, integridad y estabilidad
+    financiera y prevención del lavado de activos y financiamiento del terrorismo.
+- id: ley_art2
+  route: contenido
+  question: ¿Qué servicios financieros regula el título de comercialización de la
+    ley Fintec?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 2
+  reference_answer: Plataformas de financiamiento colectivo, sistemas alternativos
+    de transacción, asesoría crediticia y de inversión, custodia de instrumentos financieros
+    y enrutamiento de órdenes e intermediación de instrumentos financieros.
+- id: ley_art3
+  route: contenido
+  question: ¿Cómo define la ley Fintec la intermediación de instrumentos financieros?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 3
+  reference_answer: Servicio en que se realizan actividades de compra o venta de instrumentos
+    financieros para terceros.
+- id: ley_art9
+  route: contenido
+  question: ¿Qué estándares deben cumplir quienes prestan asesoría de inversión y
+    asesoría crediticia?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 9
+  reference_answer: Estándares de objetividad, coherencia y consistencia entre los
+    elementos de la recomendación y las necesidades manifestadas por los clientes.
+- id: ley_art12
+  route: contenido
+  question: ¿Qué deben implementar los inscritos en el Registro en materia de gobierno
+    corporativo y gestión de riesgos?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 12
+  reference_answer: Políticas, procedimientos y controles que compatibilicen su viabilidad
+    económico-financiera con respuestas estratégicas idóneas a los riesgos de sus
+    líneas de negocios.
+- id: ley_art19
+  route: contenido
+  question: ¿En qué plazo debe pronunciarse la Comisión sobre las solicitudes de inscripción
+    de proveedores de servicios basados en información?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 19
+  reference_answer: En el plazo de seis meses.
+- id: ncg574_solicitud
+  route: contenido
+  question: ¿Qué antecedentes debe remitir una cooperativa para solicitar a la CMF
+    la devolución de cuotas de participación?
+  expected_norma_ids:
+  - ncg_574_2026
+  expected_sections:
+  - norma_id: ncg_574_2026
+    section_label: Sección IV
+  reference_answer: Evidencia del cumplimiento de las condiciones, descripción de
+    los activos que usará para obtener liquidez, el importe global en UF y la cantidad
+    de cuotas comprometidas.
+- id: ncg573_revisiones
+  route: contenido
+  question: ¿Qué puede requerir la CMF a las aseguradoras que externalizan actividades
+    significativas?
+  expected_norma_ids:
+  - ncg_573_2026
+  expected_sections:
+  - norma_id: ncg_573_2026
+    section_label: Sección V
+  reference_answer: Mecanismos de gestión de contingencias y evaluación de riesgos,
+    y un plan permanentemente actualizado.
+- id: ncg573_gestion
+  route: contenido
+  question: ¿Con qué numeral de la NCG 325 debe concordar la gestión de riesgo operacional
+    en la externalización de servicios?
+  expected_norma_ids:
+  - ncg_573_2026
+  expected_sections:
+  - norma_id: ncg_573_2026
+    section_label: Sección III
+  reference_answer: Con el numeral 2.5 del capítulo III de la NCG 325 y lo señalado
+    por la NCG 454.
+- id: ncg562_transitorio
+  route: contenido
+  question: ¿Antes de qué fecha deben los intermediarios comunicar la metodología
+    para el patrimonio por riesgo de tasas de interés?
+  expected_norma_ids:
+  - ncg_562_2026
+  expected_sections:
+  - norma_id: ncg_562_2026
+    section_label: Sección IV
+  reference_answer: Antes del 1 de febrero de 2027.
+- id: ncg569_seguridad
+  route: contenido
+  question: ¿Qué perfil de seguridad se exige para la comunicación de las APIs del
+    sistema de finanzas abiertas?
+  expected_norma_ids:
+  - ncg_569_2026
+  expected_sections:
+  - norma_id: ncg_569_2026
+    section_label: Sección VI
+  reference_answer: El perfil de seguridad FAPI 2.0 de la OpenID Foundation, con el
+    modelo de atacante, sobre OAuth 2.0.
+- id: ncg576_vigencia
+  route: contenido
+  question: ¿Desde cuándo son exigibles los requerimientos de notificación al deudor
+    de los numerales 7.1 y 7.4 de la NCG 540?
+  expected_norma_ids:
+  - ncg_576_2026
+  expected_sections:
+  - norma_id: ncg_576_2026
+    section_label: Sección IV
+  reference_answer: A partir de un mes posterior a la publicación de la norma.
+- id: ncg567_eval
+  route: contenido
+  question: ¿Cómo deben informarse las operaciones de leasing comercial y factoraje
+    en las evaluaciones individuales?
+  expected_norma_ids:
+  - ncg_567_2026
+  expected_sections:
+  - norma_id: ncg_567_2026
+    section_label: Sección II
+  reference_answer: Separadamente, quedando 'Créditos comerciales' para las demás
+    colocaciones comerciales.
+- id: grafo_modifica_120
+  route: grafo
+  question: ¿Qué normas modificó la NCG 120?
+  expected_norma_ids:
+  - ncg_120_2001
+  expected_sections:
+  - norma_id: ncg_120_2001
+    section_label: Tabla de normativa CMF
+  reference_answer: 'La NCG 120 modificó: ncg_83_1999, ncg_87_1999.'
+- id: grafo_modifica_199
+  route: grafo
+  question: ¿Qué normas modificó la NCG 199?
+  expected_norma_ids:
+  - ncg_199_2006
+  expected_sections:
+  - norma_id: ncg_199_2006
+    section_label: Tabla de normativa CMF
+  reference_answer: 'La NCG 199 modificó: ncg_163_2004.'
+- id: grafo_modifica_324
+  route: grafo
+  question: ¿Qué normas modificó la NCG 324?
+  expected_norma_ids:
+  - ncg_324_2011
+  expected_sections:
+  - norma_id: ncg_324_2011
+    section_label: Tabla de normativa CMF
+  reference_answer: 'La NCG 324 modificó: ncg_152_2002.'
+- id: grafo_modifica_343
+  route: grafo
+  question: ¿Qué normas modificó la NCG 343?
+  expected_norma_ids:
+  - ncg_343_2013
+  expected_sections:
+  - norma_id: ncg_343_2013
+    section_label: Tabla de normativa CMF
+  reference_answer: 'La NCG 343 modificó: ncg_325_2011.'
+- id: grafo_modifica_360
+  route: grafo
+  question: ¿Qué normas modificó la NCG 360?
+  expected_norma_ids:
+  - ncg_360_2014
+  expected_sections:
+  - norma_id: ncg_360_2014
+    section_label: Tabla de normativa CMF
+  reference_answer: 'La NCG 360 modificó: ncg_235_2009.'
+- id: grafo_deroga_17
+  route: grafo
+  question: ¿Qué normas derogó la NCG 17?
+  expected_norma_ids:
+  - ncg_17_1985
+  expected_sections:
+  - norma_id: ncg_17_1985
+    section_label: Tabla de normativa CMF
+  reference_answer: 'La NCG 17 derogó: ncg_5_1982, ncg_9_1982.'
+- id: grafo_deroga_200
+  route: grafo
+  question: ¿Qué normas derogó la NCG 200?
+  expected_norma_ids:
+  - ncg_200_2006
+  expected_sections:
+  - norma_id: ncg_200_2006
+    section_label: Tabla de normativa CMF
+  reference_answer: 'La NCG 200 derogó: ncg_64_1995, ofc_3449_1998.'
+- id: grafo_deroga_469
+  route: grafo
+  question: ¿Qué normas derogó la NCG 469?
+  expected_norma_ids:
+  - ncg_469_2022
+  expected_sections:
+  - norma_id: ncg_469_2022
+    section_label: Tabla de normativa CMF
+  reference_answer: 'La NCG 469 derogó: ncg_330_2012.'
+- id: grafo_deroga_526
+  route: grafo
+  question: ¿Qué normas derogó la NCG 526?
+  expected_norma_ids:
+  - ncg_526_2024
+  expected_sections:
+  - norma_id: ncg_526_2024
+    section_label: Tabla de normativa CMF
+  reference_answer: 'La NCG 526 derogó: ncg_157_2003.'
+- id: grafo_deroga_63
+  route: grafo
+  question: ¿Qué normas derogó la NCG 63?
+  expected_norma_ids:
+  - ncg_63_1995
+  expected_sections:
+  - norma_id: ncg_63_1995
+    section_label: Tabla de normativa CMF
+  reference_answer: 'La NCG 63 derogó: ncg_54_1995.'
+- id: grafo_vigencia_128
+  route: grafo
+  question: ¿Está vigente la NCG 128?
+  expected_norma_ids:
+  - ncg_128_2002
+  expected_sections:
+  - norma_id: ncg_128_2002
+    section_label: Tabla de normativa CMF
+  reference_answer: La NCG 128 figura como Vigente en la tabla de normativa CMF.
+- id: grafo_vigencia_12
+  route: grafo
+  question: ¿Está vigente la NCG 12?
+  expected_norma_ids:
+  - ncg_12_1982
+  expected_sections:
+  - norma_id: ncg_12_1982
+    section_label: Tabla de normativa CMF
+  reference_answer: La NCG 12 figura como No Vigente en la tabla de normativa CMF.
+- id: grafo_vigencia_181
+  route: grafo
+  question: ¿Está vigente la NCG 181?
+  expected_norma_ids:
+  - ncg_181_2005
+  expected_sections:
+  - norma_id: ncg_181_2005
+    section_label: Tabla de normativa CMF
+  reference_answer: La NCG 181 figura como No Vigente en la tabla de normativa CMF.
+- id: grafo_vigencia_490
+  route: grafo
+  question: ¿Está vigente la NCG 490?
+  expected_norma_ids:
+  - ncg_490_2022
+  expected_sections:
+  - norma_id: ncg_490_2022
+    section_label: Tabla de normativa CMF
+  reference_answer: La NCG 490 figura como Vigente en la tabla de normativa CMF.

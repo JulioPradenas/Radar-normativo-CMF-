@@ -1,0 +1,71 @@
+# Radar normativo CMF
+
+Portafolio de muestra: ingesta de las Normas de Carácter General (NCG) de la CMF, grafo de normas que se modifican o derogan, cálculo de vigencia, y un agente que responde con citas validadas. Corre 100 % gratis (BigQuery Sandbox, Gemini free tier) y con un corpus deliberadamente pequeño.
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    A[Tabla NCG CMF] --> B[Snapshot + PDFs]
+    L[LeyChile: Ley 21.521] --> C
+    B --> C[Chunks por artículo/sección]
+    C --> D[(BigQuery bronze)]
+    D --> E[dbt: grafo y vigencia]
+    C --> F[Embeddings Gemini]
+    F --> G[VECTOR_SEARCH]
+    C --> H[BM25 español]
+    G --> I[Fusión RRF]
+    H --> I
+    E --> J[Agente LangGraph]
+    I --> J
+    J --> K[Respuesta con citas validadas]
+```
+
+Orquestación con Dagster (`orchestration/definitions.py`): `cmf_listing_snapshot → pdf_files → chunks → bronze_tables → dbt → embeddings → bm25_index`, programada a diario 07:00 (America/Santiago).
+
+## Cómo correrlo
+
+```bash
+uv sync
+cp .env.example .env            # GEMINI_API_KEY
+uv run radar ingest             # snapshot de la tabla + PDFs desde 2026
+uv run radar load               # bronze a BigQuery
+dbt build --project-dir dbt/radar_cmf --profiles-dir dbt/radar_cmf
+uv run radar embed              # embeddings (caché reanudable)
+uv run radar preguntar "¿Qué normas modificó la NCG 571?"
+uv run radar eval relaciones && uv run radar eval all
+```
+
+## Resultados
+
+Copiados de [`reports/eval_report.md`](reports/eval_report.md) (27 preguntas; IC 95 % bootstrap).
+
+| Evaluación | Resultado |
+|---|---|
+| Relaciones extraídas por LLM vs columnas CMF, `modifica` | F1 0,65 [0,42–0,95], n=26 NCG |
+| Relaciones extraídas por LLM vs columnas CMF, `deroga` | F1 0,52 [0,18–1,00], n=26 NCG |
+| recall@1 sección: bm25 / vector / híbrido | 0,77 / 0,85 / 1,00 |
+| recall@3 sección (los tres modos) | 1,00 |
+| Accuracy del router / exact match de citas | 1,00 / 1,00 |
+| Juez LLM: faithfulness / answer_relevancy / context_precision | 1,00 / 0,97 / 0,44 |
+
+Lectura honesta: el recall perfecto desde k=3 refleja un golden set chico y escrito mirando el texto indexado, no una garantía general. La señal útil es que el híbrido gana en k=1. El `context_precision` bajo indica que al contexto entran fragmentos poco útiles (con `top_k=6`).
+
+## Hallazgos de la fuente
+
+- La tabla CMF declara las relaciones de forma asimétrica: de 794 aristas únicas, solo 512 aparecen en ambas normas; 279 solo en la emisora y 3 solo en la afectada.
+- 71 de 583 normas tienen una vigencia que contradice las derogaciones del propio grafo (`mart_vigencia.inconsistente`).
+- NCG por año (2019–2026): 6, 17, 12, 28, 10, 29, 28, 26.
+- Discrepancias del LLM: tablas de referencia dentro del texto generan falsos positivos y los documentos largos (NCG 571, 98 páginas) se leen solo parcialmente. Detalle en `reports/relaciones_discrepancias.csv` y `docs/decisiones.md`.
+
+## Costo
+
+0 USD: BigQuery Sandbox (tablas con expiración de 60 días), Gemini free tier, OCR local con Tesseract y CI de GitHub Actions sin credenciales.
+
+## Fuera de alcance
+
+Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking, y una evaluación con experto legal.
+
+## Aviso legal
+
+Esta respuesta no constituye asesoría legal. Las decisiones de diseño están en `docs/decisiones.md`.

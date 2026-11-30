@@ -1,0 +1,1206 @@
+<?xml version="1.0" encoding="UTF-8"?><Norma xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.leychile.cl/esquemas" xsi:schemaLocation="http://www.leychile.cl/esquemas http://www.leychile.cl/esquemas/EsquemaIntercambioNorma-v1-0.xsd" normaId="1187323" esTratado="no tratado" fechaVersion="2023-01-04" SchemaVersion="1.0" derogado="no derogado">
+  <Identificador fechaPromulgacion="2022-12-22" fechaPublicacion="2023-01-04">
+    <TiposNumeros>
+      <TipoNumero>
+        <Tipo>Ley</Tipo>
+        <Numero>21521</Numero>
+      </TipoNumero>
+    </TiposNumeros>
+    <Organismos>
+      <Organismo>MINISTERIO DE HACIENDA</Organismo>
+    </Organismos>
+  </Identificador>
+  <Metadatos>
+    <TituloNorma>PROMUEVE LA COMPETENCIA E INCLUSI&#211;N FINANCIERA A TRAV&#201;S DE LA INNOVACI&#211;N Y TECNOLOG&#205;A EN LA PRESTACI&#211;N DE SERVICIOS FINANCIEROS, LEY FINTEC</TituloNorma>
+    <Materias>
+      <Materia>Servicios Financieros</Materia>
+      <Materia>FINTEC</Materia>
+      <Materia>Comisi&#243;n para el Mercado Financiero (CMF)</Materia>
+    </Materias>
+    
+    
+    <IdentificacionFuente>Diario Oficial</IdentificacionFuente>
+    <NumeroFuente>43442</NumeroFuente>
+  </Metadatos>
+  <Encabezado fechaVersion="2023-01-04" derogado="no derogado">
+    <Texto>
+LEY N&#218;M. 21.521
+      
+PROMUEVE LA COMPETENCIA E INCLUSI&#211;N FINANCIERA A TRAV&#201;S DE LA INNOVACI&#211;N Y TECNOLOG&#205;A EN LA PRESTACI&#211;N DE SERVICIOS FINANCIEROS, LEY FINTEC
+      
+     Teniendo presente que el H. Congreso Nacional ha dado su aprobaci&#243;n al siguiente
+      
+     Proyecto de ley:</Texto>
+  </Encabezado>
+  <EstructurasFuncionales>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="T&#237;tulo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393517">
+      <Texto>
+     "T&#205;TULO I
+     Disposiciones generales
+      </Texto>
+      <Metadatos>
+        <NombreParte presente="no">&#160;</NombreParte>
+        <TituloParte presente="si">T&#205;TULO I Disposiciones generales</TituloParte>
+        
+      </Metadatos>
+      <EstructurasFuncionales>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393518">
+          <Texto>     Art&#237;culo 1.- Objetivos de la ley y principios. Esta ley tiene por objeto establecer un marco general para incentivar la prestaci&#243;n de servicios financieros a trav&#233;s de medios tecnol&#243;gicos que realicen los proveedores regidos por ella.
+     Esta ley est&#225; basada en los principios de inclusi&#243;n e innovaci&#243;n financiera, promoci&#243;n de la competencia, protecci&#243;n al cliente financiero, adecuado resguardo de los datos tratados, preservaci&#243;n de la integridad y estabilidad financiera y prevenci&#243;n del lavado de activos y financiamiento del narcotr&#225;fico y del terrorismo, los cuales deber&#225;n ser observados por todos los sujetos obligados por ella.
+     La prestaci&#243;n de los servicios se&#241;alados quedar&#225; sometida a la fiscalizaci&#243;n de la Comisi&#243;n para el Mercado Financiero, la que dispondr&#225; de todas las facultades que le confiere el decreto ley N&#176; 3.538, de 1980, para efectos de vigilar el cumplimiento de las disposiciones de la presente ley. En la dictaci&#243;n de la normativa que la Comisi&#243;n efect&#250;e para su implementaci&#243;n, deber&#225; observar los principios de proporcionalidad basada en riesgos, modularidad en los servicios prestados y neutralidad tecnol&#243;gica.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">1 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+      </EstructurasFuncionales>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="T&#237;tulo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393519">
+      <Texto>     T&#205;TULO II
+     Servicios financieros basados en tecnolog&#237;a
+      </Texto>
+      <Metadatos>
+        <NombreParte presente="no">&#160;</NombreParte>
+        <TituloParte presente="si">T&#205;TULO II Servicios financieros basados en tecnolog&#237;a</TituloParte>
+        
+      </Metadatos>
+      <EstructurasFuncionales>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393520">
+          <Texto>     Art&#237;culo 2.- Alcance y fiscalizaci&#243;n. El presente t&#237;tulo regula la comercializaci&#243;n de los siguientes servicios:
+      
+     a) Plataformas de financiamiento colectivo.
+     b) Sistemas alternativos de transacci&#243;n.
+     c) Asesor&#237;a crediticia y de inversi&#243;n.
+     d) Custodia de instrumentos financieros.
+     e) Enrutamiento de &#243;rdenes e intermediaci&#243;n de instrumentos financieros.
+      
+     Corresponder&#225; a la Comisi&#243;n para el Mercado Financiero fiscalizar la prestaci&#243;n de los servicios antes indicados. Para ello contar&#225; con las atribuciones que le confieren esta ley y su ley org&#225;nica, incluyendo la facultad de adoptar las medidas preventivas o correctivas que se estimen necesarias para el debido resguardo de los inversionistas. Para estos efectos, la Comisi&#243;n podr&#225; exigir a las entidades inscritas en el Registro de Prestadores de Servicios Financieros, mediante norma de car&#225;cter general, que le remitan aquella informaci&#243;n que sea necesaria para fiscalizar el cumplimiento de la presente ley, en la periodicidad, forma y medio que establezca dicha normativa.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">2 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393521">
+          <Texto>     Art&#237;culo 3.- Definiciones. Para efectos de la presente ley, se entender&#225; por:
+      
+     1. Asesor&#237;a crediticia: la prestaci&#243;n de servicios de evaluaciones o recomendaciones a terceros respecto de la capacidad o probabilidad de pago de personas naturales y jur&#237;dicas o entidades, o de la identidad de &#233;stas, para fines de la obtenci&#243;n, modificaci&#243;n o renegociaci&#243;n de un cr&#233;dito o financiamiento.
+     2. Asesor&#237;a de inversi&#243;n: la prestaci&#243;n de servicios de evaluaciones o recomendaciones a terceros respecto de la conveniencia de realizar determinadas inversiones u operaciones en valores de oferta p&#250;blica, instrumentos financieros o proyectos de inversi&#243;n. No comprende la asesor&#237;a previsional, entidades de asesor&#237;a previsional, asesores financieros previsionales o entidades de asesor&#237;a financiera a que se refiere el decreto ley N&#176; 3.500, de 1980, ni los agentes de venta de compa&#241;&#237;as de seguros.
+     3. Activos financieros virtuales o criptoactivos: representaci&#243;n digital de unidades de valor, bienes o servicios, con excepci&#243;n de dinero, ya sea en moneda nacional o divisas, que pueden ser transferidos, almacenados o intercambiados digitalmente.
+     4. Comisi&#243;n: Comisi&#243;n para el Mercado Financiero.
+     5. Custodia de instrumentos financieros: mantener a nombre propio por cuenta de terceros, o a nombre de &#233;stos, instrumentos financieros, dinero o divisas que provengan de los flujos o de la enajenaci&#243;n de instrumentos financieros mantenidos en custodia, o que hayan sido entregados por &#233;stos para la adquisici&#243;n de instrumentos financieros o para garantizar las operaciones con esos instrumentos.
+     6. Enrutamiento de &#243;rdenes: servicio de canalizaci&#243;n de &#243;rdenes recibidas de terceros para la compra o venta de valores de oferta p&#250;blica o instrumentos financieros a sistemas alternativos de transacci&#243;n, intermediarios de valores o corredores de bolsas de productos.
+     7. Fintec: actividades que impliquen el uso y aplicaci&#243;n de la innovaci&#243;n y los desarrollos tecnol&#243;gicos para el dise&#241;o, oferta y prestaci&#243;n de productos y servicios financieros.
+     8. Instrumento financiero: todo t&#237;tulo, contrato, documento o bien incorporal, dise&#241;ado, empleado o estructurado con la finalidad de generar rentas monetarias, o representar una deuda insoluta o un activo financiero virtual. Se considerar&#225;n instrumentos financieros para los efectos de esta ley los valores no inscritos en el Registro de Valores y de Valores Extranjeros de la ley N&#176; 18.045, contratos derivados, contratos por diferencia, facturas, entre otros, independiente de si su soporte es f&#237;sico o electr&#243;nico. No ser&#225;n considerados instrumentos financieros para los efectos de esta ley, los valores de oferta p&#250;blica; ni el dinero o divisas, independiente de si su soporte es f&#237;sico o digital.
+     9. Intermediaci&#243;n de instrumentos financieros: servicio en virtud del cual se realizan actividades de compra o venta de instrumentos financieros para terceros, mediante cualquiera de las siguientes formas: adquiriendo o enajenando por cuenta propia instrumentos financieros, con el &#225;nimo anterior de vender o comprar esos mismos instrumentos al tercero, o adquiriendo o vendiendo instrumentos financieros a nombre de o para dicho tercero.
+     10. Plataforma de financiamiento colectivo: lugar f&#237;sico o virtual por medio del cual quienes tienen proyectos de inversi&#243;n o necesidades de financiamiento difunden, comunican, ofertan o promocionan esos proyectos o necesidades, o las caracter&#237;sticas de &#233;stos, y se contactan u obtienen informaci&#243;n de contacto de quienes cuentan con recursos disponibles o la intenci&#243;n de participar en esos proyectos o necesidades o satisfacerlos; a fin de facilitar la materializaci&#243;n de la operaci&#243;n de financiamiento.
+     11. Proyecto de inversi&#243;n: aquella iniciativa que tiene por finalidad la generaci&#243;n de intereses, utilidades o contraprestaciones pecuniarias para quienes contribuyan a su financiamiento.
+     12. Registro: Registro de Prestadores de Servicios Financieros.
+     13. Sistema alternativo de transacci&#243;n: lugar f&#237;sico o virtual que permite a sus participantes cotizar, ofrecer o transar instrumentos financieros o valores de oferta p&#250;blica, y que no est&#225; autorizado para actuar como bolsa de valores de acuerdo con la ley N&#176; 18.045 o como bolsa de productos de acuerdo con la ley N&#176; 19.220.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">3 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393522">
+          <Texto>     Art&#237;culo 4.- Atribuciones normativas. Los requisitos y exigencias establecidas en la presente ley podr&#225;n ser exceptuados conforme lo determine la Comisi&#243;n mediante norma de car&#225;cter general, respecto de aquellas entidades que, por la naturaleza del servicio prestado, en t&#233;rminos del n&#250;mero o tipo de participantes, volumen de operaciones o instrumentos financieros negociados, cotizados u ofertados por determinadas entidades, u otras condiciones de similar naturaleza, no comprometan la fe p&#250;blica o estabilidad financiera al no superar los l&#237;mites establecidos en la respectiva norma de car&#225;cter general o en atenci&#243;n a las condiciones que ella establezca. Asimismo, la Comisi&#243;n podr&#225; establecer formas de cumplimiento menos gravosas de los requisitos y exigencias de esta ley, cuando no se superen los l&#237;mites establecidos en las normas de car&#225;cter general respectivas. Con todo, no podr&#225; exceptuarse de la obligaci&#243;n de inscripci&#243;n se&#241;alada en el art&#237;culo siguiente.
+     En ejercicio de esta atribuci&#243;n la Comisi&#243;n no podr&#225; exceptuar del cumplimiento de las obligaciones que en materia de datos personales establece esta ley.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">4 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393523">
+          <Texto>     Art&#237;culo 5.- Servicios regulados y obligaci&#243;n de inscripci&#243;n. S&#243;lo podr&#225;n dedicarse en forma profesional a la prestaci&#243;n de servicios de plataforma de financiamiento colectivo, sistema alternativo de transacci&#243;n, intermediaci&#243;n de instrumentos financieros, enrutamiento de &#243;rdenes, asesor&#237;a crediticia, asesor&#237;a de inversi&#243;n y custodia de instrumentos financieros, quienes est&#233;n inscritos en el Registro de Prestadores de Servicios Financieros administrado por la Comisi&#243;n. Las personas jur&#237;dicas inscritas en dicho Registro podr&#225;n prestar uno o m&#225;s de los servicios indicados anteriormente, sujeto al cumplimiento de los requisitos y exigencias contemplados en la presente ley para cada servicio prestado, y podr&#225;n asimismo realizar aquellas actividades adicionales que autorice la Comisi&#243;n mediante norma de car&#225;cter general. Las entidades inscritas en el Registro deber&#225;n mantener a disposici&#243;n del p&#250;blico y a trav&#233;s de su sitio web informaci&#243;n respecto del tipo de actividad o servicio que se encuentran autorizados a efectuar por parte de la Comisi&#243;n. Las empresas internacionales que presten los servicios anteriormente descritos deber&#225;n tener domicilio en Chile para esos efectos.
+     Podr&#225;n prestar los servicios mencionados en el inciso anterior las siguientes entidades fiscalizadas por la Comisi&#243;n, sin necesidad de estar inscritos en el Registro de Prestadores de Servicios Financieros, y conforme al marco legal y normativo que les rige en atenci&#243;n a su giro u objeto o a la normativa complementaria que dicte la Comisi&#243;n al efecto:
+      
+     1. En el caso del servicio de plataformas de financiamiento colectivo y la operaci&#243;n de sistemas alternativos de transacci&#243;n, intermediarios de valores de la ley N&#176; 18.045, y las bolsas y corredores de productos de la ley N&#176; 19.220.
+     2. En el caso del servicio de enrutamiento de &#243;rdenes, las sociedades administradoras generales de fondos de la ley N&#176; 20.712.
+     3. En el caso del servicio de enrutamiento de &#243;rdenes e intermediaci&#243;n de instrumentos financieros, los bancos, los intermediarios de valores de la ley N&#176; 18.045 y corredores de productos de la ley N&#176; 19.220.
+     4. En el caso del servicio de asesor&#237;a crediticia, las clasificadoras de riesgo de la ley N&#176; 18.045.
+     5. En el caso del servicio de asesor&#237;a de inversi&#243;n, los intermediarios de valores de la ley N&#176;18.045, las administradoras generales de fondos y administradores de carteras de la ley N&#176;20.712, los bancos, las compa&#241;&#237;as de seguros y reaseguros, y los corredores de productos de la ley N&#176; 19.220.
+     6. En el caso del servicio de custodia de instrumentos financieros, los intermediarios de valores, corredores de productos, bolsas de productos de la ley N&#176; 19.220 y empresas reguladas por la ley N&#176; 18.876.
+     7. En el caso de los servicios de intermediaci&#243;n y custodia de instrumentos financieros, los bancos.
+     8. Otras instituciones fiscalizadas por la Comisi&#243;n, e inscritas en sus registros, que &#233;sta autorice por norma de car&#225;cter general.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">5 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393524">
+          <Texto>     Art&#237;culo 6.- Requisitos de inscripci&#243;n. Para ser inscrito en el Registro se deber&#225; remitir una solicitud a la Comisi&#243;n, en la forma y por los medios que &#233;sta establezca mediante norma de car&#225;cter general, que se&#241;ale la intenci&#243;n del solicitante de prestar uno o m&#225;s de los servicios regulados por la presente ley, y acompa&#241;ar&#225; los antecedentes que la Comisi&#243;n indique mediante dicha normativa que acrediten la identidad y capacidad legal del solicitante.
+     No proceder&#225; la inscripci&#243;n de las personas jur&#237;dicas que, en los diez a&#241;os anteriores a la fecha de la solicitud, hubieren sido sancionadas con la cancelaci&#243;n de la inscripci&#243;n por cualesquiera de las infracciones graves a que se refiere el art&#237;culo 14, sancionadas administrativamente por incurrir en las conductas constitutivas de delito de las leyes N&#176; 18.045, N&#176; 18.046, N&#176; 19.220, N&#176; 20.712, N&#176; 20.720, el decreto con fuerza de ley N&#186; 3, de 1997, del Ministerio de Hacienda y el decreto con fuerza de ley N&#186; 251, de 1931, del Ministerio de Hacienda o por los delitos a que se refiere el art&#237;culo 27 de la ley N&#176; 19.913 o el art&#237;culo 8 de la ley N&#186; 18.314. Tampoco proceder&#225; la inscripci&#243;n de las personas jur&#237;dicas cuyos socios principales, directores o administradores hayan sido sancionados o condenados por ese tipo de conductas en igual per&#237;odo, incluyendo aquellas que sirven de base al delito de lavado de activos y que se se&#241;alan en la letra a) del art&#237;culo 27 de la ley N&#176; 19.913. Para estos efectos, se considerar&#225; socio principal a las personas que posean una participaci&#243;n igual o superior al 10% del capital o tengan la capacidad de elegir a lo menos un miembro del directorio o administraci&#243;n.
+     Solo proceder&#225; la inscripci&#243;n y, por tanto, s&#243;lo podr&#225;n prestar los servicios regulados por la presente ley, las personas jur&#237;dicas cuyo giro exclusivo sea la prestaci&#243;n de uno o m&#225;s de tales servicios, sin perjuicio de lo se&#241;alado en el inciso segundo del art&#237;culo anterior.
+     La Comisi&#243;n deber&#225; pronunciarse sobre las solicitudes de inscripci&#243;n en el Registro dentro del plazo de treinta d&#237;as h&#225;biles a contar de la fecha de la solicitud respectiva. Dicho plazo se suspender&#225; si la Comisi&#243;n, mediante comunicaci&#243;n digital, pide al solicitante corregir los errores u omisiones que presente su solicitud y s&#243;lo se reanudar&#225; cuando se haya cumplido con dicho tr&#225;mite. Subsanados los defectos o atendidas las observaciones formuladas en su caso y vencido el plazo a que se refiere este art&#237;culo, la Comisi&#243;n deber&#225; pronunciarse sobre la solicitud y, en su caso, efectuar la inscripci&#243;n dentro de tres d&#237;as h&#225;biles.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">6 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393525">
+          <Texto>     Art&#237;culo 7.- Autorizaci&#243;n para prestaci&#243;n de servicios. Previo a iniciar la prestaci&#243;n de los servicios se&#241;alados a continuaci&#243;n se deber&#225; contar con la autorizaci&#243;n respectiva de la Comisi&#243;n. Esta obligaci&#243;n tambi&#233;n rige para quienes decidan prestar alguno de estos servicios de manera adicional al o a los informados en su solicitud de inscripci&#243;n original. Para ese efecto, el solicitante deber&#225; acreditar, en la forma, medios y condiciones que la Comisi&#243;n establezca mediante norma de car&#225;cter general, que cumplen con las siguientes exigencias:
+      
+     1. Plataforma de financiamiento colectivo:
+      
+     a) Contar con los sistemas y procedimientos necesarios para cumplir con las obligaciones de informaci&#243;n y difusi&#243;n establecidas por el art&#237;culo 8.
+     b) Cumplir con las exigencias de gobierno corporativo y gesti&#243;n de riesgo establecidas en el art&#237;culo 12.
+      
+     2. Sistema alternativo de transacci&#243;n:
+      
+     a) Contar con los sistemas y procedimientos necesarios para cumplir con las obligaciones de informaci&#243;n y difusi&#243;n establecidas por el art&#237;culo 8.
+     b) Tener la capacidad operacional para soportar el procesamiento de las transacciones que mediante sus sistemas o infraestructura se realicen.
+     c) Cumplir con las exigencias de gobierno corporativo y gesti&#243;n de riesgo establecidas en el art&#237;culo 12.
+     d) Contar con una reglamentaci&#243;n interna orientada a velar por la existencia de un mercado secundario de instrumentos financieros equitativo, competitivo, ordenado y transparente, a fin de promover una adecuada formaci&#243;n de precios y permitir la mejor ejecuci&#243;n de las &#243;rdenes de sus usuarios.
+      
+     3. Intermediaci&#243;n de instrumentos financieros:
+      
+     a) Contar con los sistemas y procedimientos necesarios para cumplir con las obligaciones de informaci&#243;n y difusi&#243;n establecidas por el art&#237;culo 8.
+     b) Tener la capacidad operacional para soportar el procesamiento de las operaciones que mediante sus sistemas o infraestructura se realicen.
+     c) Contar con las garant&#237;as exigidas por el art&#237;culo 10.
+     d) Contar con el patrimonio exigido por el art&#237;culo 11.
+     e) Cumplir con las exigencias de gobierno corporativo y gesti&#243;n de riesgo establecidas en el art&#237;culo 12.
+      
+     4. Enrutamiento de &#243;rdenes:
+      
+     a) Contar con los sistemas y procedimientos necesarios para cumplir con las obligaciones de informaci&#243;n y difusi&#243;n establecidas por el art&#237;culo 8.
+     b) Tener la capacidad operacional para soportar el procesamiento de las operaciones que mediante sus sistemas o infraestructura se realicen.
+     c) Contar con las garant&#237;as exigidas por el art&#237;culo 10.
+     d) Cumplir con exigencias de gobierno corporativo y gesti&#243;n de riesgo establecidas en el art&#237;culo 12.
+      
+     5. Asesor&#237;a de inversi&#243;n:
+      
+     a) Contar con los sistemas y procedimientos necesarios para cumplir con las obligaciones de informaci&#243;n y difusi&#243;n establecidas por el art&#237;culo 8.
+     b) Contar con la idoneidad y conocimientos exigidos por el art&#237;culo 9.
+     c) Cumplir con las exigencias de gobierno corporativo y gesti&#243;n de riesgo establecidas en el art&#237;culo 12.
+      
+     6. Asesor&#237;a crediticia:
+      
+     a) Contar con los sistemas y procedimientos necesarios para cumplir con las obligaciones de informaci&#243;n y difusi&#243;n establecidas por el art&#237;culo 8.
+     b) Contar con la idoneidad y conocimientos exigidos por el art&#237;culo 9.
+     c) Cumplir con las exigencias de gobierno corporativo y gesti&#243;n de riesgo establecidas en el art&#237;culo 12.
+      
+     7. Custodia de instrumentos financieros:
+      
+     a) Contar con los sistemas y procedimientos necesarios para cumplir con las obligaciones de informaci&#243;n establecidas por el art&#237;culo 8.
+     b) Tener la capacidad operacional para soportar el procesamiento de las operaciones que se realicen mediante sus sistemas o infraestructura.
+     c) Contar con las garant&#237;as exigidas por el art&#237;culo 10.
+     d) Contar con el patrimonio exigido por el art&#237;culo 11.
+     e) Cumplir con las exigencias de gobierno corporativo y gesti&#243;n de riesgo establecidas en el art&#237;culo 12.
+      
+     La Comisi&#243;n dispondr&#225; del plazo m&#225;ximo de seis meses para otorgar o rechazar la autorizaci&#243;n a que se refiere el presente art&#237;culo, contado desde la solicitud que al efecto presente la entidad inscrita en el Registro. Dicho plazo se suspender&#225; si la Comisi&#243;n, mediante comunicaci&#243;n digital, pide al solicitante corregir los errores u omisiones que presente su solicitud y s&#243;lo se reanudar&#225; cuando se haya cumplido con dicho tr&#225;mite.
+     Para que una entidad inscrita en el Registro de Prestadores de Servicios Financieros pueda prestar de manera simult&#225;nea dos o m&#225;s de los servicios se&#241;alados en el presente art&#237;culo, deber&#225; acreditar que cumple todos y cada uno de los requisitos aplicables a cada uno de los servicios previo a dar inicio a la prestaci&#243;n de cada uno de ellos, sin entenderse por este motivo, la necesidad de acumular el cumplimiento de los requisitos de los art&#237;culos 10 y 11.
+     La Comisi&#243;n, en cualquier momento y por resoluci&#243;n fundada, podr&#225; suspender la autorizaci&#243;n para realizar cualesquiera de las actividades reguladas por la presente ley, a aquella entidad inscrita que no cumpliere con los requisitos establecidos para el ejercicio de la actividad respectiva o como medida preventiva cuando resulte necesario para el debido resguardo de los inversionistas, la fe p&#250;blica o la estabilidad financiera. Lo anterior, sin perjuicio de las sanciones penales y administrativas que resulten aplicables por el incumplimiento.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">7 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393526">
+          <Texto>     Art&#237;culo 8.- Obligaciones de informaci&#243;n. La Comisi&#243;n establecer&#225; mediante norma de car&#225;cter general, conforme a lo dispuesto en el art&#237;culo 4, aquella informaci&#243;n que deber&#225;n proveer a sus clientes o difundir al p&#250;blico en general quienes est&#233;n inscritos en el Registro y realicen alguna de las siguientes actividades:
+      
+     1. Plataforma de financiamiento colectivo:
+      
+     a) Las caracter&#237;sticas y condiciones de los proyectos de inversi&#243;n o necesidades de financiamiento.
+     b) Los eventuales conflictos de intereses que pudiere tener la plataforma de financiamiento colectivo.
+      
+     2. Sistema alternativo de transacci&#243;n:
+      
+     a) Las cotizaciones y operaciones que mediante sus sistemas o infraestructura se realicen.
+     b) Las condiciones de acceso y funcionamiento de tales sistemas o infraestructura, y de liquidaci&#243;n de las operaciones que en &#233;stos se realicen.
+     c) Las interrupciones o contingencias que presenten sus sistemas.
+      
+     3. Intermediaci&#243;n de instrumentos financieros:
+      
+     a) Las condiciones de acceso y funcionamiento de sus sistemas o infraestructura.
+     b) Los eventuales conflictos de intereses que pudiere tener en el ejercicio de su encargo.
+     c) Las interrupciones o contingencias que presenten sus sistemas.
+     d) La situaci&#243;n econ&#243;mica, financiera y legal de la entidad inscrita.
+      
+     4. Enrutamiento de &#243;rdenes:
+      
+     a) Las condiciones de acceso y funcionamiento de sus sistemas o infraestructura.
+     b) Los eventuales conflictos de intereses que pudiere tener en el ejercicio de su encargo.
+     c) Las interrupciones o contingencias que presenten sus sistemas.
+      
+     5. Asesor&#237;a de inversi&#243;n:
+      
+     a) Los conflictos de intereses que puedan surgir en el ejercicio de su actividad.
+     b) Las variables, m&#233;todos, criterios o directrices que gu&#237;an el proceso de recomendaci&#243;n.
+     c) Los riesgos inherentes a la inversi&#243;n recomendada.
+      
+     6. Asesor&#237;a crediticia:
+      
+     a) Los conflictos de intereses que puedan surgir en el ejercicio de su actividad.
+     b) Las variables, m&#233;todos, criterios o directrices generales que gu&#237;an el proceso de evaluaci&#243;n.
+      
+     7. Custodia de instrumentos financieros:
+      
+     a) Las condiciones de seguridad, acceso y funcionamiento de sus sistemas o infraestructura.
+     b) Las interrupciones o contingencias que presenten sus sistemas.
+     c) La situaci&#243;n econ&#243;mica, financiera y legal de la entidad.
+      
+     Las entidades que presten los servicios regulados en el art&#237;culo 2 deber&#225;n informar anualmente al Servicio de Impuestos Internos sobre los saldos de los instrumentos financieros definidos en el numeral 8 del art&#237;culo 3 que mantengan en custodia sus clientes y de las transacciones que por su intermedio realizaron respecto a dichos instrumentos, para la aplicaci&#243;n del impuesto a la renta, impuesto adicional, impuesto al valor agregado y/o impuesto de timbres y estampillas, u otros impuestos que correspondan, en la forma y plazo que &#233;ste determine mediante resoluci&#243;n.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">8 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393527">
+          <Texto>     Art&#237;culo 9.- Idoneidad para la prestaci&#243;n de los servicios. Las personas naturales que desempe&#241;en funciones para las entidades que presten servicios de asesor&#237;a de inversi&#243;n y asesor&#237;a crediticia, inscritas en el Registro de Prestadores de Servicios Financieros, as&#237; como los sistemas que dichas entidades utilicen para la prestaci&#243;n de sus servicios, deber&#225;n cumplir con est&#225;ndares de objetividad, coherencia y consistencia entre los elementos empleados para efectuar su recomendaci&#243;n o evaluaci&#243;n y las necesidades manifestadas por los clientes que contratan dichos servicios.
+     La Comisi&#243;n, mediante norma de car&#225;cter general, establecer&#225; las circunstancias que se deber&#225;n acreditar para calificar que tales personas y sistemas cuentan con las condiciones a que se refiere el inciso anterior, tales como certificaci&#243;n de conocimientos o de inviolabilidad, entre otros.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">9 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393528">
+          <Texto>     Art&#237;culo 10.- Garant&#237;as. Alcanzado el volumen de negocios o n&#250;mero de clientes que pudieran resultar afectados con las actuaciones u omisiones en que pudieren incurrir las entidades, seg&#250;n haya establecido la Comisi&#243;n por norma de car&#225;cter general, quienes presten los servicios de intermediaci&#243;n de instrumentos financieros, enrutamiento de &#243;rdenes o custodia de instrumentos financieros, deber&#225;n constituir una o m&#225;s garant&#237;as, seg&#250;n sea el caso, para responder del correcto y cabal cumplimiento de todas las obligaciones emanadas de su actividad y, especialmente, por los eventuales perjuicios que pudieren ocasionar a sus clientes por sus acciones u omisiones en la prestaci&#243;n de los servicios. Las entidades antes indicadas responder&#225;n de culpa leve en la prestaci&#243;n de los servicios antes mencionados.
+     La garant&#237;a deber&#225; constituirse mediante boleta bancaria o p&#243;liza de seguros por el monto que determine la Comisi&#243;n, seg&#250;n los par&#225;metros establecidos mediante norma de car&#225;cter general en consideraci&#243;n al impacto o perjuicio potencial que pueda ocasionar la entidad a su cliente en atenci&#243;n al o los servicios prestados, la calidad del gobierno corporativo y gesti&#243;n de riesgos de la entidad.
+     No obstante lo establecido en los incisos anteriores, la Comisi&#243;n, mediante norma de car&#225;cter general y con el objeto de compatibilizar la protecci&#243;n de la fe p&#250;blica y estabilidad financiera con la viabilidad econ&#243;mica de los modelos de negocios regulados por el presente art&#237;culo, podr&#225; sustituir la garant&#237;a individual antes se&#241;alada por una garant&#237;a cofinanciada por m&#225;s de una entidad de las obligadas a su constituci&#243;n por este art&#237;culo, la que deber&#225; ser de un monto suficiente y de caracter&#237;sticas adecuadas para enfrentar los riesgos de todas las entidades que la cofinancian.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">10 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393529">
+          <Texto>     Art&#237;culo 11.- Patrimonio m&#237;nimo. Alcanzado el volumen de negocios que la Comisi&#243;n haya establecido por norma de car&#225;cter general y que permitan presumir razonablemente que con los riesgos que enfrenta la entidad se puede comprometer la fe p&#250;blica o la estabilidad financiera, las entidades que presten los servicios de intermediaci&#243;n o custodia de instrumentos financieros, deber&#225;n contar permanentemente con un patrimonio m&#237;nimo, igual o superior al mayor entre:
+      
+     a) 5.000 UF; o
+     b) El 3% de los activos ponderados por riesgos financieros y operacionales de la entidad, calculado conforme al m&#233;todo que al efecto establezca la Comisi&#243;n mediante norma de car&#225;cter general. Trat&#225;ndose de entidades que presenten deficiencias en su gesti&#243;n de riesgos, dicho porcentaje podr&#225; ser incrementado hasta el 6% por la Comisi&#243;n en atenci&#243;n a la evaluaci&#243;n de la calidad de gesti&#243;n de riesgos que &#233;sta realice.
+      
+     En el evento que el patrimonio m&#237;nimo de la entidad disminuyere a un monto inferior al establecido en el presente art&#237;culo, &#233;sta deber&#225; comunicarlo a la Comisi&#243;n tan pronto tome conocimiento de ello y presentar dentro del plazo de cinco d&#237;as corridos un plan de regularizaci&#243;n que deber&#225; contener medidas concretas del referido d&#233;ficit que le permitan remediar la situaci&#243;n en que se encuentra y asegurar su normal funcionamiento, plazo que podr&#225; ser prorrogado por la Comisi&#243;n hasta completar diez d&#237;as corridos en total. Mientras se mantenga dicha situaci&#243;n, deber&#225; abstenerse de realizar nuevas operaciones que pudieran profundizar el d&#233;ficit patrimonial o deteriorar la situaci&#243;n financiera de la entidad.
+     Asimismo, en caso de que la Comisi&#243;n tomare conocimiento de que una entidad se encuentra en los supuestos indicados en el inciso precedente o cuando resulte previsible que incurrir&#225; en d&#233;ficit patrimonial de manera inminente de mantenerse las circunstancias de mercado o en atenci&#243;n al actuar de la propia entidad, y esto no le hubiere sido comunicado oportunamente, la Comisi&#243;n podr&#225; requerir a la entidad la presentaci&#243;n de un plan de regularizaci&#243;n dentro del plazo indicado en el inciso anterior. De no subsanarse el d&#233;ficit patrimonial dentro del plazo de seis meses contado desde que aqu&#233;l se hubiere producido, la entidad deber&#225; dejar de prestar el servicio de intermediaci&#243;n de instrumentos financieros y custodia de instrumentos financieros, y presentar para aprobaci&#243;n de la Comisi&#243;n un programa de t&#233;rmino de operaciones y traspaso de clientes.
+     Recibido el programa de t&#233;rmino de operaciones y traspaso de clientes a que se refiere el inciso anterior, la Comisi&#243;n podr&#225; designar uno o m&#225;s interventores por el per&#237;odo que determine mediante resoluci&#243;n fundada. La administraci&#243;n de la entidad quedar&#225; sometida, en el ejercicio de sus funciones, a las instrucciones que le imparta el o los interventores designados por la Comisi&#243;n. El interventor tendr&#225; todas las facultades del giro ordinario que la ley y los estatutos se&#241;alan al directorio, o a quien haga sus veces, y al gerente general. La designaci&#243;n de interventor deber&#225; recaer en funcionarios de la Comisi&#243;n o en profesionales externos debidamente calificados, sujeto a que cumplan los requisitos de idoneidad y capacidad t&#233;cnica que la Comisi&#243;n determine mediante norma de car&#225;cter general. En este &#250;ltimo caso, los servicios del interventor ser&#225;n remunerados con cargo del presupuesto anual de la Comisi&#243;n.
+     En los juicios en que se persiga la responsabilidad de alguna de las entidades inscritas en el Registro y que presten los servicios se&#241;alados en el inciso primero, o la ejecuci&#243;n forzada de las obligaciones de &#233;stas con terceros, no se podr&#225;, en caso alguno, embargar, ni decretar medidas prejudiciales o precautorias u otras limitaciones al dominio respecto de los instrumentos financieros o dineros que les hubieren sido entregados en dep&#243;sito o para honrar las instrucciones de pago efectuadas.
+     Sin embargo, podr&#225;n decretarse tales medidas, de conformidad a las reglas generales, cuando se trate de obligaciones personales de los terceros que le hayan entregado esos instrumentos financieros en dep&#243;sito, pero s&#243;lo respecto de aquellos de propiedad del tercero respectivo.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">11 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393530">
+          <Texto>     Art&#237;culo 12.- Gobierno corporativo y gesti&#243;n de riesgos. Con el objeto de resguardar la informaci&#243;n e intereses de sus clientes, y asegurar su continuidad financiera y operacional, quienes est&#233;n inscritos en el Registro deben dise&#241;ar, aprobar e implementar pol&#237;ticas, procedimientos y controles que compatibilicen su viabilidad econ&#243;mica-financiera con su capacidad de contar con respuestas estrat&#233;gicas id&#243;neas para los riesgos inherentes a sus l&#237;neas de negocios.
+     Corresponder&#225; a la Comisi&#243;n establecer, mediante norma de car&#225;cter general, los est&#225;ndares de gobierno corporativo y gesti&#243;n de riesgos, incluyendo aspectos de ciberseguridad y seguridad de informaci&#243;n, que permitir&#225;n presumir que quienes est&#225;n inscritos en el Registro cumplen con la disposici&#243;n se&#241;alada en el inciso anterior, sin perjuicio que corresponder&#225; a cada entidad adoptar o adaptar tales est&#225;ndares conforme a su tama&#241;o, volumen y naturaleza de sus negocios, y riesgos.
+     En el caso de entidades inscritas en el Registro que presten los servicios de intermediaci&#243;n o custodia de instrumentos financieros, los est&#225;ndares establecidos por la Comisi&#243;n ser&#225;n aquellos contra los que &#233;sta evaluar&#225; la calidad del gobierno corporativo y gesti&#243;n de riesgos de la entidad para efectos de la determinaci&#243;n del monto de la garant&#237;a y patrimonio m&#237;nimo a que se refieren los art&#237;culos 10 y 11.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">12 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393531">
+          <Texto>     Art&#237;culo 13.- Cancelaci&#243;n de inscripci&#243;n. La Comisi&#243;n podr&#225; cancelar la inscripci&#243;n en el Registro de todo quien hubiere sido sancionado por las infracciones graves a que se refiere el art&#237;culo 14, o quienes, estando inscritos en el Registro, hubieren realizado actividades distintas de aquellas reguladas por la presente ley o, siendo de estas &#250;ltimas, que no hubieren sido autorizadas conforme al procedimiento establecido en el art&#237;culo 7. Las sanciones de cancelaci&#243;n de la inscripci&#243;n ser&#225;n accesorias a las que corresponda aplicar a la entidad por las conductas que motivaron dicha cancelaci&#243;n. Adicionalmente, la Comisi&#243;n podr&#225; cancelar la inscripci&#243;n de quienes no hubieren solicitado la autorizaci&#243;n para realizar alguna de las actividades reguladas por la presente ley dentro del plazo de doce meses contado desde la inscripci&#243;n correspondiente.
+     La Comisi&#243;n cancelar&#225; la inscripci&#243;n en el Registro de todos quienes as&#237; lo soliciten voluntariamente o de aquellas entidades que pasen a tener la calidad de deudor en un procedimiento concursal de liquidaci&#243;n. En caso de que la Comisi&#243;n hubiere iniciado un proceso administrativo sancionatorio en contra del solicitante, quedar&#225; suspendida su solicitud de cancelaci&#243;n hasta que dicho proceso haya terminado, o ser&#225; dejada sin efecto, en caso de que se cancele la inscripci&#243;n como sanci&#243;n por las infracciones graves antes se&#241;aladas.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">13 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393532">
+          <Texto>     Art&#237;culo 14.- Infracciones graves. Para efectos de lo establecido en los art&#237;culos 6 y 13, se considerar&#225;n infracciones graves:
+      
+     a) Prestar los servicios regulados por la presente ley, sin estar inscrito en el Registro o sin haber obtenido la autorizaci&#243;n para prestar los servicios conforme a los requisitos y condiciones establecidos para la prestaci&#243;n de esos servicios.
+     b) Incumplir, por razones imputables a la administraci&#243;n de la entidad, el plan de regularizaci&#243;n y el programa de t&#233;rmino de operaciones y traspaso de clientes a que se refiere el art&#237;culo 11 o infringir la prohibici&#243;n de realizar actividades indicada en dicha norma.
+     c) No haber constituido la garant&#237;a exigida por el art&#237;culo 10 o haberla constituido por un monto inferior al requerido.
+     d) Presentar antecedentes maliciosamente falsos, incompletos o inductivos a error a la Comisi&#243;n respecto de la situaci&#243;n econ&#243;mica, financiera o legal de la entidad.
+     e) Entregar informaci&#243;n maliciosamente falsa, incompleta o inductiva a error a clientes o al p&#250;blico en general respecto de las materias se&#241;aladas en el art&#237;culo 8.
+     f) Difundir informaci&#243;n maliciosamente falsa, incompleta o inductiva a error respecto de las empresas, proyectos o personas cuyas necesidades de financiamiento est&#225;n siendo o ser&#225;n difundidas en una plataforma de financiamiento colectivo.
+     g) Difundir informaci&#243;n maliciosamente falsa respecto de los instrumentos financieros negociados en sistemas alternativos de transacci&#243;n, o los emisores de aqu&#233;llos, con la finalidad de alterar la valoraci&#243;n econ&#243;mica que los inversionistas tienen de esos instrumentos.
+     h) Utilizar en forma indebida en beneficio propio o de terceros los instrumentos financieros, divisas o dineros mantenidos en custodia por cuenta de clientes.
+     i) Difundir informaci&#243;n maliciosamente falsa o tendenciosa para la prestaci&#243;n de servicios de asesor&#237;a de inversi&#243;n o asesor&#237;a crediticia, con el objeto de inducir a error, aun cuando no se obtenga con ello ventajas para s&#237; o terceros.
+     j) Incurrir en conductas de manipulaci&#243;n de precio respecto de instrumentos financieros, entendiendo por tal la acci&#243;n que se efect&#250;a con el objeto de estabilizar, fijar o hacer variar artificialmente los precios de instrumentos financieros, y que no se enmarque dentro de las conductas autorizadas por la Comisi&#243;n mediante norma de car&#225;cter general.
+     k) Efectuar cotizaciones o transacciones ficticias respecto de cualquier instrumento financiero o efectuar transacciones o inducir o intentar inducir a la compra o venta de instrumentos financieros, por medio de cualquier acto, pr&#225;ctica, mecanismo o artificio enga&#241;oso o fraudulento.
+     l) Proporcionar maliciosamente antecedentes falsos o certificar a sabiendas hechos falsos a la Comisi&#243;n, a los sistemas alternativos de transacci&#243;n o al p&#250;blico en general, para los efectos de lo dispuesto en esta ley.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">14 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393533">
+          <Texto>     Art&#237;culo 15.- Agravantes. Se considerar&#225; como circunstancia agravante en los delitos contemplados en los art&#237;culos 467 a 473 del C&#243;digo Penal, el hecho de cometerlos estando sujeto a la supervisi&#243;n de la Comisi&#243;n y con ocasi&#243;n de la prestaci&#243;n de los servicios regulados en la presente ley.
+     La pena se aumentar&#225; en un grado cuando se perpetrare alguno de los hechos descritos en el inciso anterior por quien fingiere la calidad de inscrito en el Registro o de supervisado por la Comisi&#243;n.
+     El que cometiera cualquiera de los hechos previstos en la ley N&#176; 21.459 contra un prestador de servicios regulados en la presente ley se le impondr&#225; la pena all&#237; se&#241;alada aumentada en un grado.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">15 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+      </EstructurasFuncionales>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="T&#237;tulo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393534">
+      <Texto>     T&#205;TULO III
+     Del Sistema de Finanzas Abiertas
+      </Texto>
+      <Metadatos>
+        <NombreParte presente="no">&#160;</NombreParte>
+        <TituloParte presente="si">T&#205;TULO III Del Sistema de Finanzas Abiertas</TituloParte>
+        
+      </Metadatos>
+      <EstructurasFuncionales>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393535">
+          <Texto>     Art&#237;culo 16.- Objetivos y Principios del Sistema de Finanzas Abiertas. Con el objetivo de promover la competencia, innovaci&#243;n e inclusi&#243;n en el sistema financiero, el presente t&#237;tulo establece las reglas y principios b&#225;sicos para la implementaci&#243;n de un sistema de finanzas abiertas, en adelante, "Sistema de Finanzas Abiertas" o "Sistema", que permita el intercambio entre distintos prestadores de servicios de informaci&#243;n de clientes financieros que hayan consentido expresamente en ello y otros tipos de datos se&#241;alados en el art&#237;culo siguiente, a trav&#233;s de interfaces de acceso remoto y automatizado que permitan una interconexi&#243;n y comunicaci&#243;n directa entre las instituciones participantes del Sistema, bajo adecuados est&#225;ndares de seguridad y sujeto al cumplimiento de las exigencias y condiciones establecidas en esta ley y la normativa que dicte la Comisi&#243;n, en las materias que se se&#241;alan al efecto.
+     El Sistema de Finanzas Abiertas resultar&#225; aplicable a las instituciones, productos y servicios financieros, tipos de datos y servicios que se indican en los art&#237;culos siguientes y en los t&#233;rminos y condiciones que determine la normativa que dicte al efecto la Comisi&#243;n.
+     En el cumplimiento de sus deberes y obligaciones, las instituciones que participen en el Sistema de Finanzas Abiertas deber&#225;n observar los principios de proporcionalidad, calidad, transparencia e informaci&#243;n al cliente, seguridad y privacidad de los datos, trato no discriminatorio e interoperabilidad entre instituciones participantes.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">16 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393536">
+          <Texto>     Art&#237;culo 17.- Per&#237;metro y alcance del Sistema de Finanzas Abiertas. Las instituciones participantes del Sistema de Finanzas Abiertas ser&#225;n aquellas que califiquen como instituciones proveedoras de informaci&#243;n, instituciones proveedoras de servicios basados en informaci&#243;n, instituciones proveedoras de cuentas y proveedores de servicios de iniciaci&#243;n de pago, conforme a lo se&#241;alado en los art&#237;culos 18, 19 y 20.
+     Tales instituciones deber&#225;n adoptar las medidas necesarias para permitir la consulta, acceso, entrega e intercambio de informaci&#243;n, seg&#250;n corresponda, respecto de los tipos de datos, productos y servicios financieros relativos a clientes financieros, sean personas naturales o jur&#237;dicas, que hayan contratado productos o servicios financieros o realizado operaciones financieras con ellos, en adelante, "Clientes" o "Cliente", de forma expedita y segura y en las condiciones, plazos y seg&#250;n las especificaciones que defina la Comisi&#243;n mediante norma de car&#225;cter general.
+     El Sistema de Finanzas Abiertas deber&#225; comprender lo siguiente:
+      
+     1. Informaci&#243;n sobre t&#233;rminos y condiciones generales de los productos y servicios financieros que ofrezcan al p&#250;blico y canales de atenci&#243;n al p&#250;blico dispuestos por las instituciones proveedoras de informaci&#243;n indicadas en el art&#237;culo 18. Dicha informaci&#243;n se deber&#225; mantener a disposici&#243;n del p&#250;blico a trav&#233;s de una interfaz de acceso p&#250;blico que deber&#225;n mantener disponible las Instituciones Proveedoras de Informaci&#243;n y en formato de datos abiertos.
+     2. Informaci&#243;n de identificaci&#243;n y registro de los Clientes y sus representantes recabada por las instituciones proveedoras de informaci&#243;n durante el proceso de enrolamiento del Cliente, contrataci&#243;n de los productos y servicios o ejecuci&#243;n de operaciones, o bien para dar cumplimiento a exigencias regulatorias de debido conocimiento del Cliente. Dicha informaci&#243;n s&#243;lo podr&#225; ser comunicada conforme a la autorizaci&#243;n que otorgue el Cliente de acuerdo con lo dispuesto en art&#237;culo 23.
+     3. Informaci&#243;n sobre las condiciones comerciales contratadas y el uso o historial de transacciones realizadas por los Clientes respecto de los productos y servicios financieros que mantengan contratados con instituciones proveedoras de informaci&#243;n, seg&#250;n sea aplicable, incluyendo: a) cuentas corrientes y sus l&#237;neas de cr&#233;dito asociadas, cuentas a la vista, cuentas de provisi&#243;n de fondos y cuentas de ahorro; b) tarjetas de cr&#233;dito, con sus respectivas l&#237;neas de cr&#233;dito asociadas; c) operaciones de cr&#233;dito de dinero; d) p&#243;lizas de seguro; e) instrumentos de ahorro o inversi&#243;n; f) servicios de operaci&#243;n de tarjetas y medios de pago similares, y g) otros productos o servicios financieros que defina la Comisi&#243;n por norma de car&#225;cter general. Dicha informaci&#243;n s&#243;lo podr&#225; ser comunicada conforme a la autorizaci&#243;n que otorgue el Cliente de acuerdo a lo dispuesto en art&#237;culo 23. La informaci&#243;n e historial de transacciones realizadas no podr&#225; tener una antig&#252;edad superior a cinco a&#241;os.
+     4. Comunicaciones entre proveedores de servicios financieros regulados en la ley N&#176; 21.236, para los efectos del proceso de portabilidad financiera establecido en dicha legislaci&#243;n, seg&#250;n determine el reglamento de esa ley.
+     5. Datos o informaci&#243;n necesaria para la prestaci&#243;n de servicios de iniciaci&#243;n de pagos, conforme a lo dispuesto en el art&#237;culo 20 y sujeto a previa autorizaci&#243;n que otorgue el Cliente de acuerdo a lo dispuesto en el art&#237;culo 23.
+     6. Otros datos o informaci&#243;n relativa a productos o servicios financieros o iniciaci&#243;n de otro tipo de transacciones que la Comisi&#243;n pueda disponer mediante norma de car&#225;cter general, sujeto a la previa autorizaci&#243;n que otorgue el Cliente.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">17 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393537">
+          <Texto>     Art&#237;culo 18.- Instituciones proveedoras de informaci&#243;n. Para los efectos indicados en el art&#237;culo anterior, deber&#225;n participar en el Sistema de Finanzas Abiertas en calidad de instituciones proveedoras de informaci&#243;n los bancos y emisores de tarjetas de cr&#233;dito, tarjetas de pago con provisi&#243;n de fondos o de cualquier otro sistema similar a los referidos medios de pago que se encuentren autorizados por la Comisi&#243;n, as&#237; como aquellas instituciones fiscalizadas por la Comisi&#243;n que &#233;sta determine mediante norma de car&#225;cter general, en adelante, las "Instituciones Proveedoras de Informaci&#243;n". La participaci&#243;n de las Instituciones Proveedoras de Informaci&#243;n en el Sistema de Finanzas Abiertas conlleva la obligaci&#243;n de dar acceso y entregar la informaci&#243;n que conforme a esta ley le sea solicitada por Instituciones Proveedoras de Servicios Basados en Informaci&#243;n, en los t&#233;rminos y condiciones establecidas en ella.
+     Al efecto, la Comisi&#243;n extender&#225; la obligaci&#243;n de participar en el Sistema de Finanzas Abiertas a las instituciones que se indican a continuaci&#243;n, y podr&#225; establecer normas diferenciadas para las entidades seg&#250;n su relevancia en cada mercado, en t&#233;rminos de participaci&#243;n de mercado, n&#250;mero de Clientes, disponibilidad de datos de Clientes seg&#250;n las categor&#237;as indicadas en el art&#237;culo anterior u otros criterios objetivos:
+      
+     a) Operadores de tarjetas de pago autorizados por la Comisi&#243;n.
+     b) Cooperativas de ahorro y cr&#233;dito fiscalizadas por la Comisi&#243;n, regidas por la Ley General de Cooperativas, cuyo texto refundido, concordado y sistematizado fue fijado por el decreto con fuerza de ley N&#176; 5, de 2003, del Ministerio de Econom&#237;a, Fomento y Reconstrucci&#243;n.
+     c) Agentes administradores de mutuos hipotecarios endosables y compa&#241;&#237;as de seguros reguladas conforme al decreto con fuerza de ley N&#176; 251, de 1931, del Ministerio de Hacienda, sobre compa&#241;&#237;as de seguros, sociedades an&#243;nimas y bolsas de comercio.
+     d) Instituciones que coloquen fondos por medio de operaciones de cr&#233;dito de dinero de manera masiva, conforme a lo se&#241;alado en el art&#237;culo 31 de la ley N&#176; 18.010.
+     e) Administradoras generales de fondos y administradores de cartera reguladas conforme a la ley N&#176; 20.712, sobre administraci&#243;n de fondos de terceros.
+     f) Corredoras de bolsa regulados por la ley N&#176; 18.045 de Mercado de Valores.
+     g) Cajas de Compensaci&#243;n de Asignaci&#243;n Familiar reguladas por la ley N&#176; 18.833.
+     h) Entidades inscritas en el Registro de Prestadores de Servicios Financieros que lleva la Comisi&#243;n conforme a esta ley.
+     i) Otras instituciones financieras fiscalizadas por la Comisi&#243;n, que &#233;sta determine mediante norma de car&#225;cter general.
+      
+     La Comisi&#243;n determinar&#225;, por norma de car&#225;cter general, el tipo de informaci&#243;n que deber&#225;n comunicar las Instituciones Proveedoras de Informaci&#243;n a trav&#233;s del Sistema de Finanzas Abiertas conforme a lo indicado en el art&#237;culo anterior.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">18 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393538">
+          <Texto>     Art&#237;culo 19.- Instituciones Proveedoras de Servicios basados en Informaci&#243;n. Podr&#225;n participar en el Sistema de Finanzas Abiertas para consultar, acceder y recibir datos para efectos de proveer servicios a los Clientes, aquellos proveedores de servicios habilitados por informaci&#243;n financiera que se registren voluntariamente para estos efectos en el Registro de Proveedores de Servicios basados en Informaci&#243;n de car&#225;cter p&#250;blico que llevar&#225; la Comisi&#243;n, en adelante, los "Proveedores de Servicios basados en Informaci&#243;n". Podr&#225;n participar voluntariamente como estos &#250;ltimos las entidades que califiquen como Instituciones Proveedoras de Informaci&#243;n indicadas en el art&#237;culo anterior y las entidades inscritas en el Registro de Prestadores de Servicios Financieros que lleva la Comisi&#243;n, sin necesidad de nueva inscripci&#243;n, pero sujeto al cumplimiento de los requisitos aplicables a las entidades inscritas.
+     La Comisi&#243;n determinar&#225; mediante norma de car&#225;cter general los requisitos y antecedentes que deber&#225;n acompa&#241;ar los proveedores antes referidos para inscribirse en el Registro de Proveedores de Servicios basados en Informaci&#243;n. Deber&#225;n acreditar, para tales efectos, el cumplimiento de los requisitos t&#233;cnicos y de seguridad de informaci&#243;n establecidos en los art&#237;culos 21 y 22, los cuales podr&#225;n establecer exigencias diferenciadas en atenci&#243;n al tipo de datos a los que los Proveedores de Servicios basados en Informaci&#243;n podr&#225;n acceder. La Comisi&#243;n deber&#225; pronunciarse sobre las solicitudes de inscripci&#243;n en el Registro antes mencionado dentro del plazo de seis meses contado desde la fecha de la solicitud respectiva. Dicho plazo se suspender&#225; si la Comisi&#243;n, mediante comunicaci&#243;n digital, pide al solicitante subsanar las deficiencias t&#233;cnicas y de seguridad de informaci&#243;n que se hubieren detectado y s&#243;lo se reanudar&#225; cuando se haya cumplido con dicho tr&#225;mite. Subsanadas las deficiencias antes aludidas y vencido el plazo a que se refiere este art&#237;culo, la Comisi&#243;n deber&#225; pronunciarse sobre la solicitud y, en su caso, efectuar la inscripci&#243;n dentro de tres d&#237;as h&#225;biles.
+     La Comisi&#243;n, en cualquier momento y por resoluci&#243;n fundada, podr&#225; suspender la autorizaci&#243;n para realizar consultas de informaci&#243;n bajo el Sistema de Finanzas Abiertas a aquellos Proveedores de Servicios basados en Informaci&#243;n que hayan dejado de cumplir con los requisitos establecidos por la presente ley o como medida preventiva cuando resulte necesario para el debido resguardo de los Clientes. Lo anterior, sin perjuicio de las sanciones penales y administrativas que resulten aplicables por el incumplimiento.
+     Mientras se mantengan inscritos en el mencionado Registro, los Proveedores de Servicios basados en Informaci&#243;n podr&#225;n acceder a las interfaces reguladas en el art&#237;culo 21 que habiliten las Instituciones Proveedoras de Informaci&#243;n para formular consultas de informaci&#243;n. Las Instituciones Proveedoras de Informaci&#243;n deber&#225;n comunicar la informaci&#243;n solicitada por el Proveedor de Servicios basados en Informaci&#243;n, el que deber&#225; contar con el consentimiento otorgado por el respectivo Cliente en los t&#233;rminos del art&#237;culo 23, sin que resulte necesario contar con una relaci&#243;n contractual entre ambas instituciones.
+     No podr&#225;n inscribirse en el Registro de Proveedores de Servicios basados en Informaci&#243;n ni participar voluntariamente como Proveedores de Servicios basados en Informaci&#243;n quienes hubieren cometido infracciones grav&#237;simas y reiteradas en un per&#237;odo de veinticuatro meses a las obligaciones legales en materia de protecci&#243;n de datos personales.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">19 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393539">
+          <Texto>     Art&#237;culo 20.- Proveedores de servicios de iniciaci&#243;n de pagos. Podr&#225;n participar en el Sistema de Finanzas Abiertas en calidad de Instituciones Proveedoras de Servicios basados en Informaci&#243;n los Proveedores de Servicios de Iniciaci&#243;n de Pagos. Se entender&#225; por tales a aquellas entidades que provean servicios a Clientes que sean titulares de cuentas corrientes, cuentas vistas o cuentas de provisi&#243;n de fondos, conforme a los cuales puedan instruir, a nombre del Cliente y ante el banco o la instituci&#243;n financiera proveedora de la cuenta respectiva, en adelante, "Instituciones Proveedoras de Cuentas", la ejecuci&#243;n de &#243;rdenes de pago o transferencias electr&#243;nicas de fondos, incluyendo pagos recurrentes predefinidos en favor de los terceros beneficiarios que los clientes indiquen, con cargo a sus respectivas cuentas y medios de pago.
+     Para poder actuar como Proveedores de Servicios de Iniciaci&#243;n de Pagos, las entidades deber&#225;n inscribirse en el Registro de Proveedores de Servicios de Iniciaci&#243;n de Pagos de car&#225;cter p&#250;blico, que llevar&#225; la Comisi&#243;n, la cual determinar&#225; mediante norma de car&#225;cter general los antecedentes que deber&#225;n acompa&#241;ar para tales efectos, los requisitos de gesti&#243;n y control de riesgo, garant&#237;as, obligaciones de informaci&#243;n a Clientes y dem&#225;s condiciones que deber&#225;n acreditar para la prestaci&#243;n de estos servicios e interconexi&#243;n con las instituciones proveedoras de las cuentas o medios de pago antes referidos. La Comisi&#243;n deber&#225; pronunciarse respecto de la solicitud de inscripci&#243;n dentro del plazo de seis meses contado desde la fecha de la solicitud respectiva. Dicho plazo se suspender&#225; si la Comisi&#243;n, mediante comunicaci&#243;n fundada en formato digital, pide al solicitante corregir los errores u omisiones que presente su solicitud y s&#243;lo se reanudar&#225; cuando se haya cumplido con dicho tr&#225;mite.
+     Con todo, la Comisi&#243;n estar&#225; facultada para dictar normas diferenciadas a los Proveedores de Servicios de Iniciaci&#243;n de Pagos respecto del cumplimiento de cualesquiera de los requisitos o exigencias establecidas en esta ley, atendiendo a la naturaleza y volumen de operaciones que realicen los proveedores de servicios de iniciaci&#243;n de pagos y riesgos que por estos conceptos asuman las instituciones fiscalizadas, entre otras circunstancias de car&#225;cter objetivo que deban considerarse para este prop&#243;sito en la norma de car&#225;cter general que se dicte al efecto.
+     Los Proveedores de Servicios de Iniciaci&#243;n de Pagos no podr&#225;n tener acceso ni mantener, en ning&#250;n momento, los dineros de los Clientes de las Instituciones Proveedoras de Cuentas asociados a las &#243;rdenes de pago instruidas, ni podr&#225;n acceder o mantener informaci&#243;n de los Clientes para fines distintos de la prestaci&#243;n del servicio regulado en este art&#237;culo. Excepcionalmente, los Proveedores de Servicios de Iniciaci&#243;n de Pagos podr&#225;n contemplar en su modelo de funcionamiento la posibilidad de acceder y mantener en forma transitoria los dineros de los referidos Clientes, sujeto a que cumplan las normas que establezca el Banco Central de Chile para cautelar el normal funcionamiento de los pagos en que intervengan, las que incluir&#225;n requisitos de solvencia, liquidez, plazo m&#225;ximo de pago y gesti&#243;n de riesgos, entre otros requisitos que el Banco determine al efecto. En todo caso, el plazo m&#225;ximo de pago a los terceros beneficiarios de las &#243;rdenes de pago o transferencias electr&#243;nicas no podr&#225; superar las setenta y dos horas.
+     La ejecuci&#243;n de la orden de pago comunicada por el proveedor de servicios de iniciaci&#243;n de pago, con consentimiento previo del Cliente, deber&#225; ejecutarse por parte de la Instituci&#243;n Proveedora de Cuenta sin necesidad de que exista una relaci&#243;n contractual previa con dicho proveedor y sin discriminaci&#243;n alguna con respecto de las &#243;rdenes de pago transmitidas directamente por el cliente. Lo anterior, sin perjuicio de las obligaciones de informaci&#243;n al Cliente respecto de la ejecuci&#243;n de la orden de pago antes referida.
+     De igual modo, la ejecuci&#243;n de dicha orden no podr&#225; dar lugar a cobro de comisiones o cobros adicionales por parte de la instituci&#243;n proveedora de cuenta al Cliente titular de ella, respecto a lo que ya hubiera convenido para el uso de la respectiva cuenta o medio de pago o la realizaci&#243;n de transferencias con cargo a &#233;sta. Tampoco se podr&#225;n efectuar cobros por parte de la instituci&#243;n proveedora de la cuenta al proveedor de servicios de iniciaci&#243;n de pago.
+     Para los efectos de las disposiciones de la ley N&#176; 20.009, se entender&#225; que los Proveedores de Servicio de Iniciaci&#243;n de Pago prestan un servicio asociado a transacciones electr&#243;nicas.
+     No obstante lo se&#241;alado en el inciso primero, no podr&#225;n participar en el Sistema de Finanzas Abiertas en calidad de Instituciones Proveedoras de Servicios basados en Informaci&#243;n los Proveedores de Servicios de Iniciaci&#243;n de Pagos que hubieren cometido infracciones grav&#237;simas y reiteradas en un per&#237;odo de veinticuatro meses a las obligaciones legales en materia de protecci&#243;n de datos personales.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">20 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393540">
+          <Texto>     Art&#237;culo 21.- Medios de entrega e intercambio de informaci&#243;n. La entrega y el intercambio de informaci&#243;n referida en esta ley por parte de las Instituciones Proveedoras de Informaci&#243;n, Proveedores de Servicios basados en Informaci&#243;n, Instituciones Proveedoras de Cuentas y Proveedores de Servicios de Iniciaci&#243;n de Pagos participantes en el Sistema de Finanzas Abiertas deber&#225; efectuarse por medio de una o m&#225;s interfaces, de acceso remoto y automatizado que deber&#225;n mantener disponible los participantes del Sistema de Finanzas Abiertas, cuyos est&#225;ndares m&#237;nimos determinar&#225; la Comisi&#243;n mediante norma de car&#225;cter general.
+     Dicha normativa establecer&#225; los requisitos y condiciones necesarios para el dise&#241;o, desarrollo y mecanismos de seguridad de estas interfaces para el acceso, env&#237;o u obtenci&#243;n de datos e informaci&#243;n en forma estandarizada, y asegurar&#225; la interoperabilidad entre instituciones participantes y la continuidad operacional a trav&#233;s de un mecanismo alternativo de intercambio de informaci&#243;n en caso que la o las interfaces respectivas se encuentren inhabilitadas, as&#237; como como cualquier otro requisito que la Comisi&#243;n determine como necesario para el seguro y &#243;ptimo funcionamiento del sistema. La Comisi&#243;n podr&#225; establecer exigencias diferenciadas en consideraci&#243;n al tipo de datos o informaci&#243;n que se transmitir&#225; a trav&#233;s de la interfaz.
+     Sin perjuicio de lo anterior, frente a un requerimiento de intercambio de informaci&#243;n, los intervinientes deber&#225;n dejar constancia de, al menos, la individualizaci&#243;n del requirente, el motivo y el prop&#243;sito del requerimiento, el tipo de datos que se requieren y la fecha del intercambio.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">21 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393541">
+          <Texto>     Art&#237;culo 22.- Est&#225;ndares de seguridad de informaci&#243;n. Las Instituciones Proveedoras de Informaci&#243;n, los Proveedores de Servicios basados en Informaci&#243;n, las Instituciones Proveedoras de Cuentas y los Proveedores de Servicios de Iniciaci&#243;n de Pagos participantes en el Sistema de Finanzas Abiertas deber&#225;n adoptar las medidas necesarias para cumplir con los est&#225;ndares m&#237;nimos de seguridad de informaci&#243;n, ciberseguridad y pol&#237;ticas de gesti&#243;n de riesgos y control interno que la Comisi&#243;n establezca por norma de car&#225;cter general, con el objeto de resguardar la confidencialidad, integridad y disponibilidad de los datos y de la informaci&#243;n, y prevenir riesgos a los sistemas de informaci&#243;n que los procesan, con el prop&#243;sito de prevenir la divulgaci&#243;n y/o modificaci&#243;n no autorizada de la informaci&#243;n, y las interrupciones no autorizadas de los sistemas tecnol&#243;gicos. Deber&#225;n tener en consideraci&#243;n para tales efectos, el riesgo inherente a cada tipo de informaci&#243;n, como, asimismo, la calidad de dato sensible conforme a las disposiciones de la ley N&#176; 19.628. La Comisi&#243;n podr&#225; establecer exigencias diferenciadas en funci&#243;n del riesgo asociado al tipo de productos o servicios financieros o tipo de datos o informaci&#243;n al que tendr&#225;n acceso los Proveedores de Servicios basados en Informaci&#243;n y los Proveedores de Servicios de Iniciaci&#243;n de Pago, seg&#250;n corresponda.
+     Ante vulneraciones de las medidas de seguridad se&#241;aladas en el inciso anterior, las instituciones participantes en el Sistema de Finanzas Abiertas deber&#225;n reportar los incidentes de seguridad a la Comisi&#243;n sin dilaciones, por los medios y en los t&#233;rminos y condiciones que la Comisi&#243;n determine por norma de car&#225;cter general, y adoptar&#225;n las medidas de mitigaci&#243;n de riesgos correspondientes.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">22 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393542">
+          <Texto>     Art&#237;culo 23.- Requisitos del consentimiento y autenticaci&#243;n. Los Proveedores de Servicios basados en Informaci&#243;n y los Proveedores de Servicio de Iniciaci&#243;n de pago, en su caso, deber&#225;n adoptar mecanismos de autentificaci&#243;n del Cliente y obtener su consentimiento previo y expl&#237;cito para realizar consultas de informaci&#243;n o iniciar pagos en su nombre a trav&#233;s del Sistema de Finanzas Abiertas, seg&#250;n corresponda, a trav&#233;s de medios o canales electr&#243;nicos o digitales expeditos y seguros.
+     Para consultar informaci&#243;n financiera a Instituciones Proveedoras de Informaci&#243;n, a efectos de proveer servicios a los clientes basados en dicha informaci&#243;n financiera, el consentimiento del cliente deber&#225; manifestarse en forma libre, informada, expresa y espec&#237;fica en cuanto al tipo de informaci&#243;n financiera, la finalidad y el periodo m&#225;ximo de validez de esa autorizaci&#243;n, e identificar&#225; al Proveedor de Servicios basados en Informaci&#243;n.
+     Trat&#225;ndose de una iniciaci&#243;n de pagos, se deber&#225; indicar los datos necesarios para la instrucci&#243;n de la orden de pago conforme al art&#237;culo 20, incluyendo datos de la cuenta o medio de pago respectivo, del valor de la transacci&#243;n, fecha de pago, identificaci&#243;n del Proveedor de Servicio de Iniciaci&#243;n de pago respectivo y tercero beneficiario del pago. Podr&#225; otorgarse el consentimiento una sola vez trat&#225;ndose de un pago recurrente predefinido por el Cliente.
+     &#201;ste podr&#225; revocar en cualquier momento el consentimiento otorgado, y estar&#225; prohibido al Proveedor de Servicios basados en Informaci&#243;n o Proveedor de Servicios de Iniciaci&#243;n de Pago respectivo continuar utilizando el consentimiento para nuevas consultas de informaci&#243;n o para la iniciaci&#243;n de nuevas &#243;rdenes de pago.
+     La Comisi&#243;n, mediante norma de car&#225;cter general, establecer&#225; la forma en que se reputar&#225; otorgado el consentimiento expreso de los Clientes para todos los efectos legales y la forma en que el Cliente podr&#225; revocar dicho consentimiento. Asimismo, la Comisi&#243;n establecer&#225; la informaci&#243;n que los Proveedores de Servicios basados en Informaci&#243;n y Proveedores de Servicio de Iniciaci&#243;n de pago deber&#225;n proporcionar a los Clientes respecto de las solicitudes de informaci&#243;n o iniciaci&#243;n de pagos ejecutadas conforme a las autorizaciones otorgadas.
+     Las Instituciones Proveedoras de Informaci&#243;n e Instituciones Proveedoras de Cuenta, en su caso, deber&#225;n adoptar mecanismos para la autenticaci&#243;n de los Clientes que hubieren dado su consentimiento a los Proveedores de Servicios basados en Informaci&#243;n o los Proveedores de Servicio de Iniciaci&#243;n de pago, seg&#250;n sea el caso. Los medios de autenticaci&#243;n y confirmaci&#243;n de Clientes antes referidos deber&#225;n ajustarse a los est&#225;ndares m&#237;nimos que defina la Comisi&#243;n por norma de car&#225;cter general, los cuales podr&#225;n considerar reglas diferenciadas, incluyendo mecanismos de autenticaci&#243;n reforzada, considerando el riesgo y tipo de datos o servicios involucrados. Los mecanismos de autenticaci&#243;n de Clientes para estos efectos deber&#225;n ser compatibles con los m&#233;todos ya disponibles en las Instituciones Proveedoras de Informaci&#243;n e Instituciones Proveedoras de Cuentas para el acceso a sus canales electr&#243;nicos.
+     Las Instituciones Proveedoras de Informaci&#243;n deber&#225;n implementar mecanismos para la autenticaci&#243;n de los Proveedores de Servicios basados en Informaci&#243;n y Proveedores de Servicio de Iniciaci&#243;n de Pagos, a fin de verificar que se encuentren inscritas en los Registros que lleva la Comisi&#243;n, conforme a los est&#225;ndares que &#233;sta defina por norma de car&#225;cter general.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">23 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393543">
+          <Texto>     Art&#237;culo 24.- Responsabilidad de instituciones participantes en el Sistema de Finanzas Abiertas. Las Instituciones Proveedoras de Informaci&#243;n, Instituciones Proveedoras de Cuentas, los Proveedores de Servicios basados en Informaci&#243;n y Proveedores de Servicios de Iniciaci&#243;n de Pagos participantes ser&#225;n responsables de resguardar la integridad, disponibilidad, seguridad y confidencialidad de los datos involucrados en cada transacci&#243;n y la adecuada privacidad de la informaci&#243;n de los Clientes. Lo anterior, sin perjuicio del cumplimiento de las dem&#225;s exigencias legales y normativas que les resulten aplicables en relaci&#243;n con el tratamiento de datos que cada uno de ellos realice y las disposiciones de la ley N&#176;19.628, sobre protecci&#243;n de la vida privada.
+     El acceso, entrega e intercambio de informaci&#243;n entre instituciones participantes del Sistema de Finanzas Abiertas en cumplimiento de las disposiciones aplicables en esta ley y conforme al consentimiento otorgado por el Cliente, no se entender&#225; como violaci&#243;n a las obligaciones de confidencialidad, reserva y secreto impuestas a las Instituciones Proveedoras de Informaci&#243;n o Instituciones Proveedoras de Cuentas conforme a las leyes o normativas aplicables.
+     Los Proveedores de Servicios basados en Informaci&#243;n y los Proveedores de Servicios de Iniciaci&#243;n de Pagos deber&#225;n implementar las medidas necesarias para garantizar la seguridad en el tratamiento de datos que realicen en el contexto de las consultas de acceso a informaci&#243;n financiera e iniciaci&#243;n de pagos, respectivamente, con especial resguardo respecto de los fines para los cuales fue autorizado por el Cliente, sin que puedan utilizar, almacenar o acceder a datos del Cliente no comprendidos dentro de la autorizaci&#243;n o consentimiento antes referida o en caso que dicho consentimiento haya sido revocado por el Cliente o haya expirado su periodo de validez. Asimismo, deber&#225;n adoptar las medidas necesarias y responder ante los Clientes en caso de alteraci&#243;n, destrucci&#243;n, p&#233;rdida, tratamiento o comunicaci&#243;n o acceso no autorizado a datos de los Clientes.
+     Los Proveedores de Servicios basados en Informaci&#243;n y los Proveedores de Servicios de Iniciaci&#243;n de Pagos deber&#225;n interrumpir el acceso de informaci&#243;n y la realizaci&#243;n de nuevas &#243;rdenes de pago tan pronto el Cliente retire su consentimiento o expire su periodo de validez o en caso que existan vulnerabilidades que pongan en riesgo la informaci&#243;n de los Clientes. En este &#250;ltimo caso deber&#225;n comunicar dicha situaci&#243;n al Cliente, a la Comisi&#243;n y a la Instituci&#243;n Proveedora de Informaci&#243;n respectiva, en los t&#233;rminos que la Comisi&#243;n defina mediante norma de car&#225;cter general.
+     Las instituciones participantes ser&#225;n responsables de atender las consultas y reclamos de los Clientes respecto de los datos y servicios intercambiados a trav&#233;s del Sistema de Finanzas Abiertas en que hayan tenido participaci&#243;n, para lo cual deber&#225;n disponer de mecanismos de atenci&#243;n de Clientes, sin perjuicio de las responsabilidades que les correspondan conforme a las disposiciones de esta ley o dem&#225;s leyes que les resulten aplicables conforme al ordenamiento jur&#237;dico general.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">24 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393544">
+          <Texto>     Art&#237;culo 25.- Distribuci&#243;n de costos por consultas de informaci&#243;n en Sistema de Finanzas Abiertas. Las Instituciones Proveedoras de Informaci&#243;n no podr&#225;n efectuar cobros a los Proveedores de Servicios basados en Informaci&#243;n por la comunicaci&#243;n de la informaci&#243;n de datos de Clientes solicitada a trav&#233;s de las interfaces definidas para el Sistema de Finanzas Abiertas, con excepci&#243;n del reembolso de los costos incrementales directos en que deban incurrir para atender el aumento de solicitudes de informaci&#243;n recibidas en la medida que &#233;stas superen el umbral de volumen de solicitudes definido por la Comisi&#243;n.
+     La Comisi&#243;n establecer&#225;, mediante norma de car&#225;cter general, los par&#225;metros para la determinaci&#243;n de los costos reembolsables y los umbrales de volumen de solicitudes de informaci&#243;n por sobre los cuales corresponder&#225; el reembolso, teniendo en consideraci&#243;n el volumen y tipo de datos a ser entregados y los costos de operaci&#243;n incrementales de las interfaces.
+     Los costos incrementales directos que la Instituci&#243;n Proveedora de Informaci&#243;n solicite reembolsar deber&#225;n fijarse en base a condiciones p&#250;blicas, objetivas, equitativas y no discriminatorias entre instituciones participantes. En caso de incumplimiento por parte de un Proveedor de Servicios basados en Informaci&#243;n en el pago de los costos reembolsables antes mencionados, la Instituci&#243;n Proveedora de Informaci&#243;n deber&#225; continuar atendiendo las consultas de informaci&#243;n que no superen los umbrales antes referidos, salvo que existan saldos de pago vencidos por un plazo superior a sesenta d&#237;as corridos.
+     No proceder&#225; el reembolso de costos por parte de las instituciones participantes respecto del desarrollo de la interfaz o mecanismo de intercambio de informaci&#243;n definido para la implementaci&#243;n del Sistema de Finanzas Abiertas conforme al art&#237;culo 21.
+     El acceso a la informaci&#243;n de datos de Clientes solicitada a las Instituciones Proveedores de Informaci&#243;n a trav&#233;s de las interfaces definidas para el Sistema de Finanzas Abiertas no podr&#225; dar lugar a cobro de comisiones o cobros adicionales a los Clientes.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">25 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393545">
+          <Texto>     Art&#237;culo 26.- Resguardos para garantizar interoperabilidad y trato no discriminatorio entre instituciones participantes. Las Instituciones Proveedoras de Informaci&#243;n deber&#225;n cumplir con las obligaciones contenidas en los art&#237;culos anteriores, y adoptar&#225;n las medidas necesarias para garantizar un trato no discriminatorio y la interoperabilidad con otras instituciones participantes del Sistema de Finanzas Abiertas.
+     Las Instituciones Proveedoras de Informaci&#243;n e Instituciones Proveedoras de Cuentas no podr&#225;n establecer restricciones, limitaciones u obst&#225;culos para el intercambio de informaci&#243;n o acceso por parte de los Proveedores de Servicios basados en Informaci&#243;n o Proveedores de Servicios de Iniciaci&#243;n de Pagos autorizados, en t&#233;rminos de prioridad en acceso, oportunidad y calidad de informaci&#243;n, solicitudes de autorizaciones a Clientes o validaciones adicionales a las exigencias contempladas en los art&#237;culos anteriores. Tampoco podr&#225;n dar tratamiento discriminatorio alguno a las solicitudes de acceso de informaci&#243;n o instrucciones de iniciaci&#243;n de pago que reciban a trav&#233;s de dicha interfaz, respecto de aquellas transacciones realizadas directamente por el Cliente a trav&#233;s de sus canales de servicio habituales.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">26 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393546">
+          <Texto>     Art&#237;culo 27.- Facultades de supervisi&#243;n y fiscalizaci&#243;n de la Comisi&#243;n. Corresponder&#225; a la Comisi&#243;n dictar la regulaci&#243;n e instrucciones necesarias para la adecuada implementaci&#243;n y funcionamiento del Sistema de Finanzas Abiertas, as&#237; como fiscalizar el cumplimiento de las obligaciones que competen a las Instituciones Proveedoras de Informaci&#243;n, Instituciones Proveedoras de Cuentas, Proveedores de Servicios basados en Informaci&#243;n y Proveedores de Servicios de Iniciaci&#243;n de Pagos. Contar&#225; para ello con las atribuciones que le confiere esta ley y su ley org&#225;nica. Para esos efectos, la Comisi&#243;n deber&#225; observar los principios de proporcionalidad basada en riesgos, neutralidad tecnol&#243;gica e interoperabilidad entre instituciones participantes. Lo anterior, sin perjuicio de los deberes y obligaciones que competan a las instituciones participantes conforme al ordenamiento general, incluyendo la ley N&#176; 19.496, que establece normas sobre protecci&#243;n de los derechos de los consumidores y la ley N&#176; 19.628, sobre protecci&#243;n de la vida privada.
+     Para efectos de la dictaci&#243;n de la normativa que regule el Sistema de Finanzas Abiertas, se deber&#225;n llevar a cabo los tr&#225;mites de consulta p&#250;blica y evaluaci&#243;n de impacto regulatorio contemplados en el art&#237;culo 20 n&#250;mero 3 del decreto ley N&#176; 3.538, de 1980 y se deber&#225; requerir un informe de la Fiscal&#237;a Nacional Econ&#243;mica conforme a lo dispuesto en el art&#237;culo 37 bis de la ley N&#176; 19.880.
+     Asimismo, para velar por una adecuada implementaci&#243;n del Sistema de Finanzas Abiertas, la Comisi&#243;n podr&#225; disponer la realizaci&#243;n de pruebas piloto de funcionamiento con las instituciones que deban participar o que manifiesten inter&#233;s en participar en el Sistema de Finanzas Abiertas, para efectos de definir los aspectos t&#233;cnicos y operativos de la normativa, particularmente en &#225;mbitos relativos a los medios de intercambio de informaci&#243;n y operatoria de las interfaces de programaci&#243;n de aplicaciones y mecanismos de autenticaci&#243;n entre instituciones participantes.
+     La Comisi&#243;n contar&#225; con facultades de fiscalizaci&#243;n respecto de las instituciones que participen en el Sistema de Finanzas Abiertas. Podr&#225; requerirles los registros, documentos, datos, informes y en general, la informaci&#243;n y antecedentes que estime necesarios para verificar el cumplimiento de las exigencias aplicables conforme a esta ley, as&#237; como para monitorear y evaluar el funcionamiento del Sistema de Finanzas Abiertas. Tambi&#233;n podr&#225; confeccionar informaci&#243;n estad&#237;stica que estime necesaria, en la forma y t&#233;rminos que se&#241;ale mediante norma de car&#225;cter general.
+     A tal efecto, la Comisi&#243;n podr&#225; ordenar la suspensi&#243;n parcial o total, temporal o definitiva, de una o m&#225;s instituciones participantes para la entrega o del intercambio de informaci&#243;n y datos que se realice, cuando se incumplan las exigencias establecidas en la ley y/o normativa que se dicte al efecto y resulte necesario para el resguardo de los intereses de los Clientes o para el adecuado funcionamiento del Sistema de Finanzas Abiertas.
+     Las instituciones participantes en el Sistema de Finanzas Abiertas que incurrieren en infracciones de las disposiciones de esta ley y normativa dictada conforme a ello o incumplieren las instrucciones u &#243;rdenes legalmente impartidas por la Comisi&#243;n, podr&#225;n ser sancionadas conforme a las reglas establecidas en el t&#237;tulo III del decreto ley N&#176; 3.538, de 1980, sin perjuicio de las sanciones especiales contenidas en este u otros cuerpos legales. Estas resoluciones podr&#225;n ser impugnadas de conformidad con lo establecido en el t&#237;tulo V de la misma ley.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">27 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+      </EstructurasFuncionales>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="T&#237;tulo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393547">
+      <Texto>     T&#205;TULO IV
+     Otras disposiciones
+      </Texto>
+      <Metadatos>
+        <NombreParte presente="no">&#160;</NombreParte>
+        <TituloParte presente="si">T&#205;TULO IV Otras disposiciones</TituloParte>
+        
+      </Metadatos>
+      <EstructurasFuncionales>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393548">
+          <Texto>     Art&#237;culo 28.- Oferta de productos y servicios financieros acorde al perfil. Los prestadores de servicios financieros regulados por el t&#237;tulo II, y los bancos, las compa&#241;&#237;as de seguros, los intermediarios de valores, los corredores de bolsas de productos, las administradoras de fondos y carteras individuales reguladas por la ley N&#176; 20.712, y las cooperativas de ahorro y cr&#233;dito fiscalizados por la Comisi&#243;n, cajas de compensaci&#243;n de asignaci&#243;n familiar reguladas por la ley N&#176;18.833, deber&#225;n adoptar pol&#237;ticas, procedimientos y controles tendientes a evitar que se ofrezcan productos que no sean acorde a las necesidades, expectativas y disposici&#243;n al riesgo que los clientes les hayan previamente comunicado respecto a los productos que desean adquirir.
+     Para esos efectos, las entidades podr&#225;n requerir a los clientes informaci&#243;n sobre sus conocimientos y experiencia como inversionista o cliente financiero, su situaci&#243;n financiera y objetivos de inversi&#243;n, ahorro, financiamiento o aseguramiento, en atenci&#243;n al tipo de servicio o producto financiero que deseen contratar, y deber&#225;n informarles acerca de las caracter&#237;sticas y condiciones de &#233;stos y los riesgos involucrados.
+     En aquellos casos en que un cliente decida contratar un servicio que en opini&#243;n del prestador de servicios no est&#225; acorde a las necesidades, expectativas o riesgos comunicados por el cliente, la entidad deber&#225; adoptar los resguardos que sean necesarios a objeto de acreditar ante la Comisi&#243;n que ese hecho fue advertido al cliente previo a la contrataci&#243;n, cuando &#233;sta as&#237; lo solicite en la fiscalizaci&#243;n del cumplimiento de lo establecido en el presente art&#237;culo.
+     La informaci&#243;n, propaganda o publicidad que por cualquier medio se entregue respecto de la oferta de productos o servicios financieros no podr&#225; contener declaraciones, alusiones o representaciones que puedan inducir a error, o que sean equ&#237;vocos o puedan causar confusi&#243;n al p&#250;blico acerca de la naturaleza, precios, rentabilidad o cualquier otra caracter&#237;stica de tales productos o servicios o aquellas relativas a quienes los presten.
+     Para efectos de la fiscalizaci&#243;n de lo establecido en el presente art&#237;culo, la Comisi&#243;n dispondr&#225; de todas las facultades que le confiere su ley org&#225;nica.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">28 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393549">
+          <Texto>     Art&#237;culo 29.- Condiciones de acceso a cuentas bancarias por instituciones financieras fiscalizadas. Los bancos que ofrezcan servicios de cuenta corriente deber&#225;n establecer las condiciones p&#250;blicas, objetivas y no discriminatorias bajo las cuales ofrecer&#225;n y dar&#225;n acceso a dichos servicios a los prestadores de servicios financieros regulados por el t&#237;tulo II, los emisores y operadores de tarjetas de pago y otras instituciones financieras sujetas a la fiscalizaci&#243;n de la Comisi&#243;n que &#233;sta defina por norma de car&#225;cter general. Bajo las condiciones antes se&#241;aladas, el banco podr&#225; denegar la solicitud de apertura de cuenta o bien se podr&#225; proceder a la suspensi&#243;n o cierre del contrato de cuenta corriente, en cuyo caso deber&#225; comunicar dicha decisi&#243;n a la mayor brevedad, y por causa justificada a la instituci&#243;n financiera respectiva. Asimismo, deber&#225; informar las razones que la motivan en consideraci&#243;n a los riesgos espec&#237;ficos de la instituci&#243;n solicitante o su falta de adecuaci&#243;n a las condiciones generales antes referidas.
+ </Texto>
+          <Metadatos>
+            <NombreParte presente="si">29 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+      </EstructurasFuncionales>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="T&#237;tulo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393550">
+      <Texto>     T&#205;TULO V
+     Modificaciones a otros cuerpos normativos
+      </Texto>
+      <Metadatos>
+        <NombreParte presente="no">&#160;</NombreParte>
+        <TituloParte presente="si">T&#205;TULO V Modificaciones a otros cuerpos normativos</TituloParte>
+        
+      </Metadatos>
+      <EstructurasFuncionales>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393551">
+          <Texto>     Art&#237;culo 30.- Modif&#237;case la ley N&#176; 20.950, que autoriza emisi&#243;n y operaci&#243;n de medios de pago con provisi&#243;n de fondo por entidades no bancarias, en los siguientes t&#233;rminos:
+      
+     1. Interc&#225;lase en el art&#237;culo 1 el siguiente inciso segundo, nuevo, pasando los actuales incisos segundo, tercero, cuarto y quinto a ser incisos tercero, cuarto, quinto y sexto, respectivamente:
+      
+     "Para todos los efectos legales, se entender&#225; que los medios de pago a que se refiere el inciso anterior comprenden las representaciones digitales, electr&#243;nicas o inform&#225;ticas, registradas mediante sistemas que utilicen tecnolog&#237;as de registros distribuidos u otras an&#225;logas, de unidades cuyo valor sea directamente determinable y respaldado en funci&#243;n de dinero, ya sea que se trate de moneda nacional o extranjera, o bien, de documentos en que consten obligaciones pagaderas en cualquiera de esas monedas, y sujeto a que tales representaciones y sistemas cumplan con los est&#225;ndares y condiciones m&#237;nimas en materias de seguridad, fiabilidad, aceptabilidad, uso, masividad, entre otras, que el Banco Central de Chile establezca por norma general.".
+      
+     2. Reempl&#225;zase el inciso primero del art&#237;culo 5 por el siguiente:
+      
+     "Art&#237;culo 5.- Los emisores no bancarios de medios de pago con provisi&#243;n de fondos estar&#225;n facultados para recibir dinero del p&#250;blico, el que solamente podr&#225; destinarse a efectuar los pagos correspondientes a la utilizaci&#243;n de dichos medios, a cumplir las transferencias de fondos instruidas por el titular o por un tercero especialmente autorizado por &#233;ste, al cargo de las comisiones que procedan o al reembolso de los recursos recibidos del titular del instrumento de pago.".      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">30 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393552">
+          <Texto>     Art&#237;culo 31.- Modif&#237;case el art&#237;culo primero de la ley N&#176; 18.840, ley org&#225;nica constitucional del Banco Central de Chile, en los siguientes t&#233;rminos:
+      
+     1. Incorp&#243;rase el siguiente p&#225;rrafo final en el numeral 8 del art&#237;culo 35:
+      
+     "Las &#243;rdenes de pago a que se refiere este numeral comprenden a las reca&#237;das en representaciones digitales, electr&#243;nicas o inform&#225;ticas, registradas mediante sistemas que utilicen tecnolog&#237;as de registros distribuidos u otras an&#225;logas, de unidades cuyo valor sea directamente determinable y respaldado en funci&#243;n de dinero, ya sea que se trate de moneda nacional o extranjera, o bien, de documentos en que consten obligaciones pagaderas en cualquiera de esas monedas, y sujeto a que tales representaciones y sistemas cumplan con los est&#225;ndares y condiciones m&#237;nimas en materias de seguridad, fiabilidad, aceptabilidad, uso, masividad, entre otras, que el Banco Central de Chile establezca por norma general.".
+      
+     2. Incorp&#243;rase en el inciso segundo del art&#237;culo 39, a continuaci&#243;n del punto y aparte, que pasa a ser punto y seguido, el siguiente texto:
+      
+     "Asimismo, el concepto de moneda extranjera o divisa comprende las representaciones digitales, electr&#243;nicas o inform&#225;ticas, registradas mediante sistemas que utilicen tecnolog&#237;as de registros distribuidos u otras an&#225;logas, de unidades cuyo valor sea directamente determinable y respaldado en funci&#243;n de una cierta moneda extranjera, uno o m&#225;s documentos en que consten obligaciones pagaderas en moneda extranjera, o una canasta de monedas extranjeras, y sujeto a que tales representaciones y sistemas cumplan con los est&#225;ndares y condiciones m&#237;nimas en materias de seguridad, fiabilidad, aceptabilidad, uso, masividad, entre otras, que el Banco establezca por norma general.".
+      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">31 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393553">
+          <Texto>     Art&#237;culo 32.- Modif&#237;case la ley N&#176; 18.045, de Mercado de Valores, en los siguientes t&#233;rminos:
+      
+     1. Reempl&#225;zase el art&#237;culo 4 por el siguiente:
+      
+     "Art&#237;culo 4.- Se entiende por oferta p&#250;blica de valores la dirigida al p&#250;blico en general o a ciertos sectores o a grupos espec&#237;ficos de &#233;ste.
+     La Comisi&#243;n, mediante norma de car&#225;cter general, podr&#225; establecer que determinados tipos de ofertas de valores no constituyen ofertas p&#250;blicas, en consideraci&#243;n al n&#250;mero y tipo de inversionistas a los cuales se dirigen, los medios a trav&#233;s de los cuales se comunican o materializan y el monto de los valores ofrecidos.
+     Asimismo, la Comisi&#243;n podr&#225; eximir a ciertas personas, entidades u ofertas p&#250;blicas del cumplimiento de cualesquiera de los requisitos de la presente ley o definirles requisitos menos gravosos que los establecidos por &#233;sta, mediante norma de car&#225;cter general y en consideraci&#243;n a que por sus condiciones o caracter&#237;sticas con ello no se ver&#225; comprometida la fe p&#250;blica.
+     Los emisores que est&#233;n en liquidaci&#243;n no podr&#225;n hacer oferta p&#250;blica de valores excepto si se tratare de sus propias acciones o en los dem&#225;s casos o circunstancias que la Comisi&#243;n establezca por norma de car&#225;cter general.".
+      
+     2. Reempl&#225;zanse los art&#237;culos 5 y 6, por los siguientes:
+      
+     "Art&#237;culo 5.- En el Registro de Valores se deber&#225;n inscribir los valores que sean objeto de oferta p&#250;blica.
+      
+     Art&#237;culo 6.- S&#243;lo podr&#225; hacerse oferta p&#250;blica de valores cuando ellos est&#233;n inscritos en el Registro de Valores.".
+      
+     3. Reempl&#225;zase el art&#237;culo 8 ter, por el siguiente:
+      
+     "Art&#237;culo 8 ter.- Aquellos emisores de valores que cumplan con las caracter&#237;sticas o condiciones que establezca la Comisi&#243;n mediante norma de car&#225;cter general, ya sea respecto del emisor, la emisi&#243;n, la colocaci&#243;n o del inversionista al que se dirige la oferta, entre otras, podr&#225;n acogerse a la modalidad de registro autom&#225;tico establecido en este art&#237;culo. Para tal efecto, el emisor deber&#225; acompa&#241;ar a su solicitud de inscripci&#243;n autom&#225;tica, la o las clasificaciones de riesgo a que se refiere el art&#237;culo 8 bis, el ejemplar de la escritura p&#250;blica exigido por los art&#237;culos 104 o 137, seg&#250;n el tipo de t&#237;tulo del cual se trate, y el resto de la documentaci&#243;n que la Comisi&#243;n establezca, mediante norma de car&#225;cter general, respecto de los t&#237;tulos de deuda o l&#237;nea de t&#237;tulos de deuda y, en su caso, de las modificaciones respectivas.
+     Las acciones, t&#237;tulos de deuda y dem&#225;s valores quedar&#225;n inscritos en el Registro de Valores por el solo ministerio de la ley, a partir del d&#237;a h&#225;bil siguiente de emitido el certificado correspondiente por parte de la Comisi&#243;n, previo pago por parte del solicitante de los derechos de inscripci&#243;n establecidos en el art&#237;culo 33 del decreto ley N&#176; 3.538, de 1980, que crea la Comisi&#243;n para el Mercado Financiero, en aquellos casos en que dicho pago no haya sido exceptuado por ley.".
+      
+     4. Reempl&#225;zase el art&#237;culo 10, por el siguiente:
+      
+     "Art&#237;culo 10.- Las entidades cuyos valores se encuentren inscritos en el Registro de Valores quedar&#225;n sujetas a esta ley y a sus normas complementarias y deber&#225;n proporcionar la informaci&#243;n que establece la ley a la Comisi&#243;n y al p&#250;blico en general con la periodicidad, publicidad y en la forma que la Comisi&#243;n determine por norma de car&#225;cter general.
+     Asimismo, y sin perjuicio de lo dispuesto en el inciso anterior, dichas entidades deber&#225;n divulgar en forma veraz, suficiente y oportuna, todo hecho o informaci&#243;n esencial respecto de ellas mismas y de sus negocios al momento que &#233;l ocurra o llegue a su conocimiento.
+     El directorio o administrador de cada entidad deber&#225; implementar pol&#237;ticas, procedimientos, sistemas y controles con el objeto de asegurar dicha divulgaci&#243;n y evitar que se filtre informaci&#243;n esencial mientras no haya ocurrido la referida divulgaci&#243;n.
+     La Comisi&#243;n, mediante norma de car&#225;cter general, establecer&#225; los requisitos y condiciones que deber&#225;n cumplir las pol&#237;ticas, procedimientos, sistemas y controles a que se refiere el inciso anterior.
+     No obstante lo dispuesto en el inciso anterior, con la aprobaci&#243;n de las tres cuartas partes de los directores en ejercicio podr&#225; darse el car&#225;cter de reservado a ciertos hechos o antecedentes que se refieran a negociaciones a&#250;n pendientes que al conocerse puedan perjudicar el inter&#233;s social. Trat&#225;ndose de emisores no administrados por un directorio u otro &#243;rgano colegiado, la decisi&#243;n de reserva debe ser tomada por la unanimidad de los administradores.
+     Las decisiones y acuerdos a que se refiere el inciso anterior deber&#225;n ser comunicados a la Comisi&#243;n al d&#237;a h&#225;bil siguiente a su adopci&#243;n por los medios tecnol&#243;gicos que habilite la Comisi&#243;n.
+     Los que dolosa o culpablemente califiquen o concurran con su voto favorable a declarar como reservado un hecho o antecedente, de aquellos a que se refiere el inciso tercero de este art&#237;culo, responder&#225;n en la forma y t&#233;rminos establecidos en el art&#237;culo 55.".
+      
+     5. Reempl&#225;zanse los art&#237;culos 23 al 31, por los siguientes:
+      
+     "Art&#237;culo 23.- Todo valor inscrito en el Registro de Valores podr&#225; transarse en bolsas de valores, las que estar&#225;n obligadas a aceptarlos a cotizaci&#243;n y negociaci&#243;n en sus sistemas burs&#225;tiles en la medida que se ajusten a las normas dictadas en conformidad con el art&#237;culo 44 letra e).
+     La intermediaci&#243;n de acciones de sociedades an&#243;nimas abiertas s&#243;lo podr&#225; ser efectuada en bolsas de valores.
+      
+     Art&#237;culo 24.- Son intermediarios de valores quienes con el objeto de cumplir las &#243;rdenes de terceros:
+      
+     a) Compran o venden valores de oferta p&#250;blica, por cuenta propia con el &#225;nimo anterior de vender o adquirir esos mismos instrumentos a esos terceros, o
+     b) Compran o venden valores de oferta p&#250;blica a nombre o por cuenta de dichos terceros.
+      
+     Solo podr&#225;n actuar como intermediario de valores de oferta p&#250;blica, las personas jur&#237;dicas que est&#233;n inscritas en el Registro de Corredores de Bolsa y Agentes de Valores que mantendr&#225; la Comisi&#243;n. Ellas tendr&#225;n como objeto exclusivo el se&#241;alado en el inciso anterior, y podr&#225;n realizar las dem&#225;s actividades que les autorice la Comisi&#243;n mediante norma de car&#225;cter general.
+     Los intermediarios de valores podr&#225;n asimismo actuar como corredores en las Bolsas de Productos regidos por la ley N&#176; 19.220, que regula establecimiento de bolsas de productos, reput&#225;ndose como tales para todos los efectos de esa ley.
+      
+     Art&#237;culo 25.- Para ser inscrito en el Registro de Corredores de Bolsa o Agentes de Valores, se deber&#225; remitir una solicitud a la Comisi&#243;n, en la forma y medios que &#233;sta establezca mediante norma de car&#225;cter general, y acompa&#241;ar los antecedentes que ella se&#241;ale en dicha normativa que acrediten la identidad y capacidad legal del solicitante.
+     No proceder&#225; la inscripci&#243;n de las personas jur&#237;dicas que, en los diez a&#241;os anteriores a la fecha de la solicitud, hubieren sido sancionados administrativamente por incurrir en las conductas constitutivas de delito de esta ley o de las leyes N&#176; 18.046, N&#176; 19.220, N&#176; 20.712, N&#176; 20.720, del decreto con fuerza de ley N&#186; 3, de 1997, del Ministerio de Hacienda y del decreto con fuerza de ley N&#186; 251, de 1931, del Ministerio de Hacienda o que hubieren sido condenados por delito que merezca pena aflictiva. Tampoco proceder&#225; la inscripci&#243;n de las personas jur&#237;dicas en las que act&#250;en como directores o administradores quienes fueron sancionados por ese tipo conductas en igual periodo.
+     La Comisi&#243;n deber&#225; pronunciarse sobre las solicitudes de inscripci&#243;n en el Registro de Corredores de Bolsa y Agentes de Valores dentro del plazo de treinta d&#237;as h&#225;biles a contar de la fecha de la solicitud respectiva.
+     El plazo indicado en el inciso anterior se suspender&#225; si la Comisi&#243;n pide al solicitante que enmiende su solicitud, y solo se reanudar&#225; cuando &#233;sta se haya corregido. Subsanados los defectos o atendidas las observaciones formuladas en su caso y vencido el plazo a que se refiere este art&#237;culo, la Comisi&#243;n deber&#225; pronunciarse sobre la solicitud, y en su caso, efectuar la inscripci&#243;n dentro de tercero d&#237;a h&#225;bil.
+     Los bancos que de acuerdo con sus facultades reciban &#243;rdenes de sus clientes para comprar o vender acciones de sociedades an&#243;nimas abiertas, deber&#225;n ejecutar dichas &#243;rdenes a trav&#233;s de un corredor de bolsa.
+     Los bancos no estar&#225;n obligados a inscribirse en el Registro de Corredores de Bolsa y Agentes de Valores para efectuar las funciones de intermediaci&#243;n de acuerdo a las facultades que les confiere la Ley General de Bancos.
+     Sin embargo, quedar&#225;n sujetos a todas las otras disposiciones de la presente ley en lo referente a sus actividades como tales.
+      
+     Art&#237;culo 26.- Previo a iniciar la prestaci&#243;n del servicio de intermediaci&#243;n de valores de oferta p&#250;blica, quienes est&#233;n inscritos en el Registro deber&#225;n solicitar la autorizaci&#243;n a la Comisi&#243;n. Para ese efecto, el solicitante deber&#225; acreditar, en la forma, medios y condiciones que &#233;sta establezca mediante norma de car&#225;cter general, que:
+      
+     a) Cuenta con los sistemas y procedimientos necesarios para cumplir con las obligaciones de informaci&#243;n y difusi&#243;n establecidas por la presente ley.
+     b) Tiene la capacidad operacional para soportar el procesamiento de las operaciones que mediante sus sistemas o infraestructura se realicen.
+     c) Cuenta con la idoneidad exigida por el art&#237;culo 28.
+     d) Cuenta con las garant&#237;as exigidas por el art&#237;culo 29.
+     e) Cuenta con las condiciones de endeudamiento, liquidez y solvencia establecidas por el art&#237;culo 30.
+     f) Cuenta con el gobierno corporativo y sistema de gesti&#243;n de riesgos exigido por el art&#237;culo 31.
+      
+     La Comisi&#243;n dispondr&#225; del plazo m&#225;ximo de seis meses para otorgar o rechazar la autorizaci&#243;n a que se refiere el presente art&#237;culo, contado desde la solicitud que al efecto presente la entidad inscrita en el Registro. Dicho plazo se suspender&#225; si la Comisi&#243;n, mediante comunicaci&#243;n digital, pide al solicitante corregir los errores u omisiones que presente su solicitud y s&#243;lo se reanudar&#225; cuando se haya cumplido con dicho tr&#225;mite. Subsanados los defectos o atendidas las observaciones formuladas en su caso y vencido el plazo a que se refiere este art&#237;culo, la Comisi&#243;n deber&#225; pronunciarse sobre la solicitud y, en su caso, efectuar la inscripci&#243;n dentro de tres d&#237;as h&#225;biles.
+      
+     Art&#237;culo 27.- Los intermediarios de valores que est&#225;n autorizados para operar en una bolsa de valores se denominan corredores de bolsa, y aquellos que no cuentan con esa autorizaci&#243;n, agentes de valores. Los corredores de bolsa y agentes de valores deber&#225;n incluir en su raz&#243;n social la expresi&#243;n "corredor de bolsa" o "agente de valores", respectivamente.
+      
+     Art&#237;culo 28.- Las personas que desempe&#241;en funciones para los intermediarios de valores, as&#237; como los sistemas que utilicen, deber&#225;n dar garant&#237;a de idoneidad para el correcto desempe&#241;o de las actividades que realizan y el cumplimiento de las obligaciones establecidas por ley.
+     La Comisi&#243;n, mediante norma de car&#225;cter general, establecer&#225; las circunstancias que permitir&#225;n presumir que tales personas y sistemas cuentan con las condiciones a que se refiere el inciso anterior, tales como certificaci&#243;n de conocimientos o certificaciones externas de inviolabilidad de sistemas, entre otros.
+      
+     Art&#237;culo 29.- Alcanzado el volumen de negocios o n&#250;mero de clientes que pudieran resultar afectados con las actuaciones u omisiones del intermediario de valores, seg&#250;n haya establecido la Comisi&#243;n por norma de car&#225;cter general, quienes est&#233;n inscritos en el Registro deber&#225;n constituir una garant&#237;a para responder del correcto y cabal cumplimiento de todas las obligaciones emanadas de su actividad y especialmente, de los eventuales perjuicios que le pudieren ocasionar a los clientes en su actuar. Los intermediarios de valores responder&#225;n de culpa leve.
+     La garant&#237;a deber&#225; constituirse mediante boleta bancaria o p&#243;liza de seguros, por el monto que determine la Comisi&#243;n, seg&#250;n los par&#225;metros establecidos mediante norma de car&#225;cter general, en consideraci&#243;n al impacto o perjuicio potencial que pueda ocasionar la entidad a sus clientes, la calidad del gobierno corporativo y gesti&#243;n de riesgos de la entidad, y que el monto resultante no haga inviable el modelo de negocios de &#233;sta.
+     No obstante lo establecido en los incisos anteriores, la Comisi&#243;n, con el objeto de compatibilizar la protecci&#243;n de la fe p&#250;blica y estabilidad financiera con la viabilidad econ&#243;mica de los modelos de negocios de los intermediarios de valores, podr&#225;, mediante norma de car&#225;cter general, sustituir la garant&#237;a individual antes se&#241;alada por una cofinanciada, la que deber&#225; ser de un monto suficiente y caracter&#237;sticas adecuadas para enfrentar los riesgos de las entidades que la cofinancian.
+      
+     Art&#237;culo 30.- Alcanzado el volumen de negocios que la Comisi&#243;n haya establecido por norma de car&#225;cter general y que permitan presumir razonablemente que con los riesgos que enfrenta el intermediario de valores se puede comprometer la fe p&#250;blica y estabilidad financiera, quienes est&#233;n inscritos en el Registro, deber&#225;n:
+      
+     1. mantener permanentemente un patrimonio m&#237;nimo equivalente al mayor entre: a) 5.000 unidades de fomento; o b) el 3% de sus activos ponderados por riesgos financieros y operacionales calculado conforme al m&#233;todo que al efecto establezca la Comisi&#243;n mediante norma de car&#225;cter general. Trat&#225;ndose de entidades que presenten deficiencias en su gesti&#243;n de riesgos, dicho porcentaje podr&#225; ser incrementado hasta el 6% por la Comisi&#243;n en atenci&#243;n a la evaluaci&#243;n de la calidad de gesti&#243;n de riesgos que &#233;sta realice.
+     2. cumplir las condiciones de endeudamiento y liquidez que establezca la Comisi&#243;n mediante norma de car&#225;cter general. Dicha normativa deber&#225; se&#241;alar el m&#233;todo que se deber&#225; aplicar para el cumplimiento de esas condiciones, el que se establecer&#225; en funci&#243;n de la evaluaci&#243;n de la calidad del proceso de gesti&#243;n de riesgos que sobre la entidad realice la Comisi&#243;n.
+     En el evento que el patrimonio m&#237;nimo de la entidad disminuyere a un monto inferior al establecido en el presente art&#237;culo o la entidad dejare de cumplir con las condiciones de liquidez y endeudamiento se&#241;aladas en este art&#237;culo, &#233;sta deber&#225; comunicar ese hecho a la Comisi&#243;n tan pronto tome conocimiento de &#233;l, y deber&#225; presentar un plan de regularizaci&#243;n dentro del plazo de cinco d&#237;as corridos, el que podr&#225; ser prorrogado por la Comisi&#243;n hasta completar diez d&#237;as corridos en total. Dicho plan deber&#225; contener medidas concretas sobre el referido d&#233;ficit que le permitan remediar la situaci&#243;n en que se encuentra y asegurar su normal funcionamiento. Mientras ella se mantenga, deber&#225; abstenerse de realizar nuevas operaciones que deterioren su situaci&#243;n financiera.
+     Asimismo, en caso de que la Comisi&#243;n tomare conocimiento de que una entidad se encuentra en los supuestos indicados en el inciso precedente o cuando resulte previsible que incurrir&#225; en d&#233;ficit patrimonial de manera inminente de mantenerse las circunstancias de mercado o en atenci&#243;n al actuar de la propia entidad, y esto no le hubiere sido comunicado oportunamente, la Comisi&#243;n podr&#225; requerir a la entidad la presentaci&#243;n de un plan de regularizaci&#243;n dentro del mismo plazo se&#241;alado anteriormente. De no subsanarse el d&#233;ficit dentro del plazo de seis meses contado desde que aqu&#233;l se hubiere producido, la entidad deber&#225; dejar de prestar el servicio de intermediaci&#243;n y custodia de valores, y presentar para aprobaci&#243;n de la Comisi&#243;n un programa de t&#233;rmino de operaciones y traspaso de clientes.
+     A partir de la fecha de recepci&#243;n del programa a que se refiere el inciso anterior, la Comisi&#243;n podr&#225; designar un interventor o administrador provisional, por el per&#237;odo que determine mediante resoluci&#243;n fundada. La administraci&#243;n de la entidad quedar&#225; sometida, en el ejercicio de sus funciones, a las instrucciones que le imparta el o los interventores designados por la Comisi&#243;n. El interventor tendr&#225; todas las facultades del giro ordinario que la ley y los estatutos se&#241;alan al directorio, o a quien haga sus veces, y al gerente general. La designaci&#243;n del interventor deber&#225; recaer en funcionarios de la Comisi&#243;n o en profesionales externos debidamente calificados, sujeto a que cumplan los requisitos de idoneidad y capacidad t&#233;cnica que la Comisi&#243;n determine mediante norma de car&#225;cter general. En este &#250;ltimo caso, los servicios del interventor ser&#225;n remunerados con cargo al presupuesto anual de la Comisi&#243;n.
+     En los juicios en que se persiga la responsabilidad de alguno de los intermediarios inscritos en el Registro, o la ejecuci&#243;n forzada de las obligaciones de &#233;stos con terceros, no se podr&#225;, en caso alguno, embargar, ni decretar medidas prejudiciales o precautorias u otras limitaciones al dominio respecto de los instrumentos o dineros que les hubieren sido entregados en dep&#243;sito o para honrar las instrucciones de pago efectuadas.
+     Sin embargo, podr&#225;n decretarse tales medidas, de conformidad a las reglas generales, cuando se trate de obligaciones personales de los terceros que le hayan entregado esos instrumentos en dep&#243;sito, pero solo respecto de aquellos de propiedad del tercero respectivo.
+      
+     Art&#237;culo 31.- Con el objeto de resguardar la informaci&#243;n e intereses de sus clientes, y asegurar su continuidad financiera y operacional, quienes est&#233;n inscritos en el Registro deben dise&#241;ar, aprobar e implementar pol&#237;ticas, procedimientos y controles que compatibilicen su viabilidad econ&#243;mica-financiera con su capacidad de contar con respuestas estrat&#233;gicas id&#243;neas para los riesgos inherentes a sus l&#237;neas de negocios.
+     Corresponder&#225; a la Comisi&#243;n establecer, mediante norma de car&#225;cter general, los est&#225;ndares de gobierno corporativo y gesti&#243;n de riesgos que permitir&#225;n presumir que quienes est&#225;n inscritos en el Registro cumplen con la disposici&#243;n se&#241;alada en el inciso anterior, sin perjuicio que corresponder&#225; a cada entidad adoptar o adaptar tales est&#225;ndares conforme a su tama&#241;o, volumen y naturaleza de sus negocios, y riesgos.
+     Los est&#225;ndares establecidos por la Comisi&#243;n ser&#225;n aquellos contra los que &#233;sta evaluar&#225; la calidad del gobierno corporativo y gesti&#243;n de riesgos de la entidad para efectos de la determinaci&#243;n del monto de la garant&#237;a y condiciones de liquidez, endeudamiento y solvencia exigidos por esta ley.".
+      
+     6. Reempl&#225;zase el literal a) del inciso segundo del art&#237;culo 36 por el siguiente:
+      
+     "a) Dejar de cumplir con cualesquiera de los requisitos exigidos por ley para su funcionamiento. La Comisi&#243;n, en casos calificados podr&#225; otorgar al interesado un plazo para subsanar la situaci&#243;n, el que en ning&#250;n caso podr&#225; exceder de ciento veinte d&#237;as h&#225;biles.".
+      
+     7. Reempl&#225;zanse los art&#237;culos 38 y 39 por los siguientes:
+      
+     "Art&#237;culo 38.- Las bolsas de valores son aquellas entidades que proporcionan a los corredores de bolsa de un lugar f&#237;sico o virtual en el que pueden cotizar, ofrecer o transar valores, as&#237; como para las dem&#225;s actividades que &#233;stos puedan realizar en conformidad a la ley.
+      
+     Art&#237;culo 39.- Las bolsas de valores al reglamentar su actividad burs&#225;til deber&#225;n velar por la existencia de un mercado secundario de valores de oferta p&#250;blica equitativo, competitivo, ordenado y transparente.
+     Esa reglamentaci&#243;n, adem&#225;s deber&#225; promover una adecuada formaci&#243;n de precios y permitir la mejor ejecuci&#243;n de las &#243;rdenes de los clientes.
+     La reglamentaci&#243;n a que se refiere el inciso anterior deber&#225; ser previamente aprobada por la Comisi&#243;n, la que estar&#225; facultada para rechazarla, modificarla o suprimirla, mediante resoluci&#243;n fundada.".
+      
+     8. Reempl&#225;zanse los numerales 1 al 7 del art&#237;culo 40 por los siguientes, pasando el actual numeral 8 a ser numeral 9 y as&#237; sucesivamente:
+      
+     "1. Deben constituirse como sociedad an&#243;nima especial.
+     2. Deben incluir en su raz&#243;n social la expresi&#243;n "bolsa de valores".
+     3. Deben tener por exclusivo objeto el precisado en el art&#237;culo 38, y podr&#225;n efectuar adem&#225;s las actividades que la Comisi&#243;n les autorice o exija de acuerdo a sus facultades.
+     4. Deben contar con un patrimonio m&#237;nimo calculado en la forma que determine la Comisi&#243;n mediante norma de car&#225;cter general, que corresponder&#225; al monto mayor entre el equivalente a 5.000 unidades de fomento y el porcentaje de activos ponderados por riesgos financieros y operacionales que determine la Comisi&#243;n mediante norma de car&#225;cter general, donde se&#241;alar&#225; su m&#233;todo de c&#225;lculo, y funcionar con un m&#237;nimo de 10 corredores de bolsa luego de transcurridos tres a&#241;os de operaci&#243;n. Si durante la vigencia de la sociedad el monto de su patrimonio se redujere a cifras inferiores a las se&#241;aladas anteriormente, la bolsa dispondr&#225; de un plazo de tres meses para subsanar los d&#233;ficits producidos. Vencido este plazo sin que as&#237; haya ocurrido, podr&#225; serle revocada su autorizaci&#243;n de existencia por la Superintendencia, a menos que este organismo le autorice la reducci&#243;n de su capital social.
+     5. Cumplir con las exigencias de gobierno corporativo y gesti&#243;n de riesgos que determine la Comisi&#243;n mediante norma de car&#225;cter general y contar con los sistemas e infraestructura que les permitan cumplir las obligaciones establecidas por esta ley.
+     6. Ning&#250;n corredor, en forma individual o conjuntamente con personas relacionadas, podr&#225; poseer, directa o indirectamente, m&#225;s del 10% de la propiedad de una bolsa de valores.
+     Las acciones de las bolsas de valores se podr&#225;n transar en el mismo centro burs&#225;til emisor o en otros.
+     Un corredor podr&#225; ejercer su actividad en m&#225;s de una bolsa, ya sea en calidad de accionista o celebrando un contrato para operar en ella.
+     7. Toda persona aceptada como corredor de una bolsa, en la cual se requiera adquirir una acci&#243;n para operar, lo podr&#225; hacer mediante transacciones privadas o a trav&#233;s del mecanismo de hacer una oferta a firme por un per&#237;odo de hasta sesenta d&#237;as y por un valor no inferior al mayor valor entre el promedio de precio de transacciones en bolsa de acciones del &#250;ltimo a&#241;o y el valor de libro actualizado a la fecha de la oferta. Si durante ese per&#237;odo no hubiere tenido oferta de venta podr&#225; requerir de la bolsa la emisi&#243;n de una acci&#243;n de pago al valor m&#225;s alto de los previamente indicados.
+     8. Deber&#225;n mantener los valores de terceros que posean en custodia, segregados en cuentas especiales en bancos o en empresas reguladas por la ley N&#176; 18.876, que establece el marco legal para la constituci&#243;n y operaci&#243;n de entidades privadas de dep&#243;sito y custodia de valores.".
+     9. Reempl&#225;zanse los art&#237;culos 41 y 42 por los siguientes:
+      
+     "Art&#237;culo 41.- Para establecer y operar una bolsa de valores se requerir&#225; la autorizaci&#243;n previa de la Comisi&#243;n.
+      
+     Art&#237;culo 42.- Toda bolsa de valores para iniciar sus operaciones, deber&#225; acreditar a satisfacci&#243;n de la Comisi&#243;n, que cuenta con una infraestructura, pol&#237;ticas, procedimientos y controles que den garant&#237;as de su cabal cumplimiento a las obligaciones establecidas por ley y que gestiona adecuadamente sus riesgos de manera que sus servicios no sufran interrupciones por la materializaci&#243;n de aquellos o que, ante circunstancias imprevisibles, las interrupciones que se produzcan ser&#225;n subsanadas oportunamente.
+     La forma en que se acreditar&#225; el cumplimiento de esas condiciones ser&#225; establecida por la Comisi&#243;n mediante norma de car&#225;cter general.
+     La Comisi&#243;n dispondr&#225; del plazo de tres meses para otorgar o rechazar la autorizaci&#243;n a que se refiere el art&#237;culo 41, mediante resoluci&#243;n fundada, contado desde que se solicita dicha autorizaci&#243;n.
+     Acreditado el cumplimiento de las condiciones, proceder&#225; sin m&#225;s tr&#225;mite a otorgar la autorizaci&#243;n.".
+      
+     10. Agr&#233;gase el siguiente nuevo T&#237;tulo XXIX:
+      
+     "T&#237;tulo XXIX
+     Del r&#233;gimen simplificado para t&#237;tulos de deuda
+      
+     Art&#237;culo 250.- Los t&#237;tulos de deuda regulados por el presente T&#237;tulo, que cumplan con las caracter&#237;sticas o condiciones que establezca la Comisi&#243;n mediante norma de car&#225;cter general, ya sea respecto del emisor, monto de la emisi&#243;n, colocaci&#243;n o el inversionista al que se dirige la oferta, entre otras, podr&#225;n acogerse a la modalidad de r&#233;gimen simplificado establecido por el presente T&#237;tulo. Por la inscripci&#243;n de estos t&#237;tulos de deuda, no proceder&#225; cobro de derecho alguno por parte de la Comisi&#243;n.
+      
+     Art&#237;culo 251.- Previo a registrar los t&#237;tulos a que se refiere el art&#237;culo anterior, el emisor deber&#225; acreditar su identidad y capacidad legal, en la forma y medios que la Comisi&#243;n establezca mediante norma de car&#225;cter general. Esta &#250;ltima deber&#225; pronunciarse al respecto dentro del plazo m&#225;ximo de quince d&#237;as h&#225;biles contado desde la solicitud respectiva. Acreditada esa condici&#243;n, la Comisi&#243;n proceder&#225; a inscribir los t&#237;tulos y aplicar&#225;n a su respecto las normas de este T&#237;tulo, sin m&#225;s tr&#225;mite.
+      
+     Art&#237;culo 252.- Mientras los derechos del instrumento inscrito no se hayan extinguido totalmente, los emisores deber&#225;n proporcionar aquella informaci&#243;n de su situaci&#243;n financiera, econ&#243;mica y legal que haya establecido la Comisi&#243;n mediante norma de car&#225;cter general. Extinguidos los derechos de los instrumentos inscritos, quedar&#225; cancelada su inscripci&#243;n en el Registro por el solo ministerio de la ley.
+      
+     Art&#237;culo 253.- Con independencia que los intereses que paguen los instrumentos inscritos sean determinados como proporci&#243;n o fracci&#243;n de las utilidades l&#237;quidas del ejercicio del deudor, aquellos se reputar&#225;n t&#237;tulos de deuda para todos los efectos legales y las rentas como intereses.
+      
+     Art&#237;culo 254.- Los instrumentos inscritos al amparo de las disposiciones del presente T&#237;tulo representados por el certificado mencionado en este art&#237;culo, gozar&#225;n de fuerza ejecutiva para efectos del procedimiento judicial ejecutivo que reclame su cumplimiento.
+     La mora o simple retardo facultar&#225; a cualquier beneficiario afectado para demandar el cobro de las obligaciones pendientes en su favor, sin que para ello se requiera el acuerdo previo de los dem&#225;s acreedores.
+     La certificaci&#243;n que emita la Comisi&#243;n respecto del hecho que el instrumento est&#225; inscrito har&#225; plena prueba respecto de la existencia de la obligaci&#243;n.
+     En el evento que el instrumento se haya emitido de manera desmaterializada mediante el sistema de anotaciones en cuenta a que se refiere la ley N&#176; 18.876 o su custodia sea mantenida en empresas reguladas por esa ley, el certificado que emita la empresa de custodia har&#225; plena prueba respecto de la calidad de acreedor beneficiario de la obligaci&#243;n y del monto adeudado a &#233;ste.".
+      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">32 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393554">
+          <Texto>     Art&#237;culo 33.- Modif&#237;case la ley N&#176; 18.046, de Sociedades An&#243;nimas, en los siguientes t&#233;rminos:
+      
+     1. Reempl&#225;zase el art&#237;culo 2 por el siguiente:
+      
+     "Art&#237;culo 2.- Las sociedades an&#243;nimas pueden ser de tres clases: abiertas, especiales o cerradas.
+      
+     Son sociedades an&#243;nimas abiertas aquellas que inscriban sus acciones en el Registro de Valores. Estar&#225;n obligadas a inscribir sus acciones en el Registro de Valores, aquellas sociedades que durante doce meses consecutivos hayan tenido inscritos en el registro de accionistas m&#225;s de 2.000 accionistas o el n&#250;mero superior que establezca la Comisi&#243;n mediante norma de car&#225;cter general, siempre que con aquel n&#250;mero no se vea comprometida la fe p&#250;blica, teniendo en consideraci&#243;n el tipo de accionista, naturaleza de la sociedad o circunstancias similares.
+     Son sociedades an&#243;nimas especiales las indicadas en el T&#237;tulo XIII.
+     Son sociedades an&#243;nimas cerradas las que no califican como abiertas o especiales.
+     Las sociedades an&#243;nimas abiertas y las sociedades an&#243;nimas especiales quedar&#225;n sometidas a la fiscalizaci&#243;n de la Comisi&#243;n para el Mercado Financiero, en adelante la Comisi&#243;n. En este &#250;ltimo caso, quedar&#225;n adem&#225;s sometidas a la primera, en lo que corresponda, cuando emitieren valores.
+     Las sociedades an&#243;nimas abiertas solo podr&#225;n solicitar la cancelaci&#243;n de sus acciones en el Registro de Valores por acuerdo de los dos tercios de las acciones con derecho a voto en junta extraordinaria de accionistas. De aprobarse la solicitud de cancelaci&#243;n, el accionista ausente o disidente tendr&#225; derecho a retiro. En caso de que la cancelaci&#243;n de la inscripci&#243;n hubiere sido a consecuencia de un proceso administrativo sancionatorio de la Comisi&#243;n, la sociedad continuar&#225; teniendo la calidad de sociedad an&#243;nima abierta para los efectos de la presente ley, mientras la junta extraordinaria de accionistas no acordare lo contrario por los dos tercios de las acciones con derecho a voto, en cuyo caso, el accionista ausente o disidente tendr&#225; derecho a retiro.".
+      
+     2. Reempl&#225;zase el inciso primero del art&#237;culo 126 por el siguiente:
+      
+     "Art&#237;culo 126.- Las sociedades que la ley expresamente someta a los tr&#225;mites que a continuaci&#243;n se indican, se forman, existen y prueban por escritura p&#250;blica, obtenci&#243;n de una resoluci&#243;n de la Comisi&#243;n que autorice su existencia e inscripci&#243;n y publicaci&#243;n del certificado especial que otorgue dicha Comisi&#243;n.".
+      
+     3. En el art&#237;culo 127 agr&#233;gase el siguiente inciso final, nuevo:
+      
+     "No ser&#225; necesaria la aprobaci&#243;n de la Comisi&#243;n trat&#225;ndose de modificaciones a los estatutos que s&#243;lo tengan por finalidad aumentar el capital de la sociedad, cuando dicho aumento sea enterado en moneda de curso legal o en aquellas divisas que cumplan con las condiciones que establezca la Comisi&#243;n por normativa.".
+      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">33 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393555">
+          <Texto>     Art&#237;culo 34.- Modif&#237;case el C&#243;digo de Comercio en los siguientes t&#233;rminos:
+      
+     1. Reempl&#225;zase el art&#237;culo 430 por el siguiente:
+      
+     "Art&#237;culo 430.- La sociedad por acciones que durante doce meses consecutivos cumpla las condiciones que obligan a una sociedad an&#243;nima cerrada a inscribir sus acciones en el Registro de Valores de la ley N&#176; 18.045, se transformar&#225; por el solo ministerio de la ley en una sociedad an&#243;nima, si&#233;ndole totalmente aplicables las disposiciones pertinentes de dicha ley, las que en este caso prevalecer&#225;n sobre el estatuto social. La junta de accionistas que se celebre con posterioridad a este hecho, deber&#225; resolver las adecuaciones que reflejen la nueva modalidad social y elegir los miembros del directorio que continuar&#225; la administraci&#243;n.".
+      
+     2. Reempl&#225;zase el art&#237;culo 507 bis por el siguiente:
+      
+     "Art&#237;culo 507 bis.- La sociedad en comandita que durante doce meses consecutivos cumpla las condiciones que obligan a la sociedad an&#243;nima cerrada a inscribir sus acciones en el Registro de Valores de la ley N&#176; 18.045, por el solo ministerio de la ley se transformar&#225; en una sociedad an&#243;nima, si&#233;ndole totalmente aplicables las disposiciones pertinentes de dicha ley, las que en este caso prevalecer&#225;n sobre el estatuto social. La siguiente junta de accionistas deber&#225; resolver las adecuaciones que reflejen la nueva modalidad social y elegir los miembros del directorio que continuar&#225; la administraci&#243;n.".</Texto>
+          <Metadatos>
+            <NombreParte presente="si">34 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393556">
+          <Texto>     Art&#237;culo 35.- Modif&#237;case el art&#237;culo primero de la ley N&#176; 20.712 que regula la administraci&#243;n de fondos de terceros y carteras individuales, en los siguientes t&#233;rminos:
+      
+     1. Reempl&#225;zase el literal c) del art&#237;culo 4 por el siguiente:
+      
+     "c) Alcanzado el volumen de negocios o clientes que la Comisi&#243;n para el Mercado Financiero haya establecido mediante norma de car&#225;cter general, que permita presumir razonablemente que con los riesgos que enfrenta la entidad se puede comprometer la fe p&#250;blica y estabilidad financiera, deber&#225;n contar con un patrimonio m&#237;nimo, que deber&#225; ser superior al mayor entre:
+      
+     1. 5.000 unidades de fomento, o
+      
+     2. El 3% de sus activos ponderados por riesgos financieros y operacionales calculado conforme al m&#233;todo que al efecto establezca la Comisi&#243;n mediante norma de car&#225;cter general. Trat&#225;ndose de entidades que presenten deficiencias en su gesti&#243;n de riesgos, dicho porcentaje podr&#225; ser incrementado hasta el 6% por la Comisi&#243;n en atenci&#243;n a la evaluaci&#243;n que de la calidad de gesti&#243;n de riesgos &#233;sta realice.".
+      
+     2. Agr&#233;gase en el art&#237;culo 8 el siguiente inciso final, nuevo:
+      
+     "En caso de que se empleen algoritmos o sistemas que automaticen las funciones a que se refiere el inciso anterior, deber&#225; acreditarse ante la Comisi&#243;n que &#233;stos cumplen con la idoneidad necesaria para el correcto desempe&#241;o de tales funciones. Para estos efectos, la Comisi&#243;n determinar&#225; mediante norma de car&#225;cter general las circunstancias que se deber&#225;n acreditar para reputarse que tales algoritmos o sistemas cuentan con la idoneidad se&#241;alada, como su inviolabilidad u otros.".
+      
+     3. Reempl&#225;zase el art&#237;culo 12 por el siguiente:
+      
+     "Art&#237;culo 12.- Garant&#237;a m&#237;nima. Alcanzado el volumen de negocios o n&#250;mero de clientes que pudieran resultar afectados con las actuaciones u omisiones de la administradora, seg&#250;n haya establecido la Comisi&#243;n por norma de car&#225;cter general, las administradoras deber&#225;n constituir una garant&#237;a en beneficio de cada fondo para asegurar el cumplimiento de sus obligaciones por la administraci&#243;n de &#233;ste.
+     Dicha garant&#237;a ser&#225; de un monto inicial equivalente a 10.000 unidades de fomento y podr&#225; constituirse en dinero efectivo, boleta bancaria o p&#243;lizas de seguro, siempre que el pago de estas dos &#250;ltimas no est&#233; sujeto a condici&#243;n alguna distinta de la mera ocurrencia del hecho o siniestro respectivo. En caso de que no se constituyere la garant&#237;a o no se mantuviere permanentemente vigente, la administradora y sus directores responder&#225;n solidariamente de los perjuicios que este incumplimiento causare a los part&#237;cipes.".
+      
+     4. Reempl&#225;zase el numeral iii) del art&#237;culo 13 por el siguiente:
+      
+     "iii) Aquel porcentaje del patrimonio diario del fondo, correspondiente al trimestre calendario anterior a la fecha de su actualizaci&#243;n, que determine la Comisi&#243;n en funci&#243;n de la calidad de la gesti&#243;n de riesgos que posea la administradora en cuesti&#243;n. La calidad de la gesti&#243;n de riesgos ser&#225; medida conforme a la metodolog&#237;a que establezca la Comisi&#243;n mediante norma de car&#225;cter general, la que deber&#225; tener en consideraci&#243;n la calidad del gobierno corporativo y gesti&#243;n de riesgos de la entidad, y que el monto resultante no haga inviable el modelo de negocios de la administradora.".
+      
+     5. Reempl&#225;zase el inciso final del art&#237;culo 98 por los siguientes:
+      
+     "En caso que se empleen algoritmos o sistemas que automaticen las funciones a las que se refiere el inciso anterior, deber&#225; acreditarse ante la Comisi&#243;n que &#233;stos cumplen con la idoneidad necesaria para el correcto desempe&#241;o de tales funciones. Para tales efectos, la normativa se&#241;alada en el inciso anterior deber&#225; determinar las circunstancias que deber&#225;n acreditarse para considerar que tales algoritmos o sistemas cuentan con la idoneidad se&#241;alada.
+     A las Administradoras de Carteras inscritas en el Registro que hayan alcanzado el monto de activos administrados, volumen de negocios o n&#250;mero de potenciales afectados directos con las actuaciones u omisiones de la entidad, que la Comisi&#243;n haya establecido por norma de car&#225;cter general, les ser&#225;n aplicables las mismas exigencias de patrimonio m&#237;nimo y garant&#237;as que la presente ley exige a las administradoras de fondos.".
+      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">35 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393557">
+          <Texto>     Art&#237;culo 36.- Modif&#237;case la ley N&#176; 19.913, que crea la Unidad de An&#225;lisis Financiero y modifica diversas disposiciones en materia de lavado y blanqueo de activos, de la siguiente forma:
+      
+     1. Agr&#233;gase en el primer p&#225;rrafo del literal f) del art&#237;culo 2, a continuaci&#243;n del punto y aparte, que pasa a ser punto y seguido, la siguiente oraci&#243;n:
+      
+     "Con todo, la Unidad de An&#225;lisis Financiero estar&#225; facultada para dictar instrucciones diferenciadas y proporcionales para distintos tipos de sujetos obligados, atendiendo la naturaleza de las operaciones que &#233;stos realicen y en consideraci&#243;n a los riesgos efectivos a que est&#225;n expuestos esos sujetos de ser empleados para la comisi&#243;n de los delitos a que se refiere el art&#237;culo 27 o el art&#237;culo 8 de la ley N&#186; 18.314.".
+      
+     2. Agr&#233;gase en el inciso primero del art&#237;culo 3, a continuaci&#243;n de la frase "las empresas de dep&#243;sito de valores regidas por la ley N&#186; 18.876", lo siguiente: "; quienes est&#233;n inscritos en el Registro de Prestadores de Servicios Financieros y en el Registro de Proveedores de Servicios de Iniciaci&#243;n de Pagos mantenido por la Comisi&#243;n para el Mercado Financiero y presten los servicios de plataforma de financiamiento colectivo, sistemas alternativos de transacci&#243;n, custodia de instrumentos financieros, intermediaci&#243;n de esos instrumentos; e iniciaci&#243;n de pagos. Id&#233;ntica obligaci&#243;n de reporte tendr&#225;n las dem&#225;s personas naturales o jur&#237;dicas que en virtud de cualesquiera de sus giros est&#233;n sometidas a la fiscalizaci&#243;n de la Comisi&#243;n para el Mercado Financiero y que voluntariamente hayan solicitado su inscripci&#243;n en el registro a que se refiere el art&#237;culo 40. La inscripci&#243;n voluntaria antes aludida no podr&#225; ser dejada sin efecto en tanto la persona no haya perdido la calidad de supervisado por esa Comisi&#243;n".      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">36 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393558">
+          <Texto>     Art&#237;culo 37.- Modif&#237;case la Ley General de Bancos, cuyo texto refundido, sistematizado y concordado fue fijado por el decreto con fuerza de ley N&#176; 3, de 1997, del Ministerio de Hacienda, de la siguiente forma:
+      
+     1. Introd&#250;cese en el inciso segundo del art&#237;culo 2, a continuaci&#243;n del punto y aparte, que pasa a ser punto y seguido, la siguiente oraci&#243;n: "Para todos los efectos legales, se entender&#225; que los referidos medios de pago comprenden las representaciones digitales, electr&#243;nicas o inform&#225;ticas, registradas mediante sistemas que utilicen tecnolog&#237;as de registros distribuidos u otras an&#225;logas, de unidades cuyo valor sea directamente determinable y respaldado en funci&#243;n de dinero, ya sea que se trate de moneda nacional o extranjera, o bien, de documentos en que consten obligaciones pagaderas en cualquiera de esas monedas, y sujeto a que tales representaciones y sistemas cumplan con los est&#225;ndares y condiciones m&#237;nimas en materias de seguridad, fiabilidad, aceptabilidad, uso, masividad, entre otras, que el Banco Central de Chile establezca mediante norma general.".
+     2. Reempl&#225;zanse los art&#237;culos 37 y 38 por los siguientes:
+      
+     "Art&#237;culo 37.- Las empresas bancarias son instituciones de funcionamiento obligatorio y deber&#225;n sujetarse a las disposiciones que establezca la Comisi&#243;n respecto de horario m&#237;nimo de funcionamiento, apertura y cierre de oficinas y sucursales, y mecanismos o canales habilitados para la atenci&#243;n de p&#250;blico. Ninguna empresa bancaria podr&#225; iniciar, suspender o poner t&#233;rmino a sus operaciones sin previa autorizaci&#243;n de la Comisi&#243;n.
+     Los bancos, antes de abrir cualquier oficina dentro del pa&#237;s, deber&#225;n informarlo a la Comisi&#243;n. &#201;sta, mediante norma de car&#225;cter general, determinar&#225; los antecedentes que deber&#225;n acompa&#241;arse para acreditar los requisitos necesarios para la apertura de la oficina y su registro.
+     No obstante lo anterior, las instituciones que est&#233;n clasificadas en las dos &#250;ltimas categor&#237;as, seg&#250;n el art&#237;culo 60, requerir&#225;n de autorizaci&#243;n expresa para dicha apertura. En este caso, la Comisi&#243;n deber&#225; pronunciarse en un plazo de noventa d&#237;as h&#225;biles, contado desde la presentaci&#243;n de la solicitud y para rechazarla deber&#225; dictar una resoluci&#243;n fundada.
+     La Comisi&#243;n determinar&#225;, mediante norma de car&#225;cter general, los requisitos y condiciones que deber&#225;n cumplir las empresas bancarias para el cierre de oficinas. Asimismo, el banco que decida cerrar alguna de sus sucursales deber&#225; avisar a la Comisi&#243;n, la que verificar&#225; el cumplimiento de los requisitos y condiciones preestablecidos.
+      
+     Art&#237;culo 38.- Corresponder&#225; a la Comisi&#243;n fijar, mediante norma de car&#225;cter general, las condiciones m&#237;nimas que deber&#225;n cumplir las empresas bancarias en materia de atenci&#243;n al p&#250;blico, ya sea en oficinas, sucursales o corresponsal&#237;as o a trav&#233;s de otros canales de atenci&#243;n a p&#250;blico de que dispongan. Tambi&#233;n deber&#225;n cumplir con los requisitos que establezca la Comisi&#243;n para su funcionamiento, dentro de los cuales se incluir&#225;n elementos tales como los est&#225;ndares de seguridad de las operaciones que se efect&#250;en por dichos canales y la disponibilidad m&#237;nima de ellos, entre otros.
+     La Comisi&#243;n, mediante normativa o resoluci&#243;n fundada, en atenci&#243;n a la naturaleza del servicio prestado o condiciones del mercado, podr&#225; establecer la obligaci&#243;n de contar con determinados canales de atenci&#243;n, determinar la distribuci&#243;n del horario, condiciones y requerimientos de funcionamiento, disponibilidad u otras condiciones de la misma naturaleza que la Comisi&#243;n determine.
+     Asimismo, la Comisi&#243;n podr&#225; determinar la obligaci&#243;n de las empresas bancarias de implementar un canal id&#243;neo de atenci&#243;n de reclamos de clientes en consideraci&#243;n al n&#250;mero de clientes y tipo de servicio prestado, el cual deber&#225; ajustarse a las caracter&#237;sticas y condiciones que defina la Comisi&#243;n mediante norma de car&#225;cter general, en proporci&#243;n al n&#250;mero de clientes y tipo de servicio prestado por la entidad.".
+      
+     3. Reempl&#225;zase el inciso segundo del art&#237;culo 74 por el siguiente:
+      
+     "Las sociedades de apoyo al giro bancario deber&#225;n establecer condiciones de acceso p&#250;blicas, generales, objetivas y no discriminatorias para la prestaci&#243;n de servicios a emisores y operadores de los medios de pago descritos en el inciso segundo del art&#237;culo 2, as&#237; como a otras instituciones o terceros autorizados por la Comisi&#243;n, sujeto al cumplimiento de las dem&#225;s condiciones y exigencias que &#233;sta establezca mediante norma de car&#225;cter general.".
+      
+     4. Reempl&#225;zase el inciso primero del art&#237;culo 155 por el siguiente:
+      
+     "Art&#237;culo 155.- Las instituciones sometidas a la fiscalizaci&#243;n de la Comisi&#243;n en virtud de la presente ley estar&#225;n obligadas a conservar durante seis a&#241;os sus libros, formularios, correspondencia, documentos y papeletas. La Comisi&#243;n podr&#225; autorizar la eliminaci&#243;n de parte de este archivo antes de ese plazo y exigir que determinados documentos o libros se guarden por plazos mayores. Podr&#225;, asimismo, facultarlas para conservar dicha documentaci&#243;n en medios distintos del papel, mediante sistemas tecnol&#243;gicos que aseguren su fidelidad con el original. Resultar&#225; aplicable &#237;ntegramente lo dispuesto en el numeral 17 del art&#237;culo 5 del decreto ley N&#176; 3.538, de 1980.".
+      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">37 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393559">
+          <Texto>     Art&#237;culo 38.- Modif&#237;case la ley N&#186; 20.009, que establece un r&#233;gimen de limitaci&#243;n de responsabilidad para titulares o usuarios de tarjetas de pago y transacciones electr&#243;nicas en caso de extrav&#237;o, hurto, robo o fraude, en el siguiente sentido:
+      
+     1. Reempl&#225;zase el inciso quinto del art&#237;culo 4 por el siguiente:
+      
+     "En los casos en que el usuario desconozca haber autorizado una operaci&#243;n, corresponder&#225; al emisor probar que ella fue autorizada por el usuario y que se encuentra registrada a su nombre. Trat&#225;ndose de un pago o transferencia electr&#243;nica iniciada a trav&#233;s de un proveedor de servicios de iniciaci&#243;n de pagos, corresponder&#225; a dicho proveedor demostrar que, dentro de su &#225;mbito de competencia, la operaci&#243;n fue autorizada por el usuario y registrada conforme a lo instruido por este &#250;ltimo.".
+      
+     2. Interc&#225;lase el siguiente inciso s&#233;ptimo nuevo en el art&#237;culo 5, pasando el actual inciso s&#233;ptimo a ser octavo:
+      
+     "Trat&#225;ndose de un pago o transferencia electr&#243;nica iniciada a trav&#233;s de un proveedor de servicios de iniciaci&#243;n de pagos, si el responsable de la operaci&#243;n no autorizada es el proveedor de servicios de iniciaci&#243;n de pagos, &#233;ste deber&#225; resarcir al emisor por las p&#233;rdidas sufridas o las sumas abonadas para efectuar la devoluci&#243;n al usuario, incluido el monto de la operaci&#243;n no autorizada.".
+      
+     3. Reempl&#225;zase el art&#237;culo 6 por el siguiente:
+      
+     "Art&#237;culo 6.- Los emisores, operadores, comercios y otros establecimientos afiliados a un sistema de tarjetas de pago, as&#237; como las dem&#225;s entidades que intervengan o presten servicios asociados a pagos y transacciones electr&#243;nicas, u otros sistemas de caracter&#237;sticas similares, incluyendo los proveedores de servicios de iniciaci&#243;n de pagos, deber&#225;n adoptar las medidas de seguridad necesarias para prevenir la comisi&#243;n de los il&#237;citos descritos en esta ley y el resguardo de la privacidad de los datos de los titulares o usuarios de medios de pago conforme a la legislaci&#243;n y normativa que les resulte aplicable, y velar&#225;n por la prestaci&#243;n segura del respectivo servicio en los t&#233;rminos se&#241;alados por el art&#237;culo 23 de la ley N&#176; 19.496.
+     En el caso de los emisores u operadores, seg&#250;n corresponda, dichas medidas de seguridad deber&#225;n considerar, al menos, lo siguiente: a) Contar con sistemas de monitoreo que tengan como objetivo detectar aquellas operaciones que no corresponden al comportamiento habitual del usuario; b) Implementar procedimientos internos para gestionar las alertas generadas por dichos sistemas de monitoreo; c) Identificar patrones de potenciales fraudes, conforme a las pr&#225;cticas de la industria y recomendaciones, los que deber&#225;n incorporarse al sistema de monitoreo de operaciones; d) Establecer l&#237;mites y controles en los diversos canales de atenci&#243;n que permitan mitigar las p&#233;rdidas por fraude. Los referidos l&#237;mites y controles deber&#225;n basarse en consideraciones de riesgo objetivas, generales y no discriminatorias, en relaci&#243;n con la naturaleza del medio de pago y la clase de operaciones que permita efectuar.
+     La Comisi&#243;n para el Mercado Financiero definir&#225; a trav&#233;s de la normativa que dicte, las exigencias que deber&#225;n cumplir los emisores y operadores de tarjetas de pago sujetos a su supervisi&#243;n de conformidad a lo dispuesto en el art&#237;culo 2 de la Ley General de Bancos, as&#237; como las medidas de seguridad que deber&#225;n adoptar los proveedores de servicios de iniciaci&#243;n de pagos regulados en el art&#237;culo 30 de la Ley que promueve la competencia e inclusi&#243;n financiera a trav&#233;s de la innovaci&#243;n y tecnolog&#237;a en la prestaci&#243;n de servicios financieros, Ley Fintec.
+     La falta o deficiencia de tales medidas ser&#225; considerada para la determinaci&#243;n de las responsabilidades correspondientes a cada uno de ellos, que pudiere perseguir en su contra el usuario u otro afectado.
+     Lo indicado es sin perjuicio de la posibilidad de que los emisores puedan perseguir el cumplimiento de la obligaci&#243;n de restituci&#243;n o reembolso que corresponda, por cancelaciones de cargos o devoluciones de fondos, en base a los est&#225;ndares y procedimientos de seguridad exigibles a cada una de las entidades antes indicadas, de conformidad con esta ley, las dem&#225;s leyes y regulaciones aplicables, teniendo presente los t&#233;rminos y condiciones contractuales que los vinculen y responsabilidad que les competen en cada caso.".</Texto>
+          <Metadatos>
+            <NombreParte presente="si">38 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393560">
+          <Texto>     Art&#237;culo 39.- Incorp&#243;rase en el art&#237;culo 30 de la ley N&#186; 21.236, que regula la portabilidad financiera, el siguiente inciso final, nuevo:
+      
+     "Las comunicaciones entre proveedores mencionadas en el inciso anterior deber&#225;n realizarse a trav&#233;s de las interfaces de acceso remoto y automatizado de que dispongan los proveedores involucrados en un proceso de portabilidad financiera, una vez que los referidos proveedores tengan calidad de participantes en el Sistema de Finanzas Abiertas contemplado en el t&#237;tulo III de la Ley que promueve la competencia e inclusi&#243;n financiera a trav&#233;s de la innovaci&#243;n y tecnolog&#237;a en la prestaci&#243;n de servicios financieros, Ley Fintec.".</Texto>
+          <Metadatos>
+            <NombreParte presente="si">39 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393561">
+          <Texto>     Art&#237;culo 40.- Modif&#237;case el decreto con fuerza de ley N&#176; 251, de 1931, del Ministerio de Hacienda, sobre compa&#241;&#237;as de seguros, sociedades an&#243;nimas y bolsas de comercio, de la siguiente forma:
+      
+     1. Incorp&#243;rase en el art&#237;culo 3 el siguiente literal n), nuevo:
+      
+     "n) Establecer, mediante norma de car&#225;cter general, las condiciones m&#237;nimas que deber&#225;n cumplir las compa&#241;&#237;as de seguros e intermediarios de seguros en materia de atenci&#243;n al p&#250;blico, tanto en sus oficinas y sucursales, si las tuvieren, como en otros canales que habiliten al efecto. Deber&#225;n cumplir con las exigencias que para su funcionamiento establezca la Comisi&#243;n, considerando elementos tales como los est&#225;ndares de seguridad de las operaciones que se efect&#250;en por dichos canales y la disponibilidad m&#237;nima de ellos, y otras reglas que instruya la Comisi&#243;n, con el fin de establecer est&#225;ndares de calidad y servicios m&#237;nimos acorde a los productos y servicios que ofrezcan.
+     La Comisi&#243;n, mediante normativa, en atenci&#243;n a la naturaleza del servicio prestado o condiciones del mercado, podr&#225; establecer la obligaci&#243;n de contar con determinados canales de atenci&#243;n, determinar la distribuci&#243;n del horario, condiciones y requerimientos de funcionamiento, disponibilidad y cualquier otra disposici&#243;n que determine.
+     Asimismo, la Comisi&#243;n podr&#225; determinar la obligaci&#243;n de las entidades fiscalizadas conforme a esta ley de implementar un canal id&#243;neo de atenci&#243;n de reclamos de clientes en consideraci&#243;n al n&#250;mero de clientes y tipo de servicio prestado, el cual deber&#225; ajustarse a las caracter&#237;sticas y condiciones que ella defina por norma de car&#225;cter general, en proporci&#243;n al n&#250;mero de clientes y tipo de servicio prestado por la entidad.".
+      
+     2. Agr&#233;ganse en el art&#237;culo 11 los siguientes incisos finales, nuevos:
+      
+     "Los seguros podr&#225;n convenirse como param&#233;tricos, esto es, que, frente a la ocurrencia del riesgo o evento da&#241;oso, contemplado en el contrato, la indemnizaci&#243;n sea pagada sin que el asegurado deba justificar la existencia o monto de los da&#241;os, y aun en caso de que &#233;stos no se produzcan. El asegurado deber&#225; estar realmente expuesto a sufrir un da&#241;o ante la ocurrencia del siniestro, aunque dicho da&#241;o finalmente no se materialice. Para esta modalidad, las variables y riesgos deber&#225;n ser demostrables y claramente medibles a trav&#233;s de procedimientos objetivos y el riesgo deber&#225; ser asegurable conforme a las reglas generales.
+     La Comisi&#243;n establecer&#225; para los seguros param&#233;tricos, mediante norma de car&#225;cter general, los criterios a los cuales se sujetar&#225;n, entre otros, las variables que se podr&#225;n tomar como &#237;ndices, los riesgos que ser&#225;n asegurables bajo esta modalidad y las caracter&#237;sticas de las p&#243;lizas que se depositen. No se podr&#225;n contratar bajo esta modalidad los seguros previsionales, aquellos que sean obligatorios y los que se exijan como requisito para el desarrollo de una determinada actividad.
+     La Comisi&#243;n determinar&#225;, mediante norma de car&#225;cter general, las normas aplicables a las compa&#241;&#237;as de seguros y auxiliares del comercio de seguros respecto de la comercializaci&#243;n, distribuci&#243;n, liquidaci&#243;n expedita de siniestros y gesti&#243;n de reclamos relativos a seguros inclusivos, microseguros y seguros masivos, entendidos como aquellos destinados a sectores excluidos o sub atendidos del mercado independientemente de su nivel de ingresos econ&#243;micos, aquellos destinados a sectores de la poblaci&#243;n de bajos ingresos, o aquellos susceptibles de ser distribuidos por medios de comercializaci&#243;n masivos, respectivamente.
+     La Comisi&#243;n podr&#225; establecer normas diferenciadas para este tipo de seguros en cuanto a coberturas y exclusiones, emisi&#243;n de p&#243;lizas simplificadas o comprobantes de contrataci&#243;n y medios tecnol&#243;gicos a trav&#233;s de los cuales se podr&#225; cumplir la obligaci&#243;n de entrega de informaci&#243;n a los asegurados y beneficiarios conforme a las normas del C&#243;digo de Comercio, obligaciones de asesor&#237;a, recepci&#243;n de denuncios y liquidaci&#243;n de siniestros, en atenci&#243;n a la naturaleza de los riesgos o perfil de clientes a los cuales est&#233;n dirigidos.".
+      
+     3. Reempl&#225;zase en la letra g) del N&#176;2 del art&#237;culo 23 la letra "i)" por la letra "j)".
+     4. Reempl&#225;zase en el numeral iv) de la letra h) del N&#176;2 del art&#237;culo 23 la letra "i)" por la letra "j)".
+     5. Der&#243;gase el art&#237;culo 57 bis introducido por la ley N&#176; 21.314.
+      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">40 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393562">
+          <Texto>     Art&#237;culo 41.- Introd&#250;cense las siguientes modificaciones en la ley N&#176; 18.876, que establece el marco legal para la constituci&#243;n y operaci&#243;n de entidades privadas de dep&#243;sito y custodia de valores:
+      
+     1. Incorp&#243;rase en el art&#237;culo 18 el siguiente inciso final, nuevo:
+      
+     "Los requisitos y exigencias establecidas en la presente ley podr&#225;n ser exceptuados conforme lo determine la Comisi&#243;n mediante norma de car&#225;cter general, respecto de aquellas empresas que, por la naturaleza del servicio prestado, en t&#233;rminos del n&#250;mero o tipo de depositantes, volumen de operaciones, u otras condiciones de similar naturaleza, no comprometan la fe p&#250;blica o estabilidad financiera al no superar los l&#237;mites establecidos en la respectiva norma de car&#225;cter general o en atenci&#243;n a las condiciones que ella establezca. Asimismo, la Comisi&#243;n podr&#225; establecer formas menos gravosas de cumplimiento de los requisitos y exigencias de esta ley, cuando no se superen los l&#237;mites establecidos en la norma de car&#225;cter general respectiva o cuando con las nuevas formas de cumplimiento no se comprometa la fe p&#250;blica o estabilidad financiera.".
+      
+     2. Incorp&#243;rase en el art&#237;culo 20 el siguiente literal i) nuevo:
+      
+     "i) Cumplir con las exigencias de gobierno corporativo y gesti&#243;n de riesgos que determine la Comisi&#243;n mediante norma de car&#225;cter general.".
+      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">41 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393563">
+          <Texto>     Art&#237;culo 42.- Modif&#237;case la ley N&#176; 19.220, que regula el establecimiento de bolsas de productos, en el siguiente sentido:
+      
+     1. En el numeral 1) del inciso primero del art&#237;culo 2:
+      
+     a) En el primer p&#225;rrafo, supr&#237;mese la frase "y un n&#250;mero de miembros de, a lo menos, ocho corredores de productos".
+     b) En el segundo p&#225;rrafo:
+      
+     i. Elim&#237;nase la frase ", el n&#250;mero de corredores o".
+     ii. Reempl&#225;zase la expresi&#243;n "los d&#233;ficit producidos" por "el d&#233;ficit producido".
+     iii. Supr&#237;mese la frase "o del n&#250;mero de sus corredores miembros".
+      
+     2. Interc&#225;lase en el art&#237;culo 6 el siguiente inciso segundo, nuevo, pasando los actuales incisos segundo y tercero a ser incisos tercero y cuarto respectivamente:
+      
+     "Los corredores de productos podr&#225;n asimismo actuar como corredores de bolsa en las Bolsas de Valores regidos por la ley N&#176; 18.045, reput&#225;ndose como tales para todos los efectos de esa ley.".
+      
+     3. Reempl&#225;zase el art&#237;culo 7 por el siguiente:
+      
+     "Art&#237;culo 7.- Para los efectos de determinar el cumplimiento de los requisitos necesarios para su fiscalizaci&#243;n, la Comisi&#243;n llevar&#225; un Registro de Corredores de Bolsas de Productos, en adelante el "Registro de Corredores", en el cual se deber&#225;n inscribir las personas jur&#237;dicas que acrediten, a satisfacci&#243;n de la Comisi&#243;n, lo siguiente:
+      
+     a) Tener un gobierno corporativo, controles internos y sistemas de gesti&#243;n de riesgos que permitan a la corredora cumplir adecuadamente sus deberes y responsabilidades, conforme a la evaluaci&#243;n que realice la Comisi&#243;n. Deber&#225;n emplear la metodolog&#237;a que para estos efectos establezca mediante norma de car&#225;cter general.
+     b) Disponer de personal que cuente con la idoneidad y conocimientos suficientes para el correcto desempe&#241;o de las actividades que realice.
+     c) Alcanzado el volumen de negocios que la Comisi&#243;n haya establecido por norma de car&#225;cter general y que permitan presumir razonablemente que con los riesgos que enfrenta el corredor de productos puede comprometer la fe p&#250;blica y estabilidad financiera, deber&#225;n mantener permanentemente un patrimonio m&#237;nimo calculado en la forma que determine la Comisi&#243;n mediante norma de car&#225;cter general, el cual deber&#225; ser el equivalente al mayor entre: i) 5.000 unidades de fomento; o ii) el 3% de los activos ponderados por riesgos financieros y operacionales de la entidad calculado conforme al m&#233;todo que al efecto establezca la Comisi&#243;n mediante norma de car&#225;cter general. Trat&#225;ndose de entidades que presenten deficiencias en su gesti&#243;n de riesgos, dicho porcentaje podr&#225; ser incrementado hasta el 6% por la Comisi&#243;n en atenci&#243;n a la evaluaci&#243;n de la calidad de gesti&#243;n de riesgos que &#233;sta realice.
+     d) Constituir las garant&#237;as en la forma y por los montos que se establecen en esta ley.
+     e) No haber sido sancionado con la expulsi&#243;n de una bolsa de productos ni de una bolsa de valores, ni haber sido ordenada la cancelaci&#243;n de su inscripci&#243;n en los Registros que al efecto lleve la Comisi&#243;n.
+     f) No haber sido condenado por delito que merezca pena aflictiva o por los delitos contemplados en los art&#237;culos 37 y 38, ni haber sido sancionados administrativamente por incurrir en las conductas constitutivas de delito de esta ley, de las leyes N&#176; 18.045, N&#176; 18.046, N&#176; 20.712, N&#176; 20.720, del decreto con fuerza de ley N&#186; 3, de 1997, del Ministerio de Hacienda y del decreto con fuerza de ley N&#186; 251, de 1931, del Ministerio de Hacienda.
+     g) No encontrarse sometido a un procedimiento concursal de liquidaci&#243;n.
+      
+     La Comisi&#243;n establecer&#225;, mediante norma de car&#225;cter general, los medios y la forma en que los interesados deber&#225;n acreditar las circunstancias se&#241;aladas en este art&#237;culo y los antecedentes que con tal fin deber&#225;n acompa&#241;ar a sus solicitudes de inscripci&#243;n.
+     Quienes no se encuentren inscritos en el referido Registro no podr&#225;n publicitar su car&#225;cter de corredores de bolsa de productos, ni usar membretes, planchas o distintivo alguno que los individualice como tales.".
+      
+     4. Agr&#233;gase en el art&#237;culo 10 el siguiente inciso final, nuevo:
+      
+     "Dicha normativa deber&#225; se&#241;alar el m&#233;todo que se deber&#225; aplicar para el cumplimiento de esas condiciones, el que se establecer&#225; en funci&#243;n de la evaluaci&#243;n de la calidad del proceso de gesti&#243;n de riesgos que sobre la entidad realice la Comisi&#243;n.".
+      
+     5. Reempl&#225;zase el art&#237;culo 11 por el siguiente:
+      
+     "Art&#237;culo 11.- Alcanzado el volumen de negocios o el n&#250;mero de clientes que pudieran resultar afectados con las actuaciones u omisiones del corredor, seg&#250;n haya establecido la Comisi&#243;n por norma de car&#225;cter general, los corredores deber&#225;n constituir una garant&#237;a para asegurar el cumplimiento de sus obligaciones como intermediarios de productos.
+     La garant&#237;a deber&#225; constituirse por el monto que determine la Comisi&#243;n, seg&#250;n los par&#225;metros establecidos mediante norma de car&#225;cter general, en consideraci&#243;n al impacto o perjuicio potencial que pueda ocasionar la entidad a sus clientes, la calidad del gobierno corporativo y gesti&#243;n de riesgos de la entidad, y que el monto resultante no haga inviable el modelo de negocios de &#233;sta.
+     La garant&#237;a podr&#225; constituirse en dinero efectivo, boleta bancaria, p&#243;liza de seguros, prenda sobre productos, prenda sobre acciones de sociedades an&#243;nimas abiertas u otros valores de oferta p&#250;blica, con excepci&#243;n de acciones emitidas por las bolsas en que participen. La garant&#237;a constituida se deber&#225; mantener reajustada en la misma proporci&#243;n en que var&#237;e el monto de la unidad de fomento. La constituci&#243;n de garant&#237;as sobre prenda de acciones de sociedades an&#243;nimas abiertas o sobre otros valores de oferta p&#250;blica, no podr&#225; exceder de un 40% del total de la cauci&#243;n.
+     No obstante lo establecido en los incisos anteriores, la Comisi&#243;n, mediante norma de car&#225;cter general, podr&#225; sustituir la garant&#237;a individual antes se&#241;alada por una cofinanciada, la que deber&#225; ser de un monto suficiente y caracter&#237;sticas adecuadas para enfrentar los riesgos de las entidades que la cofinancian, con el objeto de compatibilizar la protecci&#243;n de la fe p&#250;blica y estabilidad financiera con la viabilidad econ&#243;mica de los modelos de negocios de los corredores de productos.".
+      
+     6. Reempl&#225;zase el art&#237;culo 16 por el siguiente:
+      
+     "Art&#237;culo 16.- La Comisi&#243;n, mediante resoluci&#243;n fundada y previa audiencia del afectado, podr&#225; suspender hasta por el plazo m&#225;ximo de un a&#241;o o cancelar la inscripci&#243;n de un corredor en el Registro de Corredores por haber incurrido &#233;ste en alguna de las siguientes causales:
+      
+     a) No haber subsanado, dentro del plazo de seis meses, las deficiencias graves que la Comisi&#243;n le hubiere notificado en relaci&#243;n con el requisito de la letra a) del art&#237;culo 7, o haber dejado de cumplir los requisitos de las letras b), c), d), e), f) y g) del mismo art&#237;culo. Sin perjuicio de lo anterior, en casos calificados, la Comisi&#243;n podr&#225; otorgar al interesado un plazo adicional de hasta ciento ochenta d&#237;as h&#225;biles para subsanar las deficiencias relacionadas con la letra a) del art&#237;culo 7. De igual modo, podr&#225; otorgar el mismo plazo, tambi&#233;n en casos calificados, para subsanar las deficiencias relacionadas con las letras b), c), d) y g) de dicho art&#237;culo.
+     En el evento que el patrimonio m&#237;nimo de un corredor disminuyere a un monto inferior al establecido en el art&#237;culo 7 o la entidad dejare de cumplir con las condiciones de liquidez, endeudamiento o solvencia patrimonial, &#233;sta deber&#225; comunicar ese hecho a la Comisi&#243;n tan pronto tome conocimiento de &#233;l y presentar un plan de regularizaci&#243;n dentro del plazo de cinco d&#237;as corridos, el cual podr&#225; ser prorrogado por la Comisi&#243;n hasta completar diez d&#237;as corridos en total. Dicho plan deber&#225; contener medidas concretas del referido d&#233;ficit que le permitan remediar la situaci&#243;n en que se encuentra y asegurar su normal funcionamiento. Mientras se mantenga dicha situaci&#243;n deber&#225; abstenerse de realizar nuevas operaciones que deterioren su situaci&#243;n financiera.
+     Asimismo, en caso de que la Comisi&#243;n tomare conocimiento de que una entidad se encuentra en los supuestos indicados en el inciso precedente o cuando resulte previsible que incurrir&#225; en d&#233;ficit patrimonial de manera inminente de mantenerse las circunstancias de mercado o en atenci&#243;n al actuar de la propia entidad, y esto no le hubiere sido comunicado oportunamente, la Comisi&#243;n podr&#225; requerir a la entidad la presentaci&#243;n de un plan de regularizaci&#243;n. De no subsanarse el d&#233;ficit dentro del plazo de seis meses contado desde que aqu&#233;l se hubiere producido, la entidad deber&#225; dejar de prestar el servicio de intermediaci&#243;n, y presentar a la Comisi&#243;n un programa de t&#233;rmino de operaciones y traspaso de clientes.
+     A partir de la fecha de recepci&#243;n del programa a que se refiere el inciso anterior, la Comisi&#243;n podr&#225; designar un interventor o administrador provisional, por el per&#237;odo que determine mediante resoluci&#243;n fundada. La administraci&#243;n de la entidad quedar&#225; sometida, en el ejercicio de sus funciones, a las instrucciones que le imparta el o los interventores designados por la Comisi&#243;n. El interventor tendr&#225; todas las facultades del giro ordinario que la ley y los estatutos se&#241;alan al directorio, o a quien haga sus veces, y al gerente general. La designaci&#243;n de interventor deber&#225; recaer en funcionarios de la Comisi&#243;n o en profesionales externos debidamente calificados, sujeto a que cumplan los requisitos de idoneidad y capacidad t&#233;cnica que la Comisi&#243;n determine mediante norma de car&#225;cter general. En este &#250;ltimo caso, los servicios del interventor ser&#225;n remunerados con cargo del presupuesto anual de la Comisi&#243;n.
+     b) Incurrir en graves violaciones a las obligaciones que le impone esta ley, sus normas complementarias, las instrucciones que imparta la Comisi&#243;n u otras disposiciones que los rijan.
+     c) Tomar parte en forma culpable o dolosa en transacciones que produzcan alteraciones artificiales de precios; o realizar conductas tendientes a restringir la competencia en el mercado de productos y cualquier otra participaci&#243;n no compatible con las sanas pr&#225;cticas en los mercados de productos o de valores.
+     d) Dejar de desempe&#241;ar la funci&#243;n de corredor activo por m&#225;s de un a&#241;o, sin causa justificada.
+     e) Participar en transacciones burs&#225;tiles de productos cuyas caracter&#237;sticas y condiciones no cumplan los est&#225;ndares m&#237;nimos establecidos en los padrones inscritos en el Registro de Productos, o en transacciones burs&#225;tiles de productos cuya cotizaci&#243;n haya sido suspendida.
+     f) Dejar de cumplir obligaciones originadas en transacciones de productos en que haya tomado parte.".      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">42 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393564">
+          <Texto>     Art&#237;culo 43.- Interc&#225;lase en el art&#237;culo 5 del decreto ley N&#176; 3.538, de 1980, que crea la Comisi&#243;n para el Mercado Financiero el siguiente numeral 36, nuevo, pasando el actual a ser numeral 37:
+      
+     "36. Establecer, mediante norma de car&#225;cter general, las condiciones m&#237;nimas que deber&#225;n cumplir las instituciones fiscalizadas en materia de atenci&#243;n al p&#250;blico, tanto en sus oficinas y sucursales, si las tuvieren, como en otros canales que habiliten al efecto. Tambi&#233;n deber&#225;n cumplir con las exigencias que para su funcionamiento establezca la Comisi&#243;n, considerando elementos tales como los est&#225;ndares de seguridad de las operaciones que se efect&#250;en por dichos canales y la disponibilidad m&#237;nima de ellos, y otras reglas que instruya la Comisi&#243;n, con el fin de establecer est&#225;ndares de calidad y servicios m&#237;nimos acorde a los productos y servicios que ofrezcan.
+     La Comisi&#243;n, mediante normativa o resoluci&#243;n fundada, en atenci&#243;n a la naturaleza del servicio prestado o condiciones del mercado, podr&#225; establecer la obligaci&#243;n de contar con determinados canales de atenci&#243;n, determinar la distribuci&#243;n del horario, condiciones y requerimientos de funcionamiento, disponibilidad u otras condiciones de la misma naturaleza que la Comisi&#243;n determine.
+     Asimismo, la Comisi&#243;n podr&#225; determinar la obligaci&#243;n de las entidades fiscalizadas conforme a esta ley de implementar un canal id&#243;neo de atenci&#243;n de reclamos de clientes en consideraci&#243;n al n&#250;mero de clientes y tipo de servicio prestado, el cual deber&#225; ajustarse a las caracter&#237;sticas y condiciones que defina la Comisi&#243;n por norma de car&#225;cter general.".     
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">43 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393565">
+          <Texto>     Art&#237;culo 44.- Reempl&#225;zase en el literal d) del art&#237;culo 73 de la ley N&#176; 10.336, que regula la organizaci&#243;n y atribuciones de la Contralor&#237;a General de la Rep&#250;blica, cuyo texto refundido fue fijado por decreto N&#186; 2421, de 1964, del Ministerio de Hacienda, la expresi&#243;n "el Presidente de la Rep&#250;blica" por "la Comisi&#243;n para el Mercado Financiero".     
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">44 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393566">
+          <Texto>     Art&#237;culo 45.- Der&#243;gase el art&#237;culo 3 de la ley N&#176; 21.314 que establece nuevas exigencias de transparencia y refuerza las responsabilidades de los agentes de los mercados, regula la asesor&#237;a previsional, y otras materias que indica.
+      
+</Texto>
+          <Metadatos>
+            <NombreParte presente="si">45 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393567">
+          <Texto>     Art&#237;culo 46.- Agr&#233;gase en el art&#237;culo 19 de la ley N&#176; 18.833 el siguiente n&#250;mero 10, nuevo, pasando su actual n&#250;mero 10 a ser n&#250;mero 11:
+      
+     "10.- Constituir sociedades con el objeto exclusivo de prestar uno o m&#225;s de los servicios de plataforma de financiamiento colectivo, enrutamiento de &#243;rdenes, intermediaci&#243;n de instrumentos financieros, asesor&#237;a crediticia y asesor&#237;a de inversi&#243;n de conformidad al inciso segundo del art&#237;culo 5 de la ley que promueve la competencia e inclusi&#243;n financiera a trav&#233;s de la innovaci&#243;n y tecnolog&#237;a en la prestaci&#243;n de servicios financieros, Ley Fintec.".</Texto>
+          <Metadatos>
+            <NombreParte presente="si">46 </NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+      </EstructurasFuncionales>
+    </EstructuraFuncional>
+    <EstructuraFuncional transitorio="no transitorio" tipoParte="T&#237;tulo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393568">
+      <Texto>     Disposiciones transitorias
+      </Texto>
+      <Metadatos>
+        <NombreParte presente="no">&#160;</NombreParte>
+        <TituloParte presente="si">Disposiciones transitorias</TituloParte>
+        
+      </Metadatos>
+      <EstructurasFuncionales>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393569">
+          <Texto>     Art&#237;culo primero.- Esta ley entrar&#225; en vigencia treinta d&#237;as despu&#233;s de su publicaci&#243;n en el Diario Oficial, con excepci&#243;n de los t&#237;tulos II y III, de los art&#237;culos 32, 35, y del N&#176;2 del art&#237;culo 37, los cuales regir&#225;n a contar de la entrada en vigencia de la normativa respectiva que dicte la Comisi&#243;n para el Mercado Financiero conforme a lo dispuesto en tales t&#237;tulos y art&#237;culos, con excepci&#243;n del art&#237;culo 24 de la ley N&#176; 18.045, que se incorpora por el art&#237;culo 32, n&#250;mero 5 de esta ley, en lo referido a la facultad para que los intermediarios de valores puedan actuar como corredores en las Bolsas de Productos regidos por la ley N&#176; 19.220. Sin perjuicio de lo se&#241;alado en el art&#237;culo tercero transitorio, dichas normas deber&#225;n ser dictadas dentro del plazo m&#225;ximo de dieciocho meses contado desde la publicaci&#243;n de esta ley.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">primero</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393570">
+          <Texto>     Art&#237;culo segundo.- Las personas que presten los servicios regulados en el t&#237;tulo II de esta ley y que deban estar inscritos en el Registro de Prestadores de Servicios Financieros, deber&#225;n dar cumplimiento a la obligaci&#243;n de solicitar su registro y autorizaci&#243;n para operar ante la Comisi&#243;n en los t&#233;rminos en que se establezca en la norma de car&#225;cter general que para tal efecto se emita, en un plazo que no exceda de doce meses contado a partir de la entrada en vigor de la se&#241;alada norma. Dichas personas podr&#225;n continuar realizando tales actividades hasta que la Comisi&#243;n resuelva su solicitud en la forma y plazos previstos en el art&#237;culo 7.
+     Las entidades a que se refiere el inciso anterior que no soliciten su registro y autorizaci&#243;n para operar en el plazo de doce meses previsto en dicho inciso o no la obtengan una vez solicitada, deber&#225;n abstenerse de continuar prestando sus servicios para la celebraci&#243;n de nuevas operaciones y deber&#225;n realizar &#250;nicamente los actos tendientes a la conclusi&#243;n de las operaciones existentes reguladas en esta ley. Deber&#225;n notificar a sus clientes dicha circunstancia y la forma en que se concluir&#225;n las operaciones.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">segundo</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393571">
+          <Texto>     Art&#237;culo tercero.- La Comisi&#243;n para el Mercado Financiero deber&#225; dictar la normativa necesaria para la implementaci&#243;n del Sistema de Finanzas Abiertas conforme a lo dispuesto en el t&#237;tulo III de esta ley dentro del plazo m&#225;ximo de dieciocho meses contado desde su publicaci&#243;n.
+     Corresponder&#225; a la Comisi&#243;n definir, por norma de car&#225;cter general, el calendario de implementaci&#243;n gradual del Sistema de Finanzas Abiertas que regir&#225; para las Instituciones Proveedoras de Informaci&#243;n, Instituciones Proveedoras de Cuentas; Proveedores de Servicios basados en Informaci&#243;n y Proveedores de Servicios de Iniciaci&#243;n de Pagos.
+     Al efecto, la Comisi&#243;n podr&#225; establecer fases sucesivas de implementaci&#243;n o plazos diferenciados en consideraci&#243;n al tipo de instituci&#243;n participante, tipo de productos y servicios financieros ofrecidos a clientes, segmentos de clientes y tipos de datos o informaci&#243;n cubiertos por el Sistema de Finanzas Abiertas, conforme a lo se&#241;alado en los art&#237;culos 17, 18 y 20, a fin de lograr un adecuado funcionamiento del Sistema de Finanzas Abiertas.
+     Con todo, la Comisi&#243;n deber&#225; velar para que el Sistema de Finanzas Abiertas se encuentre plenamente implementado por los bancos y emisores de tarjetas de pago en cuanto Instituciones Proveedoras de Informaci&#243;n e Instituciones Proveedores de Cuentas, as&#237; como por los Proveedores de Servicios de iniciaci&#243;n de Pagos, en un plazo que no exceda de dieciocho meses contado a partir de la entrada en vigor de las disposiciones que dicte la Comisi&#243;n, y dentro del plazo m&#225;ximo de treinta y seis meses contado desde la entrada en vigencia de dicha normativa respecto de las restantes entidades que la Comisi&#243;n califique como Instituciones Proveedoras de Informaci&#243;n.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">tercero</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393572">
+          <Texto>     Art&#237;culo cuarto.- Las entidades que a la fecha de entrada en vigencia de esta ley y con consentimiento del cliente se encuentren prestando los servicios de iniciaci&#243;n de pagos regulados en el T&#237;tulo III de la presente ley, haciendo uso de sus credenciales, medios de autentificaci&#243;n o a trav&#233;s de otros mecanismos autorizados por los clientes, deber&#225;n dar cumplimiento a la obligaci&#243;n de solicitar su registro ante la Comisi&#243;n en los t&#233;rminos en que se establezca en las normas de car&#225;cter general que para tal efecto se emitan, en un plazo que no exceda de doce meses contado a partir de la entrada en vigor de estas disposiciones. Dichas personas podr&#225;n continuar realizando tales actividades hasta que la Comisi&#243;n resuelva su solicitud en la forma y plazos previstos en el t&#237;tulo III de la presente ley.
+     Las entidades referidas en el inciso anterior que no soliciten su registro en el plazo antes mencionado o que no la obtengan una vez solicitada, deber&#225;n abstenerse de continuar prestando sus servicios para la celebraci&#243;n de nuevas operaciones y deber&#225;n realizar &#250;nicamente los actos tendientes a la conclusi&#243;n de las operaciones existentes reguladas en esta ley, notificando a sus clientes dicha circunstancia y la forma en que se concluir&#225;n las operaciones.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">cuarto</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393573">
+          <Texto>     Art&#237;culo quinto.- Durante los primeros cinco a&#241;os contados desde la entrada en vigencia de la presente ley, el Ministerio de Hacienda deber&#225; elaborar un informe anual sobre los efectos de la aplicaci&#243;n de la misma en los mercados respectivos, y su impacto en &#225;mbitos de competencia, innovaci&#243;n e inclusi&#243;n financiera, incluyendo (i) estad&#237;sticas respecto a las entidades que se hayan inscrito en el Registro de Prestadores de Servicios Financieros a que se hace referencia en el t&#237;tulo II de esta ley, y (ii) descripci&#243;n del proceso de implementaci&#243;n del Sistema de Finanzas Abiertas, incluyendo estad&#237;sticas de entidades inscritas en los registros respectivos, as&#237; como an&#225;lisis cuantitativo de vol&#250;menes de consultas de informaci&#243;n y &#243;rdenes de pago instruidas a trav&#233;s de dicho Sistema, entre otros indicadores relevantes. El informe referido al a&#241;o cronol&#243;gico anterior deber&#225; ser enviado antes del 31 de marzo del a&#241;o siguiente a las Comisiones de Hacienda del Senado y de la C&#225;mara de Diputados.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">quinto</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393574">
+          <Texto>     Art&#237;culo sexto.- Los hechos constitutivos de delito perpetrados con anterioridad a la entrada en vigencia de la presente ley, as&#237; como las penas y las dem&#225;s consecuencias que correspondiere imponer por ellos, ser&#225;n determinados conforme a la ley vigente al momento de su perpetraci&#243;n.
+     Si la presente ley entrare en vigor durante la perpetraci&#243;n del hecho se estar&#225; a lo dispuesto en ella, siempre que en la fase de perpetraci&#243;n posterior se realizare &#237;ntegramente la nueva descripci&#243;n legal del hecho.
+     Si la aplicaci&#243;n de la presente ley resultare m&#225;s favorable al imputado o acusado por un hecho perpetrado con anterioridad a su entrada en vigor, se estar&#225; a lo dispuesto en ella.
+     Para determinar si la aplicaci&#243;n de la presente ley resulta m&#225;s favorable se deber&#225; considerar todas las normas en ella previstas que fueren pertinentes al juzgamiento del hecho.
+     Para efectos de lo dispuesto en los incisos primero y segundo precedentes, el delito se entiende perpetrado en el momento o durante el lapso en el cual se ejecuta la acci&#243;n punible o se incurre en la omisi&#243;n punible.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">sexto</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393575">
+          <Texto>     Art&#237;culo s&#233;ptimo.- El mayor gasto fiscal que represente la aplicaci&#243;n de esta ley, durante su primer a&#241;o presupuestario de vigencia, se financiar&#225; con los recursos que se contemplen en el presupuesto de la Comisi&#243;n para el Mercado Financiero y, en lo que no fuere posible, con cargo a aquellos que se consulten en la Partida Presupuestaria Tesoro P&#250;blico del a&#241;o presupuestario correspondiente.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">s&#233;ptimo</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393576">
+          <Texto>     Art&#237;culo octavo.- Increm&#233;ntase en 17 cupos la dotaci&#243;n m&#225;xima de personal de la Partida 08, Cap&#237;tulo 31, Programa 01, Comisi&#243;n para el Mercado Financiero, de la Ley de Presupuestos del Sector P&#250;blico.
+      </Texto>
+          <Metadatos>
+            <NombreParte presente="si">octavo</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+        <EstructuraFuncional transitorio="no transitorio" tipoParte="Art&#237;culo" fechaVersion="2023-01-04" derogado="no derogado" idParte="10393577">
+          <Texto>     Art&#237;culo noveno.- De acuerdo a lo se&#241;alado en el inciso final del art&#237;culo 19 y en el inciso final del art&#237;culo 20, se entender&#225; por infracciones grav&#237;simas a las obligaciones legales en materia de protecci&#243;n de datos personales y s&#243;lo mientras la ley N&#176; 19.628 no defina un cat&#225;logo para conductas de la misma gravedad, las siguientes conductas:
+      
+     a) Efectuar tratamiento de datos personales en forma fraudulenta.
+     b) Destinar maliciosamente los datos personales a una finalidad distinta de la consentida por el titular o prevista en la ley que autoriza su tratamiento.
+     c) Comunicar o ceder, a sabiendas, informaci&#243;n no veraz, incompleta, inexacta o desactualizada sobre el titular de datos.
+     d) Vulnerar el deber de secreto o confidencialidad sobre los datos personales sensibles y datos personales relativos a la comisi&#243;n y sanci&#243;n de infracciones penales, civiles, administrativas y disciplinarias.
+     e) Tratar, comunicar o ceder, a sabiendas, datos personales sensibles o datos personales de ni&#241;os, ni&#241;as y adolescentes, en contravenci&#243;n a las normas de esta ley.
+     f) Omitir en forma deliberada la comunicaci&#243;n de las vulneraciones a las medidas de seguridad que puedan afectar la confidencialidad, disponibilidad o integridad de los datos personales.
+     g) Efectuar tratamiento masivo de datos personales contenidos en registros electr&#243;nicos de infracciones penales, civiles, administrativas y disciplinarias que llevan los organismos p&#250;blicos, sin contar con autorizaci&#243;n legal para ello.
+     h) Realizar a sabiendas operaciones de transferencia internacional de datos en contravenci&#243;n a las normas de protecci&#243;n de datos personales.".</Texto>
+          <Metadatos>
+            <NombreParte presente="si">noveno</NombreParte>
+            <TituloParte presente="no">&#160;</TituloParte>
+            
+          </Metadatos>
+        </EstructuraFuncional>
+      </EstructurasFuncionales>
+    </EstructuraFuncional>
+  </EstructurasFuncionales>
+  <Promulgacion fechaVersion="2023-01-04" derogado="no derogado">
+    <Texto>     Habi&#233;ndose cumplido con lo establecido en el N&#186; 1 del art&#237;culo 93 de la Constituci&#243;n Pol&#237;tica de la Rep&#250;blica y por cuanto he tenido a bien aprobarlo y sancionarlo; por tanto, prom&#250;lguese y ll&#233;vese a efecto como Ley de la Rep&#250;blica.
+      
+     Santiago, 22 de diciembre de 2022.- GABRIEL BORIC FONT, Presidente de la Rep&#250;blica.- Mario Marcel Cullell, Ministro de Hacienda.
+     Lo que transcribo a usted para su conocimiento.- Saluda Atte. a usted, Claudia Sanhueza Riveros, Subsecretaria de Hacienda.</Texto>
+  </Promulgacion>
+  <Anexos>
+    <Anexo fechaVersion="2023-01-04" derogado="no derogado" idParte="10393579" transitorio="no transitorio">
+      <Metadatos>
+        <Titulo>Proyecto de ley que promueve la competencia e inclusi&#243;n financiera a trav&#233;s de la innovaci&#243;n y tecnolog&#237;a en la prestaci&#243;n de servicios financieros, Ley Fintec, correspondiente al bolet&#237;n N&#176; 14.570-05</Titulo>
+        
+      </Metadatos>
+      <Texto>      
+     Tribunal Constitucional
+ 
+     Proyecto de ley que promueve la competencia e inclusi&#243;n financiera a trav&#233;s de la innovaci&#243;n y tecnolog&#237;a en la prestaci&#243;n de servicios financieros, Ley Fintec, correspondiente al bolet&#237;n N&#176; 14.570-05
+      
+     La Secretaria del Tribunal Constitucional, quien suscribe, certifica que la Honorable C&#225;mara de Diputados y Diputadas envi&#243; el proyecto de ley enunciado en el rubro, aprobado por el Congreso Nacional, a fin de que este Tribunal ejerciera el control de constitucionalidad respecto del inciso cuarto del art&#237;culo 20; el n&#250;mero 1 del art&#237;culo 30; y los n&#250;meros 1 y 2 del art&#237;culo 31 del proyecto; y por sentencia de 6 de diciembre de 2022, en los autos Rol N&#176; 13.753-22-CPR.
+      
+     Se declara:
+      
+     Que no se emite pronunciamiento, en examen preventivo de constitucionalidad, respecto del inciso cuarto del art&#237;culo 20, del n&#250;mero 1 del art&#237;culo 30 y de los n&#250;meros 1 y 2 del art&#237;culo 31 del proyecto de ley que promueve la competencia e inclusi&#243;n financiera a trav&#233;s de la innovaci&#243;n y tecnolog&#237;a en la prestaci&#243;n de servicios financieros, Ley Fintec, correspondiente al bolet&#237;n N&#176; 14.570-05, por no regular materias reservadas a la Ley Org&#225;nica Constitucional.
+      
+     Santiago, 9 de diciembre de 2022.- Mar&#237;a Ang&#233;lica Barriga Meza, Secretaria.
+ </Texto>
+    </Anexo>
+  </Anexos>
+</Norma>

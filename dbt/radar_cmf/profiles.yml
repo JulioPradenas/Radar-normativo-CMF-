@@ -1,0 +1,10 @@
+radar_cmf:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: keen-bazaar-495322-k5
+      dataset: radar_cmf
+      location: US
+      threads: 4

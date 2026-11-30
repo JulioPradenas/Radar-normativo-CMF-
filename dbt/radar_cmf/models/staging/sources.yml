@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: radar_cmf_raw
+    database: keen-bazaar-495322-k5
+    schema: radar_cmf_raw
+    tables:
+      - name: raw_normas
+      - name: raw_relaciones
+      - name: raw_chunks

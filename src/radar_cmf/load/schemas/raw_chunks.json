@@ -1,0 +1,32 @@
+[
+  {
+    "name": "chunk_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "norma_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "section_label",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "ordinal",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "page_start",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "text",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  }
+]

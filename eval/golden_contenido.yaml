@@ -1,0 +1,142 @@
+- id: ley_art1
+  route: contenido
+  question: ¿En qué principios se basa la ley Fintec?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 1
+  reference_answer: Inclusión e innovación financiera, promoción de la competencia,
+    protección al cliente financiero, resguardo de datos, integridad y estabilidad
+    financiera y prevención del lavado de activos y financiamiento del terrorismo.
+- id: ley_art2
+  route: contenido
+  question: ¿Qué servicios financieros regula el título de comercialización de la
+    ley Fintec?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 2
+  reference_answer: Plataformas de financiamiento colectivo, sistemas alternativos
+    de transacción, asesoría crediticia y de inversión, custodia de instrumentos financieros
+    y enrutamiento de órdenes e intermediación de instrumentos financieros.
+- id: ley_art3
+  route: contenido
+  question: ¿Cómo define la ley Fintec la intermediación de instrumentos financieros?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 3
+  reference_answer: Servicio en que se realizan actividades de compra o venta de instrumentos
+    financieros para terceros.
+- id: ley_art9
+  route: contenido
+  question: ¿Qué estándares deben cumplir quienes prestan asesoría de inversión y
+    asesoría crediticia?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 9
+  reference_answer: Estándares de objetividad, coherencia y consistencia entre los
+    elementos de la recomendación y las necesidades manifestadas por los clientes.
+- id: ley_art12
+  route: contenido
+  question: ¿Qué deben implementar los inscritos en el Registro en materia de gobierno
+    corporativo y gestión de riesgos?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 12
+  reference_answer: Políticas, procedimientos y controles que compatibilicen su viabilidad
+    económico-financiera con respuestas estratégicas idóneas a los riesgos de sus
+    líneas de negocios.
+- id: ley_art19
+  route: contenido
+  question: ¿En qué plazo debe pronunciarse la Comisión sobre las solicitudes de inscripción
+    de proveedores de servicios basados en información?
+  expected_norma_ids:
+  - ley_21521
+  expected_sections:
+  - norma_id: ley_21521
+    section_label: Artículo 19
+  reference_answer: En el plazo de seis meses.
+- id: ncg574_solicitud
+  route: contenido
+  question: ¿Qué antecedentes debe remitir una cooperativa para solicitar a la CMF
+    la devolución de cuotas de participación?
+  expected_norma_ids:
+  - ncg_574_2026
+  expected_sections:
+  - norma_id: ncg_574_2026
+    section_label: Sección IV
+  reference_answer: Evidencia del cumplimiento de las condiciones, descripción de
+    los activos que usará para obtener liquidez, el importe global en UF y la cantidad
+    de cuotas comprometidas.
+- id: ncg573_revisiones
+  route: contenido
+  question: ¿Qué puede requerir la CMF a las aseguradoras que externalizan actividades
+    significativas?
+  expected_norma_ids:
+  - ncg_573_2026
+  expected_sections:
+  - norma_id: ncg_573_2026
+    section_label: Sección V
+  reference_answer: Mecanismos de gestión de contingencias y evaluación de riesgos,
+    y un plan permanentemente actualizado.
+- id: ncg573_gestion
+  route: contenido
+  question: ¿Con qué numeral de la NCG 325 debe concordar la gestión de riesgo operacional
+    en la externalización de servicios?
+  expected_norma_ids:
+  - ncg_573_2026
+  expected_sections:
+  - norma_id: ncg_573_2026
+    section_label: Sección III
+  reference_answer: Con el numeral 2.5 del capítulo III de la NCG 325 y lo señalado
+    por la NCG 454.
+- id: ncg562_transitorio
+  route: contenido
+  question: ¿Antes de qué fecha deben los intermediarios comunicar la metodología
+    para el patrimonio por riesgo de tasas de interés?
+  expected_norma_ids:
+  - ncg_562_2026
+  expected_sections:
+  - norma_id: ncg_562_2026
+    section_label: Sección IV
+  reference_answer: Antes del 1 de febrero de 2027.
+- id: ncg569_seguridad
+  route: contenido
+  question: ¿Qué perfil de seguridad se exige para la comunicación de las APIs del
+    sistema de finanzas abiertas?
+  expected_norma_ids:
+  - ncg_569_2026
+  expected_sections:
+  - norma_id: ncg_569_2026
+    section_label: Sección VI
+  reference_answer: El perfil de seguridad FAPI 2.0 de la OpenID Foundation, con el
+    modelo de atacante, sobre OAuth 2.0.
+- id: ncg576_vigencia
+  route: contenido
+  question: ¿Desde cuándo son exigibles los requerimientos de notificación al deudor
+    de los numerales 7.1 y 7.4 de la NCG 540?
+  expected_norma_ids:
+  - ncg_576_2026
+  expected_sections:
+  - norma_id: ncg_576_2026
+    section_label: Sección IV
+  reference_answer: A partir de un mes posterior a la publicación de la norma.
+- id: ncg567_eval
+  route: contenido
+  question: ¿Cómo deben informarse las operaciones de leasing comercial y factoraje
+    en las evaluaciones individuales?
+  expected_norma_ids:
+  - ncg_567_2026
+  expected_sections:
+  - norma_id: ncg_567_2026
+    section_label: Sección II
+  reference_answer: Separadamente, quedando 'Créditos comerciales' para las demás
+    colocaciones comerciales.

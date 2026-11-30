@@ -1,0 +1,12 @@
+name: radar_cmf
+version: "0.1.0"
+profile: radar_cmf
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  radar_cmf:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

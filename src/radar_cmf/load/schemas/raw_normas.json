@@ -1,0 +1,52 @@
+[
+  {
+    "name": "norma_id",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "tipo",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "numero",
+    "type": "INT64",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "fecha",
+    "type": "DATE",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "titulo",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "pdf_url",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "vigente_fuente",
+    "type": "BOOL",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "needs_ocr",
+    "type": "BOOL",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "content_in_scope",
+    "type": "BOOL",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "snapshot_date",
+    "type": "DATE",
+    "mode": "NULLABLE"
+  }
+]
