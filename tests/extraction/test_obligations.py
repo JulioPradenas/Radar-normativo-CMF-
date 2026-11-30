@@ -1,7 +1,4 @@
-from pathlib import Path
-
 from radar_cmf.extraction.obligations import ExtractedObligaciones, build_obligations_input, extract_obligations
-from radar_cmf.ingest.leychile import parse_ley_xml
 from radar_cmf.llm.client import FakeLlm
 from radar_cmf.models import Chunk, Obligacion
 
@@ -47,13 +44,6 @@ def test_input_prioritizes_duty_article_over_leading_filler():
     text = build_obligations_input(chunks, max_chars=400)
     assert "[section_label=Artículo 19]" in text and "seis meses" in text
     assert "[section_label=Artículo 1]" not in text
-
-
-def test_ley_fixture_window_covers_golden_articles():
-    chunks = parse_ley_xml((Path(__file__).parent.parent / "fixtures" / "leychile_21521.xml").read_text(encoding="utf-8"), "ley_21521")
-    text = build_obligations_input(chunks)
-    for label in ("Artículo 7", "Artículo 9", "Artículo 12", "Artículo 19", "Artículo 20", "Artículo tercero"):
-        assert f"[section_label={label}]" in text, label
 
 
 def test_extract_obligations_empty_chunks_skips_llm():

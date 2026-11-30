@@ -11,7 +11,7 @@
 
 | Precisión | Recall | F1 [IC 95 %] | Golden | Predichas |
 |---|---|---|---|---|
-| 0,33 | 1,00 | 0,50 [0,18–1,00] | 6 | 35 |
+| 0,33 | 0,33 | 0,33 [0,00–0,73] | 6 | 11 |
 
 ## Retrieval
 
@@ -45,4 +45,3 @@ Juez LLM con definiciones de RAGAS (una llamada por pregunta, sin la librería);
 - Las preguntas de contenido las redactó el asistente a partir del texto indexado, lo que favorece al retrieval léxico.
 - Los IC son anchos por el tamaño de muestra; los modelos juez y generador son el mismo (Gemini), lo que sesga el juicio al alza.
 - Corpus: NCG 2026 con texto y Ley 21.521; normas escaneadas sin OCR quedan fuera.
-- Obligaciones: una llamada por norma; artículos > 8.000 caracteres se omiten (p. ej. art. 32).
