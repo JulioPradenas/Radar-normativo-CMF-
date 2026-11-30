@@ -5,10 +5,12 @@ from fastapi import FastAPI, Query
 from pydantic import BaseModel, Field, field_validator
 
 from radar_cmf.agent.citations import DISCLAIMER, Answer
+from radar_cmf.alerts.digest import AlertDigest, format_alert_markdown
 from radar_cmf.models import NormaRecord
 
 AskFn = Callable[[str], Answer]
 NovedadesFn = Callable[..., tuple[date, list[NormaRecord]]]
+AlertasFn = Callable[[], AlertDigest]
 
 
 class PreguntaIn(BaseModel):
@@ -48,7 +50,33 @@ class NovedadesOut(BaseModel):
     items: list[NovedadOut]
 
 
-def create_app(ask: AskFn, list_novedades: NovedadesFn) -> FastAPI:
+class AlertaItemOut(BaseModel):
+    norma_id: str
+    numero: int
+    fecha: date
+    titulo: str
+
+
+class RelacionNuevaOut(BaseModel):
+    source_id: str
+    target_id: str
+    relation_type: str
+
+
+class AlertasOut(BaseModel):
+    from_date: date
+    to_date: date
+    nuevas: list[AlertaItemOut]
+    dejaron_de_vigir: list[AlertaItemOut]
+    relaciones_nuevas: list[RelacionNuevaOut]
+    markdown: str
+
+
+def _alerta_item(record: NormaRecord) -> AlertaItemOut:
+    return AlertaItemOut(norma_id=record.norma_id, numero=record.numero, fecha=record.fecha, titulo=record.titulo)
+
+
+def create_app(ask: AskFn, list_novedades: NovedadesFn, alertas: AlertasFn | None = None) -> FastAPI:
     app = FastAPI(title="Radar normativo CMF", version="0.1.0")
 
     @app.get("/salud")
@@ -76,6 +104,29 @@ def create_app(ask: AskFn, list_novedades: NovedadesFn) -> FastAPI:
                 )
                 for record in records
             ],
+        )
+
+    @app.get("/alertas", response_model=AlertasOut)
+    def get_alertas() -> AlertasOut:
+        if alertas is None:
+            empty = AlertDigest(from_date=date.min, to_date=date.min, nuevas=[], dejaron_de_vigir=[], relaciones_nuevas=[])
+            digest = empty
+        else:
+            digest = alertas()
+        return AlertasOut(
+            from_date=digest.from_date,
+            to_date=digest.to_date,
+            nuevas=[_alerta_item(record) for record in digest.nuevas],
+            dejaron_de_vigir=[_alerta_item(record) for record in digest.dejaron_de_vigir],
+            relaciones_nuevas=[
+                RelacionNuevaOut(
+                    source_id=relation.source_id,
+                    target_id=relation.target_id,
+                    relation_type=relation.relation_type.value,
+                )
+                for relation in digest.relaciones_nuevas
+            ],
+            markdown=format_alert_markdown(digest) if alertas is not None else "",
         )
 
     return app

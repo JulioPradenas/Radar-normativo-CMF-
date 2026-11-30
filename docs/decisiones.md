@@ -84,9 +84,13 @@ Clasificación parcial (dos normas revisadas a fondo, que concentran 66 de las 7
 
 Limitaciones a declarar en el README: n = 26, `gemini-3.5-flash` (los modelos `gemini-2.5-flash` ya no están disponibles para cuentas nuevas y `gemini-3.8-flash` y `3.7-flash` devolvían 503 saturado; `3.5-flash` colgaba más de 3 minutos por llamada, `3.5-flash-lite` responde en ~2 s) y la verdad de la tabla CMF no es un estándar de oro. Mejora posible si hubiera presupuesto: leer el PDF completo en normas largas.
 
+## Alertas semanales (30-nov-2026)
+
+Ruling: digest por diff de los dos últimos HTML en `data/snapshots` (normas nuevas, vigente→no vigente, relaciones modifica/deroga nuevas). Un solo snapshot usa lookback de 7 días por `fecha` de la norma. Salida: `reports/alerta_*.md` y `GET /alertas`. Job Dagster `weekly_alerts` lunes 08:00 America/Santiago, excluido de `daily_ingest`. Sin email. Costo si incorrecto: el primer ingest no detecta cambios de vigencia, solo normas recientes.
+
 ## API FastAPI (30-nov-2026)
 
-Ruling: FastAPI local (`radar servir`), sin Cloud Run. `/preguntar` reutiliza el mismo agente que el CLI; `/novedades` lee el snapshot en `data/`, no BigQuery. Costo si incorrecto: hay que tener el corpus local para demo; no hay URL pública.
+Ruling: FastAPI local (`radar servir`), sin Cloud Run. `/preguntar` reutiliza el mismo agente que el CLI; `/novedades` lee el snapshot en `data/`, no BigQuery; `/alertas` compara snapshots locales. Costo si incorrecto: hay que tener el corpus local para demo; no hay URL pública.
 
 ## Obligaciones y plazos (30-nov-2026)
 

@@ -120,3 +120,15 @@ def test_eval_relaciones_writes_report_and_caches_predictions(tmp_path, monkeypa
     assert (reports / "relaciones_discrepancias.csv").exists()
     runner.invoke(cli.app, ["eval", "relaciones", "--desde", "2026", "--data-dir", str(tmp_path), "--reports-dir", str(reports)])
     assert len(llm.prompts) == 1
+
+
+def test_alertas_writes_markdown_from_single_snapshot(tmp_path):
+    snapshots = tmp_path / "snapshots"
+    snapshots.mkdir()
+    (snapshots / "ncg_listing_2026-11-28.html").write_text(FIXTURE.read_text(encoding="utf-8"), encoding="utf-8")
+    reports = tmp_path / "reports"
+    result = runner.invoke(cli.app, ["alertas", "--data-dir", str(tmp_path), "--reports-dir", str(reports)])
+    assert result.exit_code == 0, result.output
+    text = (reports / "alerta_2026-11-28.md").read_text(encoding="utf-8")
+    assert "## Normas nuevas" in text
+    assert "dejaron de vigir" in result.output

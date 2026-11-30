@@ -167,7 +167,7 @@ def servir(
     port: Annotated[int, typer.Option(help="Puerto")] = 8000,
     data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
 ) -> None:
-    """API local: POST /preguntar, GET /novedades, GET /salud."""
+    """API local: POST /preguntar, GET /novedades, GET /alertas, GET /salud."""
     import uvicorn
     from fastapi import HTTPException
 
@@ -186,7 +186,35 @@ def servir(
             raise HTTPException(status_code=404, detail="No hay snapshot local. Corre `radar ingest`.") from error
         return novedades_from_records(records, snapshot_date, desde, limit)
 
-    uvicorn.run(create_app(ask, list_novedades), host=host, port=port)
+    def alertas_fn():
+        from radar_cmf.alerts.digest import diff_snapshots, load_alert_inputs
+
+        try:
+            from_date, previous, to_date, current = load_alert_inputs(data_dir)
+        except FileNotFoundError as error:
+            raise HTTPException(status_code=404, detail="No hay snapshot local. Corre `radar ingest`.") from error
+        return diff_snapshots(previous, current, from_date, to_date)
+
+    uvicorn.run(create_app(ask, list_novedades, alertas=alertas_fn), host=host, port=port)
+
+
+@app.command()
+def alertas(
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
+    reports_dir: Annotated[Path, typer.Option(help="Carpeta de reportes")] = Path("reports"),
+) -> None:
+    """Compara los dos últimos snapshots (o 7 días si hay uno solo) y escribe reports/alerta_*.md."""
+    from radar_cmf.alerts.digest import diff_snapshots, format_alert_markdown, load_alert_inputs
+
+    from_date, previous, to_date, current = load_alert_inputs(data_dir)
+    digest = diff_snapshots(previous, current, from_date, to_date)
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    path = reports_dir / f"alerta_{to_date.isoformat()}.md"
+    path.write_text(format_alert_markdown(digest), encoding="utf-8")
+    typer.echo(
+        f"{path}: {len(digest.nuevas)} nuevas, {len(digest.dejaron_de_vigir)} dejaron de vigir, "
+        f"{len(digest.relaciones_nuevas)} relaciones nuevas"
+    )
 
 
 @eval_app.command("relaciones")

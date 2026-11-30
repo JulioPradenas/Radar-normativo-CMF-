@@ -21,7 +21,7 @@ flowchart LR
     J --> K[Respuesta con citas validadas]
 ```
 
-Orquestación con Dagster (`orchestration/definitions.py`): `cmf_listing_snapshot → pdf_files → chunks → bronze_tables → dbt → embeddings → bm25_index`, programada a diario 07:00 (America/Santiago).
+Orquestación con Dagster (`orchestration/definitions.py`): ingest diario 07:00 (`cmf_listing_snapshot → … → bm25_index`) y alertas semanales los lunes 08:00 (America/Santiago).
 
 ## Cómo correrlo
 
@@ -33,7 +33,8 @@ uv run radar load               # bronze a BigQuery
 dbt build --project-dir dbt/radar_cmf --profiles-dir dbt/radar_cmf
 uv run radar embed              # embeddings (caché reanudable)
 uv run radar preguntar "¿Qué normas modificó la NCG 571?"
-uv run radar servir                 # POST /preguntar y GET /novedades en :8000
+uv run radar servir                 # POST /preguntar, GET /novedades, GET /alertas en :8000
+uv run radar alertas                # diff de snapshots → reports/alerta_YYYY-MM-DD.md
 uv run radar extract obligaciones   # caché; gasta cuota Gemini
 uv run radar eval obligaciones && uv run radar eval relaciones && uv run radar eval all
 ```
@@ -67,7 +68,7 @@ Lectura honesta: el recall perfecto desde k=3 refleja un golden set chico y escr
 
 ## Fuera de alcance
 
-Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking, evaluación con experto legal, alertas y panel de cadencia. La API corre en local (`radar servir`), no en Cloud Run.
+Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking, evaluación con experto legal y panel de cadencia. La API corre en local (`radar servir`), no en Cloud Run. Las alertas son Markdown local, sin email.
 
 ## Aviso legal
 

@@ -59,3 +59,14 @@ def _ancestors(graph, key):
 def test_schedule_timezone():
     schedule = defs.get_schedule_def("daily_ingest_schedule")
     assert schedule.execution_timezone == "America/Santiago" and schedule.cron_schedule == "0 7 * * *"
+
+
+def test_weekly_alerts_excluded_from_daily_ingest():
+    assert defs.get_job_def("weekly_alerts") is not None
+    weekly = AssetKey("weekly_alert_digest")
+    daily_keys = defs.get_repository_def().get_job("daily_ingest").asset_layer.executable_asset_keys
+    weekly_keys = defs.get_repository_def().get_job("weekly_alerts").asset_layer.executable_asset_keys
+    assert weekly not in daily_keys
+    assert weekly in weekly_keys
+    schedule = defs.get_schedule_def("weekly_alerts_schedule")
+    assert schedule.execution_timezone == "America/Santiago" and schedule.cron_schedule == "0 8 * * 1"
