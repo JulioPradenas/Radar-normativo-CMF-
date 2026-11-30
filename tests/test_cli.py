@@ -144,3 +144,30 @@ def test_cadencia_writes_markdown_from_snapshot(tmp_path):
     text = (reports / "cadencia.md").read_text(encoding="utf-8")
     assert "| 2026 | 26 |" in text and "abril 2022" in text
     assert "583 NCG" in result.output
+
+
+def test_consolidado_writes_ley_article(tmp_path):
+    leyes = tmp_path / "leyes"
+    leyes.mkdir()
+    (leyes / "ley_21521.xml").write_text(
+        (Path(__file__).parent / "fixtures" / "leychile_21521.xml").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    reports = tmp_path / "reports"
+    result = runner.invoke(
+        cli.app,
+        [
+            "consolidado",
+            "--norma-id",
+            "ley_21521",
+            "--articulo",
+            "Artículo 19",
+            "--data-dir",
+            str(tmp_path),
+            "--reports-dir",
+            str(reports),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    text = (reports / "consolidado_ley_21521_Artículo_19.md").read_text(encoding="utf-8")
+    assert "Artículo 19" in text and "seis meses" in text
+    assert "1 artículo" in result.output
