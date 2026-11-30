@@ -1,7 +1,15 @@
 import shutil
 from pathlib import Path
 
-from dagster import AssetExecutionContext, AssetKey, Definitions, ScheduleDefinition, asset, define_asset_job
+from dagster import (
+    AssetExecutionContext,
+    AssetKey,
+    AssetSelection,
+    Definitions,
+    ScheduleDefinition,
+    asset,
+    define_asset_job,
+)
 from dagster_dbt import DbtCliResource, DbtProject, dbt_assets
 
 from radar_cmf import cli
@@ -57,8 +65,15 @@ def bm25_index() -> None:
     Bm25Index.build(chunks_).save(DATA_DIR / "bm25")
 
 
-daily_ingest = define_asset_job("daily_ingest", selection="*")
+@asset
+def weekly_alert_digest() -> None:
+    cli.alertas(data_dir=DATA_DIR, reports_dir=ROOT / "reports")
+
+
+daily_ingest = define_asset_job("daily_ingest", selection=AssetSelection.all() - AssetSelection.assets(weekly_alert_digest))
 daily_ingest_schedule = ScheduleDefinition(job=daily_ingest, cron_schedule="0 7 * * *", execution_timezone="America/Santiago")
+weekly_alerts = define_asset_job("weekly_alerts", selection=AssetSelection.assets(weekly_alert_digest))
+weekly_alerts_schedule = ScheduleDefinition(job=weekly_alerts, cron_schedule="0 8 * * 1", execution_timezone="America/Santiago")
 
 def _dbt_executable() -> Path:
     found = shutil.which("dbtf") or shutil.which("dbt")
@@ -66,9 +81,18 @@ def _dbt_executable() -> Path:
 
 
 defs = Definitions(
-    assets=[cmf_listing_snapshot, pdf_files, chunks, bronze_tables, radar_dbt_assets, embeddings, bm25_index],
-    jobs=[daily_ingest],
-    schedules=[daily_ingest_schedule],
+    assets=[
+        cmf_listing_snapshot,
+        pdf_files,
+        chunks,
+        bronze_tables,
+        radar_dbt_assets,
+        embeddings,
+        bm25_index,
+        weekly_alert_digest,
+    ],
+    jobs=[daily_ingest, weekly_alerts],
+    schedules=[daily_ingest_schedule, weekly_alerts_schedule],
     resources={
         "dbt": DbtCliResource(
             project_dir=dbt_project,

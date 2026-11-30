@@ -3,6 +3,7 @@ from datetime import date
 from fastapi.testclient import TestClient
 
 from radar_cmf.agent.citations import DISCLAIMER, Answer, Citation
+from radar_cmf.alerts.digest import AlertDigest
 from radar_cmf.api.app import create_app
 from radar_cmf.models import NormaRecord
 
@@ -65,3 +66,24 @@ def test_novedades_filters_year_and_limits():
 def test_salud():
     client = TestClient(create_app(ask=lambda q: Answer(text=q, citations=[]), list_novedades=lambda **k: (date.today(), [])))
     assert client.get("/salud").json() == {"ok": True}
+
+
+def test_alertas_returns_digest():
+    digest = AlertDigest(
+        from_date=date(2026, 11, 1),
+        to_date=date(2026, 11, 8),
+        nuevas=[record("ncg_3_2026", 3, date(2026, 3, 1))],
+        dejaron_de_vigir=[],
+        relaciones_nuevas=[],
+    )
+    client = TestClient(
+        create_app(
+            ask=lambda q: Answer(text=q, citations=[]),
+            list_novedades=lambda **k: (date.today(), []),
+            alertas=lambda: digest,
+        )
+    )
+    body = client.get("/alertas").json()
+    assert body["from_date"] == "2026-11-01"
+    assert [item["norma_id"] for item in body["nuevas"]] == ["ncg_3_2026"]
+    assert "## Normas nuevas" in body["markdown"]
