@@ -1,3 +1,4 @@
+import shutil
 from pathlib import Path
 
 from dagster import AssetExecutionContext, AssetKey, Definitions, ScheduleDefinition, asset, define_asset_job
@@ -54,9 +55,20 @@ def bm25_index() -> None:
 daily_ingest = define_asset_job("daily_ingest", selection="*bm25_index")
 daily_ingest_schedule = ScheduleDefinition(job=daily_ingest, cron_schedule="0 7 * * *", execution_timezone="America/Santiago")
 
+def _dbt_executable() -> Path:
+    found = shutil.which("dbtf") or shutil.which("dbt")
+    return Path(found) if found else ROOT / "orchestration" / "dbt_placeholder.sh"
+
+
 defs = Definitions(
     assets=[cmf_listing_snapshot, pdf_files, chunks, bronze_tables, radar_dbt_assets, embeddings, bm25_index],
     jobs=[daily_ingest],
     schedules=[daily_ingest_schedule],
-    resources={"dbt": DbtCliResource(project_dir=dbt_project, profiles_dir=str(ROOT / "dbt" / "radar_cmf"))},
+    resources={
+        "dbt": DbtCliResource(
+            project_dir=dbt_project,
+            profiles_dir=str(ROOT / "dbt" / "radar_cmf"),
+            dbt_executable=_dbt_executable(),
+        )
+    },
 )

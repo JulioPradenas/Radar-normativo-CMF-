@@ -1,3 +1,5 @@
+import importlib
+import shutil
 import sys
 from pathlib import Path
 
@@ -10,6 +12,22 @@ from orchestration.definitions import defs
 
 def test_definitions_load():
     assert defs.get_job_def("daily_ingest") is not None
+
+
+def test_definitions_load_without_dbt_on_path(monkeypatch):
+    real_which = shutil.which
+
+    def no_dbt(cmd, *args, **kwargs):
+        name = Path(str(cmd)).name
+        if name in {"dbt", "dbtf"}:
+            return None
+        return real_which(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(shutil, "which", no_dbt)
+    import orchestration.definitions as mod
+
+    importlib.reload(mod)
+    assert mod.defs.get_job_def("daily_ingest") is not None
 
 
 def test_asset_order():
