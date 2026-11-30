@@ -84,6 +84,10 @@ Clasificación parcial (dos normas revisadas a fondo, que concentran 66 de las 7
 
 Limitaciones a declarar en el README: n = 26, `gemini-3.5-flash` (los modelos `gemini-2.5-flash` ya no están disponibles para cuentas nuevas y `gemini-3.8-flash` y `3.7-flash` devolvían 503 saturado; `3.5-flash` colgaba más de 3 minutos por llamada, `3.5-flash-lite` responde en ~2 s) y la verdad de la tabla CMF no es un estándar de oro. Mejora posible si hubiera presupuesto: leer el PDF completo en normas largas.
 
+## Obligaciones y plazos (30-nov-2026)
+
+Ruling: extraer obligaciones por `norma_id` desde chunks (máx. 12.000 caracteres), golden de 6 ítems de la Ley 21.521, matching `(norma_id, section_label)` y plazo literal. El agente responde la ruta `obligaciones` desde esos hechos. Una norma CMF nombrada y no vigente sigue yendo al grafo. Leyes no están en `stg_normas`; “no está indexada” solo aplica a prefijos CMF (`ncg_`, `cir_`, `ofc_`, `ofo_`). Costo si incorrecto: precisión baja si el LLM extrae más deberes que el golden; el plazo “seis meses” vs “6 meses” cuenta como error.
+
 ## Agente: respuesta de grafo sin LLM (30-nov-2026)
 
 Ruling: la ruta grafo (y cualquier pregunta que nombre una norma no vigente o ausente) arma el texto desde `GraphFact`, sin llamar al LLM. El plan pedía que el LLM solo redactara a partir de hechos; en la revisión se vio que el modelo podía decir "Vigente" y el nodo igual pegaba la cita de la tabla CMF. Costo si es incorrecto: el tono es más rígido; no se pierde información de la tabla.

@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from radar_cmf.evaluation.obligations_eval import ObligationMetrics
 from radar_cmf.evaluation.relations_eval import RelationMetrics
 
 
@@ -20,6 +21,7 @@ def write_report(
     judge: pd.DataFrame,
     router_accuracy: float,
     citation_match: float,
+    obligaciones: ObligationMetrics | None = None,
 ) -> None:
     lines = ["# Reporte de evaluación", "", "## Relaciones", ""]
     lines += ["| Relación | Precisión | Recall | F1 [IC 95 %] | Normas | Excluidas por OCR |", "|---|---|---|---|---|---|"]
@@ -27,6 +29,14 @@ def write_report(
         f"| {m.relation_type} | {fmt(m.precision)} | {fmt(m.recall)} | {fmt_ci(m.f1, *m.ci_f1)} | {m.n_docs} | {m.n_excluded_ocr} |"
         for m in relations
     ]
+    if obligaciones is not None:
+        lines += ["", "## Obligaciones", ""]
+        lines += ["| Precisión | Recall | F1 [IC 95 %] | Golden | Predichas |", "|---|---|---|---|---|"]
+        row = (
+            f"| {fmt(obligaciones.precision)} | {fmt(obligaciones.recall)} | "
+            f"{fmt_ci(obligaciones.f1, *obligaciones.ci_f1)} | {obligaciones.n_golden} | {obligaciones.n_predicted} |"
+        )
+        lines += [row]
     lines += ["", "## Retrieval", "", "Recall@k sobre preguntas de contenido, por modo y nivel.", ""]
     table = retrieval.pivot_table(index=["level", "mode"], columns="k", values="recall")
     lines += ["| Nivel | Modo | " + " | ".join(f"@{k}" for k in table.columns) + " |", "|---|---|" + "---|" * len(table.columns)]

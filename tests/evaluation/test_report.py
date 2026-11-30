@@ -13,4 +13,5 @@ def test_report_contains_sections(tmp_path):
     write_report(tmp_path / "r.md", relations, retrieval, judge, 1.0, 0.9)
     text = (tmp_path / "r.md").read_text()
     assert all(h in text for h in ("## Relaciones", "## Retrieval", "## RAGAS", "## Limitaciones"))
+    assert "## Obligaciones" not in text
     assert "0,72 [0,65–0,79]" in text

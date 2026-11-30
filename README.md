@@ -33,7 +33,8 @@ uv run radar load               # bronze a BigQuery
 dbt build --project-dir dbt/radar_cmf --profiles-dir dbt/radar_cmf
 uv run radar embed              # embeddings (caché reanudable)
 uv run radar preguntar "¿Qué normas modificó la NCG 571?"
-uv run radar eval relaciones && uv run radar eval all
+uv run radar extract obligaciones   # caché; gasta cuota Gemini
+uv run radar eval obligaciones && uv run radar eval relaciones && uv run radar eval all
 ```
 
 ## Resultados
@@ -48,6 +49,7 @@ Copiados de [`reports/eval_report.md`](reports/eval_report.md) (27 preguntas; IC
 | recall@3 sección (los tres modos) | 1,00 |
 | Accuracy del router / exact match de citas | 1,00 / 1,00 |
 | Juez LLM: faithfulness / answer_relevancy / context_precision | 1,00 / 0,97 / 0,44 |
+| Obligaciones vs golden Ley 21.521 (n=6 secciones) | pendiente de `radar extract obligaciones` (cuota Gemini) |
 
 Lectura honesta: el recall perfecto desde k=3 refleja un golden set chico y escrito mirando el texto indexado, no una garantía general. La señal útil es que el híbrido gana en k=1. El `context_precision` bajo indica que al contexto entran fragmentos poco útiles (con `top_k=6`).
 
@@ -64,7 +66,7 @@ Lectura honesta: el recall perfecto desde k=3 refleja un golden set chico y escr
 
 ## Fuera de alcance
 
-Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking, y una evaluación con experto legal.
+Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking, evaluación con experto legal, FastAPI, alertas y panel de cadencia.
 
 ## Aviso legal
 

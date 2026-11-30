@@ -9,6 +9,10 @@ models:
     columns:
       - name: chunk_id
         tests: [unique, not_null]
+  - name: stg_obligaciones
+    columns:
+      - name: obligacion_id
+        tests: [unique, not_null]
   - name: mart_grafo_normas
     columns:
       - name: edge_type

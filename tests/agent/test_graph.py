@@ -3,8 +3,9 @@ from datetime import date
 from radar_cmf.agent.citations import DISCLAIMER, NO_EVIDENCE_MESSAGE, Answer, Citation
 from radar_cmf.agent.graph import build_agent
 from radar_cmf.agent.graph_repo import InMemoryGraphRepo
+from radar_cmf.agent.obligation_repo import InMemoryObligationRepo
 from radar_cmf.llm.client import FakeLlm
-from radar_cmf.models import NormaRecord, Relation, RelationType, ScoredChunk
+from radar_cmf.models import NormaRecord, Obligacion, Relation, RelationType, ScoredChunk
 
 
 def record(norma_id: str, numero: int, vigente: bool, relations: list[Relation] | None = None) -> NormaRecord:
@@ -82,6 +83,33 @@ def test_content_route_with_invented_citation_gives_no_evidence():
     llm = FakeLlm([Answer(text="Inventado.", citations=[Citation(norma_id="ncg_1_2020", section_label="Artículo 1")])])
     result = build_agent(SpyRetriever([chunk]), llm, REPO).invoke({"question": "¿Qué debe reportar un proveedor?"})["answer"]
     assert result.text.startswith(NO_EVIDENCE_MESSAGE) and result.citations == []
+
+
+def test_deadline_question_uses_obligaciones_not_retriever():
+    llm, retriever = FakeLlm([]), SpyRetriever([])
+    repo = InMemoryObligationRepo(
+        [
+            Obligacion(
+                norma_id="ley_21521",
+                section_label="Artículo 19 (parte 2)",
+                sujeto="La Comisión",
+                deber="pronunciarse sobre las solicitudes de inscripción",
+                plazo="seis meses",
+            )
+        ]
+    )
+    result = build_agent(retriever, llm, REPO, repo).invoke(
+        {"question": "¿En qué plazo debe pronunciarse la Comisión según la Ley 21.521?"}
+    )["answer"]
+    assert "seis meses" in result.text and "Artículo 19 (parte 2)" in result.text
+    assert result.citations == [Citation(norma_id="ley_21521", section_label="Artículo 19 (parte 2)")]
+    assert retriever.calls == 0 and llm.prompts == [] and result.text.endswith(DISCLAIMER)
+
+
+def test_plazo_on_derogada_does_not_retrieve():
+    llm, retriever = FakeLlm([]), SpyRetriever([])
+    result = build_agent(retriever, llm, REPO).invoke({"question": "¿Qué plazo tiene la NCG 494?"})["answer"]
+    assert "No Vigente" in result.text and retriever.calls == 0
 
 
 def test_inmemory_repo_reads_inverse_declarations():
