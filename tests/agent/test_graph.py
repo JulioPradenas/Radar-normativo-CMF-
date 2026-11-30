@@ -91,7 +91,7 @@ def test_deadline_question_uses_obligaciones_not_retriever():
         [
             Obligacion(
                 norma_id="ley_21521",
-                section_label="Artículo 19 (parte 2)",
+                section_label="Artículo 19",
                 sujeto="La Comisión",
                 deber="pronunciarse sobre las solicitudes de inscripción",
                 plazo="seis meses",
@@ -101,8 +101,8 @@ def test_deadline_question_uses_obligaciones_not_retriever():
     result = build_agent(retriever, llm, REPO, repo).invoke(
         {"question": "¿En qué plazo debe pronunciarse la Comisión según la Ley 21.521?"}
     )["answer"]
-    assert "seis meses" in result.text and "Artículo 19 (parte 2)" in result.text
-    assert result.citations == [Citation(norma_id="ley_21521", section_label="Artículo 19 (parte 2)")]
+    assert "seis meses" in result.text and "Artículo 19" in result.text
+    assert result.citations == [Citation(norma_id="ley_21521", section_label="Artículo 19")]
     assert retriever.calls == 0 and llm.prompts == [] and result.text.endswith(DISCLAIMER)
 
 

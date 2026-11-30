@@ -7,6 +7,12 @@
 | modifica | 0,53 | 0,86 | 0,65 [0,42–0,95] | 26 | 0 |
 | deroga | 0,71 | 0,41 | 0,52 [0,18–1,00] | 26 | 0 |
 
+## Obligaciones
+
+| Precisión | Recall | F1 [IC 95 %] | Golden | Predichas |
+|---|---|---|---|---|
+| 0,33 | 0,33 | 0,33 [0,00–0,73] | 6 | 11 |
+
 ## Retrieval
 
 Recall@k sobre preguntas de contenido, por modo y nivel.

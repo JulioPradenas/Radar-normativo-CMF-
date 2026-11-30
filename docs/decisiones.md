@@ -102,7 +102,7 @@ Ruling: FastAPI local (`radar servir`), sin Cloud Run. `/preguntar` reutiliza el
 
 ## Obligaciones y plazos (30-nov-2026)
 
-Ruling: extraer obligaciones por `norma_id` desde chunks (máx. 12.000 caracteres), golden de 6 ítems de la Ley 21.521, matching `(norma_id, section_label)` y plazo literal. El agente responde la ruta `obligaciones` desde esos hechos. Una norma CMF nombrada y no vigente sigue yendo al grafo. Leyes no están en `stg_normas`; “no está indexada” solo aplica a prefijos CMF (`ncg_`, `cir_`, `ofc_`, `ofo_`). Costo si incorrecto: precisión baja si el LLM extrae más deberes que el golden; el plazo “seis meses” vs “6 meses” cuenta como error.
+Ruling: extraer obligaciones por `norma_id` (máx. 12.000 caracteres) desde artículos consolidados con deber/plazo, en orden del documento; omite artículos > 8.000 caracteres. Golden de 6 ítems de la Ley 21.521; matching `(norma_id, artículo sin "parte n")`. El plazo golden puede ser subcadena del extraído («dieciocho meses» ⊂ «plazo máximo de dieciocho meses…»); «seis meses» ≠ «6 meses». `radar extract obligaciones --norma-id ley_21521` es una sola llamada Gemini. El agente responde la ruta `obligaciones` desde esos hechos. Una norma CMF nombrada y no vigente sigue yendo al grafo. Leyes no están en `stg_normas`; “no está indexada” solo aplica a prefijos CMF (`ncg_`, `cir_`, `ofc_`, `ofo_`). Costo si incorrecto: el LLM puede extraer más deberes que el golden; “seis meses” vs “6 meses” cuenta como error.
 
 ## Agente: respuesta de grafo sin LLM (30-nov-2026)
 

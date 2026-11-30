@@ -5,6 +5,7 @@ import yaml
 from pydantic import BaseModel
 
 from radar_cmf.config import RANDOM_SEED
+from radar_cmf.consolidado.join import base_section_label
 from radar_cmf.models import Obligacion
 
 BOOTSTRAP_RESAMPLES = 1000
@@ -24,7 +25,7 @@ def load_golden_obligaciones(path: Path) -> list[Obligacion]:
 
 
 def _key(item: Obligacion) -> tuple[str, str]:
-    return item.norma_id, item.section_label.casefold().strip()
+    return item.norma_id, base_section_label(item.section_label).casefold()
 
 
 def _plazo(item: Obligacion) -> str | None:
@@ -34,7 +35,10 @@ def _plazo(item: Obligacion) -> str | None:
 def _match(predicted: Obligacion, golden: Obligacion) -> bool:
     if golden.plazo is None:
         return True
-    return _plazo(predicted) == _plazo(golden)
+    got, wanted = _plazo(predicted), _plazo(golden)
+    if got is None or wanted is None:
+        return False
+    return wanted == got or wanted in got
 
 
 def evaluate_obligaciones(predicted: list[Obligacion], golden: list[Obligacion]) -> ObligationMetrics:

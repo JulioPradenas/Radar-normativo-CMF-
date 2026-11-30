@@ -12,6 +12,18 @@ def test_build_obligations_input_truncates():
     assert len(build_obligations_input(chunks, max_chars=40)) <= 40
 
 
+def test_skips_oversized_article_and_keeps_earlier_duty():
+    chunks = [
+        chunk("ley_21521", 1, "El solicitante deberá contar con autorización.", "Artículo 7"),
+        chunk("ley_21521", 2, "La Comisión deberá pronunciarse en seis meses.", "Artículo 19"),
+        chunk("ley_21521", 3, "deberá " + "x" * 9000, "Artículo 37"),
+    ]
+    text = build_obligations_input(chunks, max_chars=12000)
+    assert "[section_label=Artículo 7]" in text
+    assert "[section_label=Artículo 19]" in text
+    assert "[section_label=Artículo 37]" not in text
+
+
 def test_extract_obligations_stamps_norma_id():
     predicted = ExtractedObligaciones(
         obligaciones=[Obligacion(norma_id="", section_label="Artículo 19", sujeto="La Comisión", deber="pronunciarse", plazo="seis meses")]
@@ -22,6 +34,16 @@ def test_extract_obligations_stamps_norma_id():
         Obligacion(norma_id="ley_21521", section_label="Artículo 19", sujeto="La Comisión", deber="pronunciarse", plazo="seis meses")
     ]
     assert "Artículo 19" in llm.prompts[0]
+
+
+def test_input_prioritizes_duty_article_over_leading_filler():
+    chunks = [
+        chunk("ley_21521", 1, "x" * 8000, "Artículo 1"),
+        chunk("ley_21521", 2, "La Comisión deberá pronunciarse en seis meses.", "Artículo 19 (parte 2)"),
+    ]
+    text = build_obligations_input(chunks, max_chars=400)
+    assert "[section_label=Artículo 19]" in text and "seis meses" in text
+    assert "[section_label=Artículo 1]" not in text
 
 
 def test_extract_obligations_empty_chunks_skips_llm():
