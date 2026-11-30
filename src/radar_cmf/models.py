@@ -54,6 +54,14 @@ class Chunk(BaseModel):
     text: str
 
 
+class Obligacion(BaseModel):
+    norma_id: str
+    section_label: str
+    sujeto: str
+    deber: str
+    plazo: str | None = None
+
+
 class ScoredChunk(BaseModel):
     chunk_id: str
     norma_id: str
