@@ -40,7 +40,12 @@ def radar_dbt_assets(context: AssetExecutionContext, dbt: DbtCliResource):
     yield from dbt.cli(["build"], context=context).stream()
 
 
-@asset(deps=[bronze_tables])
+radar_dbt_assets = radar_dbt_assets.map_asset_specs(
+    lambda spec: spec.replace_attributes(deps=[*spec.deps, AssetKey("bronze_tables")])
+)
+
+
+@asset(deps=[AssetKey("stg_chunks")])
 def embeddings() -> None:
     cli.embed(data_dir=DATA_DIR)
 
@@ -52,7 +57,7 @@ def bm25_index() -> None:
     Bm25Index.build(chunks_).save(DATA_DIR / "bm25")
 
 
-daily_ingest = define_asset_job("daily_ingest", selection="*bm25_index")
+daily_ingest = define_asset_job("daily_ingest", selection="*")
 daily_ingest_schedule = ScheduleDefinition(job=daily_ingest, cron_schedule="0 7 * * *", execution_timezone="America/Santiago")
 
 def _dbt_executable() -> Path:

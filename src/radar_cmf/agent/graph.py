@@ -28,19 +28,28 @@ def _evidence_from_chunks(contexts: list[ScoredChunk]) -> str:
     return "\n\n".join(f"[norma_id={c.norma_id} | section_label={c.section_label}]\n{c.text[:CONTEXT_CHARS]}" for c in contexts)
 
 
-def _evidence_from_facts(facts: list[GraphFact]) -> str:
-    def line(f: GraphFact) -> str:
-        if not f.in_corpus:
-            return f"[norma_id={f.norma_id} | section_label={GRAPH_SECTION_LABEL}] No está indexada en el corpus."
-        vigencia = "Vigente" if f.vigente_fuente else "No Vigente"
-        return (
-            f"[norma_id={f.norma_id} | section_label={GRAPH_SECTION_LABEL}] Estado: {vigencia}. "
-            f"Modifica: {', '.join(f.modifica) or 'ninguna'}. "
-            f"Modificada por: {', '.join(f.modificada_por) or 'ninguna'}. Deroga: {', '.join(f.deroga) or 'ninguna'}. "
-            f"Derogada por: {', '.join(f.derogada_por) or 'ninguna'}."
+def _answer_from_facts(facts: list[GraphFact]) -> Answer:
+    lines, citations = [], []
+    for fact in facts:
+        if not fact.in_corpus:
+            lines.append(f"La norma consultada ({fact.norma_id}) no está indexada en el corpus.")
+            continue
+        vigencia = "Vigente" if fact.vigente_fuente else "No Vigente"
+        derogada = f" Derogada por: {', '.join(fact.derogada_por)}." if fact.derogada_por else ""
+        lines.append(
+            f"{fact.norma_id} está {vigencia}.{derogada} "
+            f"Modifica: {', '.join(fact.modifica) or 'ninguna'}. "
+            f"Modificada por: {', '.join(fact.modificada_por) or 'ninguna'}. "
+            f"Deroga: {', '.join(fact.deroga) or 'ninguna'}."
         )
+        citations.append(Citation(norma_id=fact.norma_id, section_label=GRAPH_SECTION_LABEL))
+    return Answer(text=" ".join(lines), citations=citations)
 
-    return "\n".join(line(f) for f in facts)
+
+def _needs_graph_reply(route: str, facts: list[GraphFact]) -> bool:
+    if route == "grafo":
+        return True
+    return any(not fact.in_corpus or fact.vigente_fuente is False for fact in facts)
 
 
 def build_agent(retriever: HybridRetriever, llm: LlmClient, graph_repo: GraphRepo):
@@ -49,32 +58,30 @@ def build_agent(retriever: HybridRetriever, llm: LlmClient, graph_repo: GraphRep
         return {"route": kind, "refs": refs}
 
     def graph_lookup(state: AgentState) -> AgentState:
-        return {"facts": graph_repo.facts(state["refs"]), "contexts": []}
+        refs = state.get("refs") or []
+        return {"facts": graph_repo.facts(refs) if refs else []}
 
     def retrieve(state: AgentState) -> AgentState:
-        return {"contexts": retriever.search(state["question"], TOP_K), "facts": []}
+        return {"contexts": retriever.search(state["question"], TOP_K)}
 
     def answer(state: AgentState) -> AgentState:
-        facts, contexts = state["facts"], state["contexts"]
-        if state["route"] == "grafo" and not any(f.in_corpus for f in facts):
-            names = ", ".join(f.norma_id for f in facts)
-            return {"answer": Answer(text=f"La norma consultada ({names}) no está indexada en el corpus.", citations=[])}
-        evidence = _evidence_from_facts(facts) if state["route"] == "grafo" else _evidence_from_chunks(contexts)
+        facts, contexts = state.get("facts") or [], state.get("contexts") or []
+        if _needs_graph_reply(state["route"], facts):
+            if not any(fact.in_corpus for fact in facts):
+                names = ", ".join(fact.norma_id for fact in facts)
+                return {"answer": Answer(text=f"La norma consultada ({names}) no está indexada en el corpus.", citations=[])}
+            return {"answer": _answer_from_facts(facts)}
+        evidence = _evidence_from_chunks(contexts)
         if not evidence:
             return {"answer": Answer(text=NO_EVIDENCE_MESSAGE, citations=[])}
-        generated = llm.generate_json(PROMPT.format(pregunta=state["question"], evidencia=evidence), Answer)
-        if state["route"] == "grafo":
-            generated = generated.model_copy(
-                update={"citations": [Citation(norma_id=f.norma_id, section_label=GRAPH_SECTION_LABEL) for f in facts if f.in_corpus]}
-            )
-        return {"answer": generated}
+        return {"answer": llm.generate_json(PROMPT.format(pregunta=state["question"], evidencia=evidence), Answer)}
 
     def validate(state: AgentState) -> AgentState:
         current = state["answer"]
         if current.text.startswith("La norma consultada"):
             validated = current
         else:
-            validated = validate_citations(current, state["contexts"], state["facts"])
+            validated = validate_citations(current, state.get("contexts") or [], state.get("facts") or [])
         return {"answer": validated.model_copy(update={"text": with_disclaimer(validated.text)})}
 
     workflow = StateGraph(AgentState)
@@ -84,8 +91,11 @@ def build_agent(retriever: HybridRetriever, llm: LlmClient, graph_repo: GraphRep
     workflow.add_node("answer", answer)
     workflow.add_node("validate", validate)
     workflow.add_edge(START, "route")
-    workflow.add_conditional_edges("route", lambda s: "graph_lookup" if s["route"] == "grafo" else "retrieve")
-    workflow.add_edge("graph_lookup", "answer")
+    workflow.add_edge("route", "graph_lookup")
+    workflow.add_conditional_edges(
+        "graph_lookup",
+        lambda s: "answer" if _needs_graph_reply(s["route"], s.get("facts") or []) else "retrieve",
+    )
     workflow.add_edge("retrieve", "answer")
     workflow.add_edge("answer", "validate")
     workflow.add_edge("validate", END)

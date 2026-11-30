@@ -38,6 +38,14 @@ def test_asset_order():
     assert key in ancestors
 
 
+def test_daily_job_rebuilds_graph_marts():
+    graph = defs.resolve_asset_graph()
+    mart = AssetKey("mart_grafo_normas")
+    assert AssetKey("bronze_tables") in _ancestors(graph, mart)
+    job_keys = defs.get_repository_def().get_job("daily_ingest").asset_layer.executable_asset_keys
+    assert mart in job_keys
+
+
 def _ancestors(graph, key):
     seen, stack = set(), list(graph.get(key).parent_keys)
     while stack:

@@ -43,12 +43,23 @@ class SpyRetriever:
 
 
 def test_graph_route_reports_validity_and_deroga():
-    llm = FakeLlm([Answer(text="La NCG 494 está No Vigente, derogada por ncg_502_2024.", citations=[])])
+    llm = FakeLlm([Answer(text="La NCG 494 sigue Vigente.", citations=[])])
     retriever = SpyRetriever([])
     result = build_agent(retriever, llm, REPO).invoke({"question": "¿Está vigente la NCG 494?"})["answer"]
-    assert "No Vigente" in llm.prompts[0] and "ncg_502_2024" in llm.prompts[0]
+    assert "No Vigente" in result.text and "ncg_502_2024" in result.text
     assert result.citations == [Citation(norma_id="ncg_494_2023", section_label="Tabla de normativa CMF")]
-    assert result.text.endswith(DISCLAIMER) and retriever.calls == 0
+    assert result.text.endswith(DISCLAIMER) and retriever.calls == 0 and llm.prompts == []
+
+
+def test_content_question_naming_derogada_does_not_retrieve():
+    llm = FakeLlm([Answer(text="Inventado desde otro documento.", citations=[])])
+    retriever = SpyRetriever(
+        [ScoredChunk(chunk_id="c1", norma_id="ncg_502_2024", section_label="Artículo 3", text="Deberán reportar.", score=1.0)]
+    )
+    result = build_agent(retriever, llm, REPO).invoke({"question": "¿Qué establece la NCG 494?"})["answer"]
+    assert "No Vigente" in result.text and "ncg_502_2024" in result.text
+    assert retriever.calls == 0 and llm.prompts == []
+    assert result.text.endswith(DISCLAIMER)
 
 
 def test_graph_route_unknown_norma_does_not_call_llm_or_retriever():

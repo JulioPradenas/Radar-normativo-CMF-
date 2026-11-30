@@ -84,6 +84,12 @@ Clasificación parcial (dos normas revisadas a fondo, que concentran 66 de las 7
 
 Limitaciones a declarar en el README: n = 26, `gemini-3.5-flash` (los modelos `gemini-2.5-flash` ya no están disponibles para cuentas nuevas y `gemini-3.8-flash` y `3.7-flash` devolvían 503 saturado; `3.5-flash` colgaba más de 3 minutos por llamada, `3.5-flash-lite` responde en ~2 s) y la verdad de la tabla CMF no es un estándar de oro. Mejora posible si hubiera presupuesto: leer el PDF completo en normas largas.
 
+## Agente: respuesta de grafo sin LLM (30-nov-2026)
+
+Ruling: la ruta grafo (y cualquier pregunta que nombre una norma no vigente o ausente) arma el texto desde `GraphFact`, sin llamar al LLM. El plan pedía que el LLM solo redactara a partir de hechos; en la revisión se vio que el modelo podía decir "Vigente" y el nodo igual pegaba la cita de la tabla CMF. Costo si es incorrecto: el tono es más rígido; no se pierde información de la tabla.
+
+El job diario `daily_ingest` selecciona todos los assets y los modelos dbt dependen de `bronze_tables`, para que un "Modificada por" nuevo llegue a `mart_grafo_normas` el mismo día.
+
 ## Agente con citas validadas
 
 - Router determinista (regex, sin LLM): ruta `grafo` si la pregunta nombra una norma y usa raíces modific/derog/vigen/reemplaz; el resto va a `contenido`.
