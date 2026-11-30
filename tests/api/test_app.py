@@ -1,0 +1,67 @@
+from datetime import date
+
+from fastapi.testclient import TestClient
+
+from radar_cmf.agent.citations import DISCLAIMER, Answer, Citation
+from radar_cmf.api.app import create_app
+from radar_cmf.models import NormaRecord
+
+
+def record(norma_id: str, numero: int, fecha: date, vigente: bool = True) -> NormaRecord:
+    return NormaRecord(
+        norma_id=norma_id,
+        tipo="NCG",
+        numero=numero,
+        fecha=fecha,
+        titulo=f"NCG {numero}",
+        pdf_url=f"https://example.test/{norma_id}.pdf",
+        vigente_fuente=vigente,
+        relations=[],
+    )
+
+
+def test_preguntar_returns_answer_and_disclaimer():
+    def ask(pregunta: str) -> Answer:
+        assert pregunta == "¿Qué modificó la NCG 571?"
+        cita = Citation(norma_id="ncg_571_2026", section_label="Tabla de normativa CMF")
+        return Answer(text=f"Modificó tres normas.\n\n{DISCLAIMER}", citations=[cita])
+
+    def unused_novedades(**kwargs):
+        raise AssertionError("not used")
+
+    client = TestClient(create_app(ask=ask, list_novedades=unused_novedades))
+    response = client.post("/preguntar", json={"pregunta": "¿Qué modificó la NCG 571?"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["texto"].endswith(DISCLAIMER)
+    assert body["disclaimer"] == DISCLAIMER
+    assert body["citas"] == [{"norma_id": "ncg_571_2026", "section_label": "Tabla de normativa CMF"}]
+
+
+def test_preguntar_rejects_empty_question():
+    client = TestClient(create_app(ask=lambda q: Answer(text=q, citations=[]), list_novedades=lambda **k: (date.today(), [])))
+    assert client.post("/preguntar", json={"pregunta": "  "}).status_code == 422
+
+
+def test_novedades_filters_year_and_limits():
+    snapshot = date(2026, 11, 28)
+    records = [
+        record("ncg_583_2026", 583, date(2026, 11, 20)),
+        record("ncg_582_2026", 582, date(2026, 11, 10)),
+        record("ncg_500_2023", 500, date(2023, 1, 1)),
+    ]
+
+    def list_novedades(desde: int, limit: int):
+        items = [r for r in records if r.fecha.year >= desde]
+        items.sort(key=lambda r: r.fecha, reverse=True)
+        return snapshot, items[:limit]
+
+    client = TestClient(create_app(ask=lambda q: Answer(text=q, citations=[]), list_novedades=list_novedades))
+    body = client.get("/novedades", params={"desde": 2026, "limit": 1}).json()
+    assert body["snapshot_date"] == "2026-11-28"
+    assert [item["norma_id"] for item in body["items"]] == ["ncg_583_2026"]
+
+
+def test_salud():
+    client = TestClient(create_app(ask=lambda q: Answer(text=q, citations=[]), list_novedades=lambda **k: (date.today(), [])))
+    assert client.get("/salud").json() == {"ok": True}

@@ -161,6 +161,34 @@ def preguntar(
         typer.echo(f"  - {citation.norma_id}: {citation.section_label}")
 
 
+@app.command()
+def servir(
+    host: Annotated[str, typer.Option(help="Host")] = "127.0.0.1",
+    port: Annotated[int, typer.Option(help="Puerto")] = 8000,
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
+) -> None:
+    """API local: POST /preguntar, GET /novedades, GET /salud."""
+    import uvicorn
+    from fastapi import HTTPException
+
+    from radar_cmf.api.app import create_app
+    from radar_cmf.api.novedades import novedades_from_records
+
+    agent = build_default_agent(data_dir)
+
+    def ask(pregunta: str) -> Answer:
+        return agent.invoke({"question": pregunta})["answer"]
+
+    def list_novedades(desde: int, limit: int):
+        try:
+            snapshot_date, records = _latest_snapshot(data_dir)
+        except (ValueError, FileNotFoundError) as error:
+            raise HTTPException(status_code=404, detail="No hay snapshot local. Corre `radar ingest`.") from error
+        return novedades_from_records(records, snapshot_date, desde, limit)
+
+    uvicorn.run(create_app(ask, list_novedades), host=host, port=port)
+
+
 @eval_app.command("relaciones")
 def eval_relaciones(
     desde: Annotated[int, typer.Option(help="Año mínimo de las NCG a evaluar")] = CONTENT_FROM_YEAR,
