@@ -33,9 +33,10 @@ uv run radar load               # bronze a BigQuery
 dbt build --project-dir dbt/radar_cmf --profiles-dir dbt/radar_cmf
 uv run radar embed              # embeddings (caché reanudable)
 uv run radar preguntar "¿Qué normas modificó la NCG 571?"
-uv run radar servir                 # POST /preguntar, GET /novedades, GET /alertas, GET /cadencia en :8000
+uv run radar servir                 # API local (preguntar, novedades, alertas, cadencia, consolidado)
 uv run radar alertas                # diff de snapshots → reports/alerta_YYYY-MM-DD.md
 uv run radar cadencia               # NCG por año y mes pico → reports/cadencia.md
+uv run radar consolidado --norma-id ley_21521 --articulo "Artículo 19"
 uv run radar extract obligaciones   # caché; gasta cuota Gemini
 uv run radar eval obligaciones && uv run radar eval relaciones && uv run radar eval all
 ```
@@ -69,7 +70,7 @@ Lectura honesta: el recall perfecto desde k=3 refleja un golden set chico y escr
 
 ## Fuera de alcance
 
-Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking y evaluación con experto legal. La API corre en local (`radar servir`), no en Cloud Run. Alertas y cadencia son Markdown local, sin email ni Streamlit.
+Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking, evaluación con experto legal y consolidación jurídica artículo a artículo. `radar consolidado` solo pega los chunks `(parte n)` de una misma sección. La API corre en local (`radar servir`), no en Cloud Run. Alertas y cadencia son Markdown local, sin email ni Streamlit.
 
 ## Aviso legal
 

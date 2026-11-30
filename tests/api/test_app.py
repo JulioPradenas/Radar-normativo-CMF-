@@ -6,6 +6,7 @@ from radar_cmf.agent.citations import DISCLAIMER, Answer, Citation
 from radar_cmf.alerts.digest import AlertDigest
 from radar_cmf.api.app import create_app
 from radar_cmf.cadencia.panel import CadenceReport, PeakMonth
+from radar_cmf.consolidado.join import ConsolidatedArticle
 from radar_cmf.models import NormaRecord
 
 
@@ -111,3 +112,28 @@ def test_cadencia_returns_year_counts():
     assert body["by_year"]["2022"] == 28
     assert body["peak_year"] == 2022 and body["peak_month"] == 4 and body["peak_count"] == 8
     assert "abril 2022" in body["markdown"]
+
+
+def test_consolidado_returns_stitched_article():
+    item = ConsolidatedArticle(norma_id="ley_21521", section_label="Artículo 19", n_parts=3, text="seis meses")
+    client = TestClient(
+        create_app(
+            ask=lambda q: Answer(text=q, citations=[]),
+            list_novedades=lambda **k: (date.today(), []),
+            consolidado=lambda **k: [item],
+        )
+    )
+    body = client.get("/consolidado", params={"norma_id": "ley_21521", "articulo": "Artículo 19"}).json()
+    assert body["items"][0]["n_parts"] == 3
+    assert "seis meses" in body["markdown"]
+
+
+def test_consolidado_404_when_empty():
+    client = TestClient(
+        create_app(
+            ask=lambda q: Answer(text=q, citations=[]),
+            list_novedades=lambda **k: (date.today(), []),
+            consolidado=lambda **k: [],
+        )
+    )
+    assert client.get("/consolidado", params={"norma_id": "ncg_1_2026"}).status_code == 404

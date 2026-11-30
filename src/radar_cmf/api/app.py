@@ -1,18 +1,20 @@
 from collections.abc import Callable
 from datetime import date
 
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
 
 from radar_cmf.agent.citations import DISCLAIMER, Answer
 from radar_cmf.alerts.digest import AlertDigest, format_alert_markdown
 from radar_cmf.cadencia.panel import CadenceReport, format_cadencia_markdown
+from radar_cmf.consolidado.join import ConsolidatedArticle, format_consolidado_markdown
 from radar_cmf.models import NormaRecord
 
 AskFn = Callable[[str], Answer]
 NovedadesFn = Callable[..., tuple[date, list[NormaRecord]]]
 AlertasFn = Callable[[], AlertDigest]
 CadenciaFn = Callable[[], CadenceReport]
+ConsolidadoFn = Callable[..., list[ConsolidatedArticle]]
 
 
 class PreguntaIn(BaseModel):
@@ -89,11 +91,24 @@ class CadenciaOut(BaseModel):
     markdown: str
 
 
+class ArticuloConsolidadoOut(BaseModel):
+    norma_id: str
+    section_label: str
+    n_parts: int
+    text: str
+
+
+class ConsolidadoOut(BaseModel):
+    items: list[ArticuloConsolidadoOut]
+    markdown: str
+
+
 def create_app(
     ask: AskFn,
     list_novedades: NovedadesFn,
     alertas: AlertasFn | None = None,
     cadencia: CadenciaFn | None = None,
+    consolidado: ConsolidadoFn | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Radar normativo CMF", version="0.1.0")
 
@@ -170,6 +185,30 @@ def create_app(
             peak_count=None if peak is None else peak.count,
             window_mean=report.window_mean,
             markdown=format_cadencia_markdown(report) if cadencia is not None else "",
+        )
+
+    @app.get("/consolidado", response_model=ConsolidadoOut)
+    def get_consolidado(
+        norma_id: str = Query(min_length=1),
+        articulo: str | None = Query(default=None),
+    ) -> ConsolidadoOut:
+        if consolidado is None:
+            items: list[ConsolidatedArticle] = []
+        else:
+            items = consolidado(norma_id=norma_id, articulo=articulo)
+        if not items:
+            raise HTTPException(status_code=404, detail="No hay texto consolidado para esa norma o artículo.")
+        return ConsolidadoOut(
+            items=[
+                ArticuloConsolidadoOut(
+                    norma_id=item.norma_id,
+                    section_label=item.section_label,
+                    n_parts=item.n_parts,
+                    text=item.text,
+                )
+                for item in items
+            ],
+            markdown=format_consolidado_markdown(items),
         )
 
     return app

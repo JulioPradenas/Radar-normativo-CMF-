@@ -167,7 +167,7 @@ def servir(
     port: Annotated[int, typer.Option(help="Puerto")] = 8000,
     data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
 ) -> None:
-    """API local: POST /preguntar, GET /novedades, GET /alertas, GET /cadencia, GET /salud."""
+    """API local: POST /preguntar, GET /novedades, GET /alertas, GET /cadencia, GET /consolidado, GET /salud."""
     import uvicorn
     from fastapi import HTTPException
 
@@ -204,7 +204,46 @@ def servir(
             raise HTTPException(status_code=404, detail="No hay snapshot local. Corre `radar ingest`.") from error
         return cadence_from_records(records, snapshot_date)
 
-    uvicorn.run(create_app(ask, list_novedades, alertas=alertas_fn, cadencia=cadencia_fn), host=host, port=port)
+    def consolidado_fn(norma_id: str, articulo: str | None):
+        from radar_cmf.consolidado.join import consolidate_articles
+
+        return consolidate_articles(_local_chunks(data_dir), norma_id=norma_id, articulo=articulo)
+
+    uvicorn.run(
+        create_app(ask, list_novedades, alertas=alertas_fn, cadencia=cadencia_fn, consolidado=consolidado_fn),
+        host=host,
+        port=port,
+    )
+
+
+def _local_chunks(data_dir: Path):
+    from radar_cmf.load.content import build_corpus
+
+    try:
+        _, records = _latest_snapshot(data_dir)
+    except (ValueError, FileNotFoundError):
+        records = []
+    return build_corpus(records, data_dir / "pdfs", _ley_xmls(data_dir))[0]
+
+
+@app.command()
+def consolidado(
+    norma_id: Annotated[str, typer.Option(help="p. ej. ley_21521")],
+    articulo: Annotated[str | None, typer.Option(help='p. ej. "Artículo 19"')] = None,
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
+    reports_dir: Annotated[Path, typer.Option(help="Carpeta de reportes")] = Path("reports"),
+) -> None:
+    """Une chunks (parte n) de una norma en texto por artículo y escribe reports/consolidado_*.md."""
+    from radar_cmf.consolidado.join import consolidate_articles, format_consolidado_markdown
+
+    articles = consolidate_articles(_local_chunks(data_dir), norma_id=norma_id, articulo=articulo)
+    if not articles:
+        raise typer.BadParameter("No hay texto consolidado para esa norma o artículo.")
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    slug = articulo.replace(" ", "_") if articulo else "todos"
+    path = reports_dir / f"consolidado_{norma_id}_{slug}.md"
+    path.write_text(format_consolidado_markdown(articles), encoding="utf-8")
+    typer.echo(f"{path}: {len(articles)} artículo(s)")
 
 
 @app.command()
