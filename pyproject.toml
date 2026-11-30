@@ -12,6 +12,7 @@ dependencies = [
     "dagster>=1.13.31",
     "dagster-dbt>=0.29.31",
     "db-dtypes>=1.9.0",
+    "fastapi>=0.165.0",
     "google-cloud-bigquery>=3.47.0",
     "google-genai>=1.20.0",
     "langgraph>=1.2.24",
@@ -30,6 +31,7 @@ dependencies = [
     "tenacity>=9.2.1",
     "typer>=0.29.3",
     "types-pyyaml>=6.0.12.20261122",
+    "uvicorn>=0.55.0",
 ]
 
 [project.scripts]
@@ -42,6 +44,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "fpdf2>=2.9.0",
+    "httpx>=0.29.0",
     "pytest>=9.2.0",
     "responses>=0.26.3",
     "ruff>=0.17.6",

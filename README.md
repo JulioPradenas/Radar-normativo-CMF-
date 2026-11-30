@@ -33,6 +33,7 @@ uv run radar load               # bronze a BigQuery
 dbt build --project-dir dbt/radar_cmf --profiles-dir dbt/radar_cmf
 uv run radar embed              # embeddings (caché reanudable)
 uv run radar preguntar "¿Qué normas modificó la NCG 571?"
+uv run radar servir                 # POST /preguntar y GET /novedades en :8000
 uv run radar extract obligaciones   # caché; gasta cuota Gemini
 uv run radar eval obligaciones && uv run radar eval relaciones && uv run radar eval all
 ```
@@ -66,7 +67,7 @@ Lectura honesta: el recall perfecto desde k=3 refleja un golden set chico y escr
 
 ## Fuera de alcance
 
-Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking, evaluación con experto legal, FastAPI, alertas y panel de cadencia.
+Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking, evaluación con experto legal, alertas y panel de cadencia. La API corre en local (`radar servir`), no en Cloud Run.
 
 ## Aviso legal
 
