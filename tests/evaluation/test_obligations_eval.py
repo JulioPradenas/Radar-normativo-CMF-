@@ -48,6 +48,12 @@ def test_wrong_deadline_is_miss_and_false_positive():
     assert metrics.recall == 0.0
 
 
+def test_any_row_of_same_article_can_match_plazo():
+    golden = [item()]
+    predicted = [item(plazo=None, deber="comunicar"), item()]
+    assert evaluate_obligaciones(predicted, golden).recall == 1.0
+
+
 def test_parte_suffix_matches_canonical_article():
     golden = [item(section_label="Artículo 19")]
     predicted = [item(section_label="Artículo 19 (parte 2)")]

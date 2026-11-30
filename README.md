@@ -14,11 +14,14 @@ flowchart LR
     C --> F[Embeddings Gemini]
     F --> G[VECTOR_SEARCH]
     C --> H[BM25 español]
+    C --> O[Obligaciones]
     G --> I[Fusión RRF]
     H --> I
     E --> J[Agente LangGraph]
     I --> J
+    O --> J
     J --> K[Respuesta con citas validadas]
+    J --> API[FastAPI local]
 ```
 
 Orquestación con Dagster (`orchestration/definitions.py`): ingest diario 07:00 (`cmf_listing_snapshot → … → bm25_index`) y alertas semanales los lunes 08:00 (America/Santiago).
@@ -53,7 +56,7 @@ Copiados de [`reports/eval_report.md`](reports/eval_report.md) (27 preguntas; IC
 | recall@3 sección (los tres modos) | 1,00 |
 | Accuracy del router / exact match de citas | 1,00 / 1,00 |
 | Juez LLM: faithfulness / answer_relevancy / context_precision | 1,00 / 0,97 / 0,44 |
-| Obligaciones vs golden Ley 21.521 (n=6 secciones) | F1 0,33 [0,00–0,73], 11 predichas; la ventana de 12 k no cubre los artículos 7, 19 y 20 |
+| Obligaciones vs golden Ley 21.521 (n=6 secciones) | F1 0,50 [0,18–1,00], recall 1,00, 35 predichas (el LLM extrae más deberes que el golden) |
 
 Lectura honesta: el recall perfecto desde k=3 refleja un golden set chico y escrito mirando el texto indexado, no una garantía general. La señal útil es que el híbrido gana en k=1. El `context_precision` bajo indica que al contexto entran fragmentos poco útiles (con `top_k=6`).
 

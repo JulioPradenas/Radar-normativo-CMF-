@@ -59,6 +59,7 @@ def write_report(
         "- Las preguntas de contenido las redactó el asistente a partir del texto indexado, lo que favorece al retrieval léxico.",
         "- Los IC son anchos por el tamaño de muestra; los modelos juez y generador son el mismo (Gemini), lo que sesga el juicio al alza.",
         "- Corpus: NCG 2026 con texto y Ley 21.521; normas escaneadas sin OCR quedan fuera.",
+        "- Obligaciones: una llamada por norma; artículos > 8.000 caracteres se omiten (p. ej. art. 32).",
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

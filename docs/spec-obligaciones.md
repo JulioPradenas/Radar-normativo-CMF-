@@ -8,7 +8,7 @@ Extrae de cada norma indexada las obligaciones explícitas (quién, qué debe ha
 
 ## Qué no hace
 
-FastAPI, alertas, panel de cadencia, consolidado por artículo, obligaciones de normas fuera del índice de contenido.
+Obligaciones de normas fuera del índice de contenido; consolidación jurídica artículo a artículo.
 
 ## Evaluación
 
