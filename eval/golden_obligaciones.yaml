@@ -1,5 +1,5 @@
 - norma_id: ley_21521
-  section_label: Artículo 7 (parte 1)
+  section_label: Artículo 7
   sujeto: El solicitante
   deber: contar con la autorización de la Comisión antes de prestar los servicios
   plazo: null
@@ -14,12 +14,12 @@
   deber: diseñar, aprobar e implementar políticas, procedimientos y controles de gobierno corporativo y gestión de riesgos
   plazo: null
 - norma_id: ley_21521
-  section_label: Artículo 19 (parte 2)
+  section_label: Artículo 19
   sujeto: La Comisión
   deber: pronunciarse sobre las solicitudes de inscripción en el Registro de Proveedores de Servicios basados en Información
   plazo: seis meses
 - norma_id: ley_21521
-  section_label: Artículo 20 (parte 2)
+  section_label: Artículo 20
   sujeto: La Comisión
   deber: pronunciarse respecto de la solicitud de inscripción de Proveedores de Servicios de Iniciación de Pagos
   plazo: seis meses

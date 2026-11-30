@@ -37,7 +37,7 @@ uv run radar servir                 # API local (preguntar, novedades, alertas, 
 uv run radar alertas                # diff de snapshots → reports/alerta_YYYY-MM-DD.md
 uv run radar cadencia               # NCG por año y mes pico → reports/cadencia.md
 uv run radar consolidado --norma-id ley_21521 --articulo "Artículo 19"
-uv run radar extract obligaciones   # caché; gasta cuota Gemini
+uv run radar extract obligaciones --norma-id ley_21521   # 1 llamada Gemini; caché reanudable
 uv run radar eval obligaciones && uv run radar eval relaciones && uv run radar eval all
 ```
 
@@ -53,7 +53,7 @@ Copiados de [`reports/eval_report.md`](reports/eval_report.md) (27 preguntas; IC
 | recall@3 sección (los tres modos) | 1,00 |
 | Accuracy del router / exact match de citas | 1,00 / 1,00 |
 | Juez LLM: faithfulness / answer_relevancy / context_precision | 1,00 / 0,97 / 0,44 |
-| Obligaciones vs golden Ley 21.521 (n=6 secciones) | pendiente de `radar extract obligaciones` (cuota Gemini) |
+| Obligaciones vs golden Ley 21.521 (n=6 secciones) | F1 0,33 [0,00–0,73], 11 predichas; la ventana de 12 k no cubre los artículos 7, 19 y 20 |
 
 Lectura honesta: el recall perfecto desde k=3 refleja un golden set chico y escrito mirando el texto indexado, no una garantía general. La señal útil es que el híbrido gana en k=1. El `context_precision` bajo indica que al contexto entran fragmentos poco útiles (con `top_k=6`).
 

@@ -171,3 +171,30 @@ def test_consolidado_writes_ley_article(tmp_path):
     text = (reports / "consolidado_ley_21521_Artículo_19.md").read_text(encoding="utf-8")
     assert "Artículo 19" in text and "seis meses" in text
     assert "1 artículo" in result.output
+
+
+def test_extract_obligaciones_filters_norma_and_caches(tmp_path, monkeypatch):
+    from radar_cmf.extraction.obligations import ExtractedObligaciones
+    from radar_cmf.llm.client import FakeLlm
+    from radar_cmf.models import Obligacion
+
+    leyes = tmp_path / "leyes"
+    leyes.mkdir()
+    (leyes / "ley_21521.xml").write_text(
+        (Path(__file__).parent / "fixtures" / "leychile_21521.xml").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    predicted = ExtractedObligaciones(
+        obligaciones=[
+            Obligacion(norma_id="", section_label="Artículo 19", sujeto="La Comisión", deber="pronunciarse", plazo="seis meses")
+        ]
+    )
+    llm = FakeLlm([predicted])
+    monkeypatch.setattr(cli, "GeminiClient", lambda: llm)
+    args = ["extract", "obligaciones", "--norma-id", "ley_21521", "--data-dir", str(tmp_path)]
+    result = runner.invoke(cli.app, args)
+    assert result.exit_code == 0, result.output
+    cache = tmp_path / "cache" / "obligaciones" / "ley_21521.json"
+    assert cache.exists()
+    assert len(llm.prompts) == 1
+    runner.invoke(cli.app, args)
+    assert len(llm.prompts) == 1

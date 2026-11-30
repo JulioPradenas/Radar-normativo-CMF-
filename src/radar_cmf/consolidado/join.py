@@ -14,6 +14,7 @@ class ConsolidatedArticle(BaseModel):
     section_label: str
     n_parts: int
     text: str
+    ordinal: int = 0
 
 
 def base_section_label(label: str) -> str:
@@ -53,9 +54,10 @@ def consolidate_articles(
                 section_label=label,
                 n_parts=len(parts),
                 text=stitch_parts([part.text for part in parts]),
+                ordinal=parts[0].ordinal,
             )
         )
-    articles.sort(key=lambda item: (item.norma_id, item.section_label))
+    articles.sort(key=lambda item: (item.norma_id, item.ordinal))
     return articles
 
 

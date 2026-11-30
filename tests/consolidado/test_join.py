@@ -50,6 +50,15 @@ def test_ley_21521_articulo_19_has_three_parts_and_plazo():
     assert "(parte" not in item.section_label
 
 
+def test_articles_follow_document_order_not_lexicographic():
+    chunks = [
+        chunk("ley_21521", "Artículo 1", 1, "uno"),
+        chunk("ley_21521", "Artículo 10", 2, "diez"),
+        chunk("ley_21521", "Artículo 2", 3, "dos"),
+    ]
+    assert [item.section_label for item in consolidate_articles(chunks)] == ["Artículo 1", "Artículo 10", "Artículo 2"]
+
+
 def test_markdown_warns_not_legal_consolidation():
     text = format_consolidado_markdown(
         [consolidate_articles([chunk("ley_21521", "Artículo 1", 1, "Artículo 1.- objeto.")])[0]]

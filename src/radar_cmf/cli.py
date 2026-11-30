@@ -325,25 +325,27 @@ def eval_relaciones(
 
 @extract_app.command("obligaciones")
 def extract_obligaciones_cmd(
+    norma_id: Annotated[str | None, typer.Option(help="Solo esta norma (p. ej. ley_21521)")] = None,
     data_dir: Annotated[Path, typer.Option(help="Carpeta de datos locales")] = DATA_DIR,
 ) -> None:
-    """Extrae obligaciones de los chunks indexados (caché por norma_id, reanudable)."""
-    _, records = _latest_snapshot(data_dir)
-    chunks, _ = build_corpus(records, data_dir / "pdfs", _ley_xmls(data_dir))
+    """Extrae obligaciones (caché por norma_id). El prompt prioriza artículos con deber/plazo."""
+    chunks = _local_chunks(data_dir)
+    if norma_id is not None:
+        chunks = [chunk for chunk in chunks if chunk.norma_id == norma_id]
     cache_dir = data_dir / "cache" / "obligaciones"
     cache_dir.mkdir(parents=True, exist_ok=True)
     by_norma: dict[str, list] = {}
     for chunk in chunks:
         by_norma.setdefault(chunk.norma_id, []).append(chunk)
     llm = None
-    for norma_id, group in by_norma.items():
-        path = cache_dir / f"{norma_id}.json"
+    for nid, group in by_norma.items():
+        path = cache_dir / f"{nid}.json"
         if path.exists():
             continue
         llm = llm or GeminiClient()
         items = extract_obligations(group, llm)
         path.write_text(ExtractedObligaciones(obligaciones=items).model_dump_json())
-        typer.echo(f"{norma_id}: {len(items)} obligaciones")
+        typer.echo(f"{nid}: {len(items)} obligaciones")
     typer.echo(f"caché en {cache_dir}")
 
 
