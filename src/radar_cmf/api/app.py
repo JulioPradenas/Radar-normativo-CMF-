@@ -6,11 +6,13 @@ from pydantic import BaseModel, Field, field_validator
 
 from radar_cmf.agent.citations import DISCLAIMER, Answer
 from radar_cmf.alerts.digest import AlertDigest, format_alert_markdown
+from radar_cmf.cadencia.panel import CadenceReport, format_cadencia_markdown
 from radar_cmf.models import NormaRecord
 
 AskFn = Callable[[str], Answer]
 NovedadesFn = Callable[..., tuple[date, list[NormaRecord]]]
 AlertasFn = Callable[[], AlertDigest]
+CadenciaFn = Callable[[], CadenceReport]
 
 
 class PreguntaIn(BaseModel):
@@ -76,7 +78,23 @@ def _alerta_item(record: NormaRecord) -> AlertaItemOut:
     return AlertaItemOut(norma_id=record.norma_id, numero=record.numero, fecha=record.fecha, titulo=record.titulo)
 
 
-def create_app(ask: AskFn, list_novedades: NovedadesFn, alertas: AlertasFn | None = None) -> FastAPI:
+class CadenciaOut(BaseModel):
+    snapshot_date: date
+    total: int
+    by_year: dict[int, int]
+    peak_year: int | None
+    peak_month: int | None
+    peak_count: int | None
+    window_mean: float | None
+    markdown: str
+
+
+def create_app(
+    ask: AskFn,
+    list_novedades: NovedadesFn,
+    alertas: AlertasFn | None = None,
+    cadencia: CadenciaFn | None = None,
+) -> FastAPI:
     app = FastAPI(title="Radar normativo CMF", version="0.1.0")
 
     @app.get("/salud")
@@ -127,6 +145,31 @@ def create_app(ask: AskFn, list_novedades: NovedadesFn, alertas: AlertasFn | Non
                 for relation in digest.relaciones_nuevas
             ],
             markdown=format_alert_markdown(digest) if alertas is not None else "",
+        )
+
+    @app.get("/cadencia", response_model=CadenciaOut)
+    def get_cadencia() -> CadenciaOut:
+        if cadencia is None:
+            report = CadenceReport(
+                snapshot_date=date.min,
+                total=0,
+                by_year={},
+                peak=None,
+                window_start=2019,
+                window_mean=None,
+            )
+        else:
+            report = cadencia()
+        peak = report.peak
+        return CadenciaOut(
+            snapshot_date=report.snapshot_date,
+            total=report.total,
+            by_year=report.by_year,
+            peak_year=None if peak is None else peak.year,
+            peak_month=None if peak is None else peak.month,
+            peak_count=None if peak is None else peak.count,
+            window_mean=report.window_mean,
+            markdown=format_cadencia_markdown(report) if cadencia is not None else "",
         )
 
     return app

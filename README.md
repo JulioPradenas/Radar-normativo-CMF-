@@ -33,8 +33,9 @@ uv run radar load               # bronze a BigQuery
 dbt build --project-dir dbt/radar_cmf --profiles-dir dbt/radar_cmf
 uv run radar embed              # embeddings (caché reanudable)
 uv run radar preguntar "¿Qué normas modificó la NCG 571?"
-uv run radar servir                 # POST /preguntar, GET /novedades, GET /alertas en :8000
+uv run radar servir                 # POST /preguntar, GET /novedades, GET /alertas, GET /cadencia en :8000
 uv run radar alertas                # diff de snapshots → reports/alerta_YYYY-MM-DD.md
+uv run radar cadencia               # NCG por año y mes pico → reports/cadencia.md
 uv run radar extract obligaciones   # caché; gasta cuota Gemini
 uv run radar eval obligaciones && uv run radar eval relaciones && uv run radar eval all
 ```
@@ -59,7 +60,7 @@ Lectura honesta: el recall perfecto desde k=3 refleja un golden set chico y escr
 
 - La tabla CMF declara las relaciones de forma asimétrica: de 794 aristas únicas, solo 512 aparecen en ambas normas; 279 solo en la emisora y 3 solo en la afectada.
 - 71 de 583 normas tienen una vigencia que contradice las derogaciones del propio grafo (`mart_vigencia.inconsistente`).
-- NCG por año (2019–2026): 6, 17, 12, 28, 10, 29, 28, 26.
+- NCG por año (2019–2026): 6, 17, 12, 28, 10, 29, 28, 26. Mes pico en el snapshot: **abril 2022, 8 NCG** (el gancho de «6 en un mes» queda corto). `uv run radar cadencia`.
 - Discrepancias del LLM: tablas de referencia dentro del texto generan falsos positivos y los documentos largos (NCG 571, 98 páginas) se leen solo parcialmente. Detalle en `reports/relaciones_discrepancias.csv` y `docs/decisiones.md`.
 
 ## Costo
@@ -68,7 +69,7 @@ Lectura honesta: el recall perfecto desde k=3 refleja un golden set chico y escr
 
 ## Fuera de alcance
 
-Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking, evaluación con experto legal y panel de cadencia. La API corre en local (`radar servir`), no en Cloud Run. Las alertas son Markdown local, sin email.
+Contenido de NCG anteriores a 2026 (el grafo y la vigencia sí las cubren), el DL 3.538, OCR masivo, reranking y evaluación con experto legal. La API corre en local (`radar servir`), no en Cloud Run. Alertas y cadencia son Markdown local, sin email ni Streamlit.
 
 ## Aviso legal
 
