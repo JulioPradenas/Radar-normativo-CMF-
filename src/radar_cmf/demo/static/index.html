@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar CMF · Base de conocimiento viva</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1d2330; --muted: #667085; --line: #e4e7ec;
+    --brand: #1f4e79; --brand-soft: #e8f0f8; --ok: #13795b; --ok-soft: #e7f6f0; --bad: #b42318; --bad-soft: #fdecea;
+    --warn: #b54708; --warn-soft: #fff4e5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: var(--brand); color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; font-weight: 600; }
+  header .sub { font-size: 13px; opacity: .8; }
+  header .grow { flex: 1; }
+  header label { font-size: 13px; opacity: .9; margin-right: 6px; }
+  header select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 0; }
+  nav { display: flex; gap: 4px; padding: 0 24px; background: #fff; border-bottom: 1px solid var(--line); }
+  nav button { font: inherit; border: 0; background: none; padding: 12px 16px; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; }
+  nav button.on { color: var(--brand); border-color: var(--brand); font-weight: 600; }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 24px 60px; }
+  .grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  textarea, input[type=text] { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+  button.primary { font: inherit; background: var(--brand); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+  button.primary:disabled { opacity: .5; cursor: wait; }
+  button.ghost { font: inherit; font-size: 13px; background: var(--brand-soft); color: var(--brand); border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; margin: 0 6px 6px 0; }
+  .row { display: flex; gap: 10px; align-items: flex-start; }
+  .answer { white-space: pre-wrap; font-size: 15.5px; margin: 8px 0 12px; }
+  .q { font-weight: 600; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: #f2f4f7; color: var(--muted); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+  .cite { border-left: 3px solid var(--brand); background: #fafbfc; padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 8px 0; }
+  .cite .t { font-weight: 600; font-size: 14px; }
+  .cite .x { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .docs { list-style: none; padding: 0; margin: 0; max-height: 420px; overflow: auto; }
+  .docs li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; display: flex; gap: 8px; }
+  .docs li.locked { color: #98a2b3; }
+  .docs .ic { width: 16px; flex: none; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  .alert { border: 1px solid #f5c9a6; background: var(--warn-soft); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .alert h3 { margin: 0 0 6px; font-size: 15px; color: var(--warn); }
+  .roles label { font-size: 13px; margin-right: 10px; white-space: nowrap; }
+  .hidden { display: none; }
+  .empty { color: var(--muted); font-size: 14px; padding: 20px 0; text-align: center; }
+  svg text { font: 12px system-ui, sans-serif; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #c7d2e0; border-top-color: var(--brand); border-radius: 50%; animation: s .8s linear infinite; vertical-align: -2px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Pehuén Corredores · Base de conocimiento viva</h1>
+    <div class="sub">Demo con datos sintéticos · motor: Radar normativo CMF</div>
+  </div>
+  <div class="grow"></div>
+  <div><label for="rol">Ver como</label><select id="rol"></select></div>
+</header>
+<nav>
+  <button data-tab="preguntar" class="on">Preguntar</button>
+  <button data-tab="radar">Radar normativo</button>
+  <button data-tab="calidad">Calidad y trazabilidad</button>
+</nav>
+<main>
+  <section id="preguntar">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="row">
+            <textarea id="pregunta" rows="2" placeholder="Pregunta lo que necesites sobre normas y procedimientos internos…"></textarea>
+            <button id="enviar" class="primary">Preguntar</button>
+          </div>
+          <div style="margin-top:10px" id="sugeridas"></div>
+        </div>
+        <div id="respuestas"></div>
+      </div>
+      <aside>
+        <div class="card">
+          <h2>Documentos para tu rol</h2>
+          <div class="muted" id="estado"></div>
+          <ul class="docs" id="docs"></ul>
+        </div>
+        <div class="card">
+          <h2>Agregar documento en vivo</h2>
+          <input type="text" id="up-titulo" placeholder="Título (ej. Circular interna 12/2026)">
+          <textarea id="up-texto" rows="6" style="margin-top:8px" placeholder="Pega el texto. Usa '## Título' para separar secciones."></textarea>
+          <div class="roles" id="up-roles" style="margin:8px 0"></div>
+          <button class="primary" id="subir">Indexar</button>
+          <div class="muted" id="up-msg" style="margin-top:6px"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="radar" class="hidden">
+    <div id="por-publicar"></div>
+    <div id="alertas"></div>
+    <div class="card">
+      <h2>Grafo de normas</h2>
+      <div class="muted">Qué norma modifica o deroga a cuál, y qué documentos internos dependen de cada una.</div>
+      <div id="grafo" style="overflow-x:auto"></div>
+    </div>
+    <div class="card">
+      <h2>Normas indexadas</h2>
+      <table id="tabla-normas"></table>
+    </div>
+  </section>
+
+  <section id="calidad" class="hidden">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>Bitácora de consultas</h2>
+          <div class="muted">Cada respuesta queda registrada con rol, fuentes citadas y documentos bloqueados por permisos.</div>
+          <table id="bitacora"></table>
+        </div>
+      </div>
+      <aside>
+        <div class="card">
+          <h2>Evaluación del demo</h2>
+          <div class="muted" id="eval-sub"></div>
+          <table id="eval"></table>
+        </div>
+        <div class="card">
+          <h2>Radar sobre normativa CMF real</h2>
+          <div class="muted">Del repositorio (reports/eval_report.md, 27 preguntas).</div>
+          <table id="radar-metricas"></table>
+        </div>
+        <div class="card">
+          <h2>Estado del sistema</h2>
+          <table id="sistema"></table>
+          <button class="ghost" id="reiniciar" style="margin-top:10px">Reiniciar demo</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer>Empresa, documentos y normas NCG 901–906 son ficticios. Esta respuesta no constituye asesoría legal.</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const api = async (path, opts = {}) => {
+  const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+};
+const fmtDate = (iso) => new Date(iso).toLocaleString("es-CL", { dateStyle: "short", timeStyle: "short" });
+const RUTAS = { contenido: "búsqueda en documentos", grafo: "grafo de normas", obligaciones: "obligaciones" };
+const SUGERIDAS = [
+  "¿En qué plazo debo responder un reclamo?",
+  "¿Cuándo hay que avisarle a la CMF de una caída de sistemas?",
+  "¿Qué exige la NCG 903 sobre capacitación?",
+  "¿Qué normas modifican la NCG 901?",
+  "¿Qué encontró la auditoría interna sobre los reclamos?",
+  "¿Puedo aceptar un regalo de una compañía de seguros?",
+];
+let ROLES = {};
+
+function rol() { return $("#rol").value; }
+
+async function init() {
+  const est = await api("/api/estado");
+  ROLES = est.roles;
+  $("#rol").innerHTML = Object.entries(ROLES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  $("#rol").value = "operaciones";
+  $("#up-roles").innerHTML = [["todos", "Todos"], ...Object.entries(ROLES)].map(([k, v]) =>
+    `<label><input type="checkbox" value="${k}" ${k === "todos" ? "checked" : ""}> ${v}</label>`).join("");
+  $("#sugeridas").innerHTML = SUGERIDAS.map((q) => `<button class="ghost">${esc(q)}</button>`).join("");
+  $("#sugeridas").querySelectorAll("button").forEach((b) => b.onclick = () => { $("#pregunta").value = b.textContent; ask(); });
+  $("#rol").onchange = () => { loadDocs(); };
+  refresh();
+}
+
+async function refresh() {
+  await loadDocs();
+  const tab = document.querySelector("nav button.on").dataset.tab;
+  if (tab === "radar") loadRadar();
+  if (tab === "calidad") loadCalidad();
+}
+
+async function loadDocs() {
+  const [docs, est] = await Promise.all([api(`/api/documentos?rol=${rol()}`), api("/api/estado")]);
+  const visibles = docs.filter((d) => d.visible).length;
+  $("#estado").innerHTML = `${visibles} de ${docs.length} documentos visibles · búsqueda ${esc(est.busqueda)} · actualizado ${fmtDate(est.actualizado)}`;
+  $("#docs").innerHTML = docs.map((d) => `<li class="${d.visible ? "" : "locked"}" title="Roles: ${esc(d.roles.join(", "))}">
+      <span class="ic">${d.visible ? "📄" : "🔒"}</span>
+      <span>${esc(d.titulo)} ${d.vigente ? "" : '<span class="pill bad">derogada</span>'} ${d.origen !== "corpus" ? '<span class="pill warn">nuevo</span>' : ""} ${d.revisar ? '<span class="pill warn">revisar</span>' : ""}</span></li>`).join("");
+}
+
+async function ask() {
+  const pregunta = $("#pregunta").value.trim();
+  if (pregunta.length < 3) return;
+  const btn = $("#enviar");
+  btn.disabled = true;
+  const box = document.createElement("div");
+  box.className = "card";
+  box.innerHTML = `<div class="q">${esc(pregunta)}</div><div class="muted"><span class="spinner"></span> Buscando como ${esc(ROLES[rol()])}…</div>`;
+  $("#respuestas").prepend(box);
+  try {
+    const r = await api("/api/preguntar", { method: "POST", body: JSON.stringify({ pregunta, rol: rol() }) });
+    const citas = r.citas.map((c) => `<div class="cite">
+        <div class="t">${esc(c.titulo)} · ${esc(c.seccion)}
+          ${c.vigente === false ? '<span class="pill bad">no vigente</span>' : c.vigente ? '<span class="pill ok">vigente</span>' : ""}</div>
+        ${c.extracto ? `<div class="x">${esc(c.extracto)}</div>` : ""}</div>`).join("");
+    box.innerHTML = `<div class="q">${esc(pregunta)}</div>
+      <div class="answer">${esc(r.texto)}</div>
+      ${r.advertencias.map((a) => `<div class="alert" style="padding:10px 14px">⚠️ <b>Documento posiblemente desactualizado.</b> ${esc(a)}</div>`).join("")}
+      ${citas}
+      <div class="meta">
+        <span class="pill">${esc(ROLES[rol()])}</span>
+        <span class="pill">ruta: ${esc(RUTAS[r.ruta] || r.ruta)}</span>
+        <span class="pill">${r.busqueda === "hybrid" ? "híbrida BM25 + vectores" : esc(r.busqueda)}</span>
+        <span class="pill">${esc(r.llm)}</span>
+        <span class="pill">${r.segundos} s</span>
+        ${r.bloqueados ? `<span class="pill warn">🔒 ${r.bloqueados} documento(s) relevantes fuera de tu rol</span>` : ""}
+        ${r.citas.length ? `<span class="pill ok">${r.citas.length} cita(s) validadas</span>` : ""}
+      </div>
+      <div class="muted" style="margin-top:8px">${esc(r.aviso)}</div>`;
+  } catch (e) {
+    box.innerHTML = `<div class="q">${esc(pregunta)}</div><div class="pill bad">Error: ${esc(e.message)}</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function subir() {
+  const roles = [...document.querySelectorAll("#up-roles input:checked")].map((i) => i.value);
+  const body = { titulo: $("#up-titulo").value, texto: $("#up-texto").value, roles };
+  $("#up-msg").innerHTML = '<span class="spinner"></span> Indexando…';
+  try {
+    const r = await api("/api/documentos", { method: "POST", body: JSON.stringify(body) });
+    $("#up-msg").textContent = `Listo: ${r.secciones} sección(es) indexadas (${r.busqueda}). Ya puedes preguntar.`;
+    $("#up-titulo").value = ""; $("#up-texto").value = "";
+    loadDocs();
+  } catch (e) { $("#up-msg").textContent = "Error: " + e.message; }
+}
+
+function drawGraph(normas, rels) {
+  const W = Math.max(760, normas.length * 150), H = 250, y = 120;
+  const x = Object.fromEntries(normas.map((n, i) => [n.doc_id, 80 + i * ((W - 160) / Math.max(1, normas.length - 1))]));
+  const arcs = rels.filter((r) => x[r.desde] !== undefined && x[r.hacia] !== undefined).map((r) => {
+    const x1 = x[r.desde], x2 = x[r.hacia], h = Math.min(90, 25 + Math.abs(x1 - x2) / 4);
+    const color = r.tipo === "deroga" ? "#b42318" : "#1f4e79";
+    return `<path d="M${x1},${y - 22} Q${(x1 + x2) / 2},${y - 22 - h * 2} ${x2},${y - 22}" fill="none" stroke="${color}" stroke-width="2" marker-end="url(#a-${r.tipo})"/>
+      <text x="${(x1 + x2) / 2}" y="${y - 22 - h - 4}" text-anchor="middle" fill="${color}">${r.tipo}</text>`;
+  }).join("");
+  const nodes = normas.map((n) => `<g>
+      <rect x="${x[n.doc_id] - 52}" y="${y - 22}" width="104" height="44" rx="8" fill="${n.vigente ? "#e8f0f8" : "#fdecea"}" stroke="${n.vigente ? "#1f4e79" : "#b42318"}"/>
+      <text x="${x[n.doc_id]}" y="${y - 3}" text-anchor="middle" font-weight="600">${n.doc_id.toUpperCase().replace("_", " ")}</text>
+      <text x="${x[n.doc_id]}" y="${y + 13}" text-anchor="middle" fill="#667085">${n.vigente ? "vigente" : "derogada"} · ${n.fecha.slice(0, 4)}</text>
+      ${n.documentos_internos.map((d, j) => `<text x="${x[n.doc_id]}" y="${y + 42 + j * 15}" text-anchor="middle" fill="#667085">📄 ${d}</text>`).join("")}
+    </g>`).join("");
+  const marker = (id, c) => `<marker id="a-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`;
+  return `<svg width="${W}" height="${H}">${"<defs>" + marker("modifica", "#1f4e79") + marker("deroga", "#b42318") + "</defs>"}${arcs}${nodes}</svg>`;
+}
+
+async function loadRadar() {
+  const r = await api("/api/radar");
+  $("#por-publicar").innerHTML = r.por_publicar.map((p) => `<div class="card" style="border-style:dashed">
+      <h2>📡 Nueva publicación detectada en la CMF</h2>
+      <div>${esc(p.titulo)} <span class="muted">· ${p.fecha}</span></div>
+      <div class="muted" style="margin:6px 0 10px">Simula la ingesta diaria: el radar descarga la norma, la indexa, actualiza el grafo y avisa qué documentos internos quedan desactualizados.</div>
+      <button class="primary" onclick="publicar('${p.doc_id}', this)">Ingestar y analizar impacto</button></div>`).join("");
+  $("#alertas").innerHTML = r.alertas.map((a) => `<div class="alert">
+      <h3>⚠️ Alerta normativa · ${esc(a.titulo)}</h3>
+      <div>${esc(a.resumen)}</div>
+      <div class="muted" style="margin-top:6px">Modifica: ${a.modifica.join(", ") || "—"} · Deroga: ${a.deroga.join(", ") || "—"} · ${fmtDate(a.fecha)}</div>
+      <div style="margin-top:8px"><b>Documentos internos a revisar:</b>
+        <ul>${a.impactados.map((d) => `<li>${esc(d.titulo)} <span class="muted">(${esc(d.area)}; depende de ${d.por.join(", ")})</span></li>`).join("") || "<li>Ninguno</li>"}</ul></div></div>`).join("");
+  $("#grafo").innerHTML = drawGraph(r.normas, r.relaciones);
+  $("#tabla-normas").innerHTML = `<tr><th>Norma</th><th>Fecha</th><th>Estado</th><th>Documentos internos que la citan</th></tr>` +
+    r.normas.map((n) => `<tr><td>${esc(n.titulo)}</td><td>${n.fecha}</td>
+      <td>${n.vigente ? '<span class="pill ok">vigente</span>' : '<span class="pill bad">derogada</span>'}</td>
+      <td>${n.documentos_internos.join(", ") || "—"}</td></tr>`).join("");
+}
+
+async function publicar(id, btn) {
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Ingestando…';
+  await api(`/api/radar/publicar/${id}`, { method: "POST" });
+  await loadRadar(); loadDocs();
+}
+
+async function loadCalidad() {
+  const [c, est] = await Promise.all([api("/api/calidad"), api("/api/estado")]);
+  const ev = c.demo;
+  $("#eval-sub").textContent = ev ? `Recall@k a nivel documento, ${ev.preguntas} preguntas de prueba.` : "Calculando…";
+  $("#eval").innerHTML = ev ? `<tr><th>Búsqueda</th><th>@1</th><th>@3</th></tr>` +
+    ev.filas.map((f) => `<tr><td>${f.modo}</td><td>${f["recall@1"].toFixed(2)}</td><td>${f["recall@3"].toFixed(2)}</td></tr>`).join("") : "";
+  $("#radar-metricas").innerHTML = c.radar.map((m) => `<tr><td>${esc(m.metrica)}</td><td><b>${esc(m.valor)}</b></td></tr>`).join("");
+  $("#sistema").innerHTML = [["Documentos", est.documentos], ["Secciones indexadas", est.secciones], ["Búsqueda", est.busqueda],
+    ["Embeddings", est.embeddings], ["Modelo", est.llm], ["Última actualización", fmtDate(est.actualizado)]]
+    .map(([k, v]) => `<tr><td class="muted">${k}</td><td>${esc(v)}</td></tr>`).join("") +
+    (c.ultimo_error_llm ? `<tr><td class="muted">Último error LLM</td><td>${esc(c.ultimo_error_llm)}</td></tr>` : "");
+  $("#bitacora").innerHTML = c.consultas.length ? `<tr><th>Hora</th><th>Rol</th><th>Pregunta</th><th>Fuentes</th><th>🔒</th><th>s</th></tr>` +
+    c.consultas.map((q) => `<tr><td>${fmtDate(q.fecha)}</td><td>${esc(q.rol)}</td><td>${esc(q.pregunta)}<div class="muted">${esc(q.modo)}</div></td>
+      <td>${q.citas.map(esc).join("<br>") || "—"}</td><td>${q.bloqueados || ""}</td><td>${q.segundos}</td></tr>`).join("")
+    : `<tr><td class="empty">Aún no hay consultas.</td></tr>`;
+}
+
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main > section").forEach((s) => s.classList.toggle("hidden", s.id !== b.dataset.tab));
+  refresh();
+});
+$("#enviar").onclick = ask;
+$("#pregunta").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } });
+$("#subir").onclick = subir;
+$("#reiniciar").onclick = async () => { await api("/api/reiniciar", { method: "POST" }); $("#respuestas").innerHTML = ""; refresh(); };
+init();
+</script>
+</body>
+</html>

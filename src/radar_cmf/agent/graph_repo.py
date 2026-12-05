@@ -1,10 +1,12 @@
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
-from google.cloud import bigquery
 from pydantic import BaseModel
 
 from radar_cmf.config import BQ_DATASET_MARTS, BQ_LOCATION, GCP_PROJECT
 from radar_cmf.models import NormaRecord, NormaRef
+
+if TYPE_CHECKING:  # import diferido: el demo corre sin el cliente de BigQuery cargado en memoria
+    from google.cloud import bigquery
 
 EDGE_KINDS = {
     "modifica": ("modifica", False),
@@ -72,10 +74,14 @@ class InMemoryGraphRepo:
 
 
 class BigQueryGraphRepo:
-    def __init__(self, client: bigquery.Client | None = None) -> None:
+    def __init__(self, client: "bigquery.Client | None" = None) -> None:
+        from google.cloud import bigquery
+
         self.client = client or bigquery.Client(project=GCP_PROJECT, location=BQ_LOCATION)
 
     def _rows(self, sql: str, **params: str | int) -> list[dict]:
+        from google.cloud import bigquery
+
         kinds = {str: "STRING", int: "INT64"}
         config = bigquery.QueryJobConfig(query_parameters=[bigquery.ScalarQueryParameter(k, kinds[type(v)], v) for k, v in params.items()])
         return [dict(row) for row in self.client.query(sql, job_config=config).result()]

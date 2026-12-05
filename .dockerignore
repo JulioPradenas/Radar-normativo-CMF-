@@ -1,0 +1,11 @@
+.venv
+.git
+data
+dbt
+reports
+tests
+eval
+docs
+orchestration
+**/__pycache__
+.env

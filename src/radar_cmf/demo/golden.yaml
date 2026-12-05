@@ -1,0 +1,25 @@
+# Preguntas de evaluación del demo: documento esperado (nivel documento). Se evalúan con acceso completo (Gerencia).
+- pregunta: ¿En qué plazo se debe responder un reclamo de un cliente?
+  esperado: [pr_ops_03, ncg_901]
+- pregunta: ¿Cuántas horas de capacitación anual debe tener un ejecutivo?
+  esperado: [pol_rh_05, ncg_905]
+- pregunta: ¿Cuándo hay que avisarle a la CMF de una caída de sistemas?
+  esperado: [pr_ops_04, ncg_902, ncg_904]
+- pregunta: ¿Puedo aceptar un regalo de una compañía de seguros?
+  esperado: [pol_cum_08]
+- pregunta: Un cliente quiere pagar la prima en efectivo, ¿qué hago?
+  esperado: [pol_cum_01]
+- pregunta: ¿Cuántas alternativas tengo que mostrar al cotizar?
+  esperado: [pr_com_06]
+- pregunta: ¿Con cuánta anticipación se avisa la renovación de un seguro colectivo?
+  esperado: [pr_ops_07]
+- pregunta: ¿Cómo se guardan las declaraciones de salud de los asegurados?
+  esperado: [pol_ti_09]
+- pregunta: ¿En cuánto tiempo se recuperó el CRM en la última prueba de contingencia?
+  esperado: [pl_ops_13]
+- pregunta: ¿Qué encontró la auditoría interna sobre los reclamos?
+  esperado: [inf_aud_2026_02]
+- pregunta: ¿Qué porcentaje de la comisión se paga como bono variable?
+  esperado: [pol_ger_12]
+- pregunta: ¿Cuánto presupuesto se aprobó para el proyecto de inteligencia artificial?
+  esperado: [act_dir_2026_11]
