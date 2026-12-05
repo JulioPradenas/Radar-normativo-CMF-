@@ -1,0 +1,16 @@
+# Blueprint de Render: New > Blueprint > este repo. Pide GEMINI_API_KEY al crear el servicio.
+services:
+  - type: web
+    name: radar-cmf-demo
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CHAT_MODEL
+        value: gemini-3.5-flash-lite

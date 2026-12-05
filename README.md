@@ -41,6 +41,10 @@ uv run radar extract obligaciones --norma-id ley_21521   # 1 llamada Gemini; cac
 uv run radar eval obligaciones && uv run radar eval relaciones && uv run radar eval all
 ```
 
+## Demo web
+
+App de una página con datos sintéticos (corredora ficticia, permisos por rol, alertas de impacto y bitácora), desplegable gratis en Render: ver [`docs/demo.md`](docs/demo.md).
+
 ## Resultados
 
 Copiados de [`reports/eval_report.md`](reports/eval_report.md) (27 preguntas; IC 95 % bootstrap).
